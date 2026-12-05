@@ -21,6 +21,7 @@ public class PlayerController : MonoBehaviour
     private bool m_CanMoveVertical = false;
     
     private Vector2 m_InputDirection;
+    private InteractableObject m_AvailableInteractableObject;
     
     void Start()
     {
@@ -30,10 +31,31 @@ public class PlayerController : MonoBehaviour
     
     private void Update()
     {
+        Interaction();
         Movement();
         AdjustSpriteFacing();
+        UIControls();
     }
 
+    private void Interaction()
+    {
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            if (m_AvailableInteractableObject != null)
+            {
+                m_AvailableInteractableObject.Interact();
+            }
+        }
+    }
+    
+    private void UIControls()
+    {
+        if (Input.GetKeyDown(KeyCode.M))
+        {
+            GameManager.Instance.UIManager.ToggleMapPanel();
+        }  
+    }
+    
     private bool CanMove()
     {
         return m_CanMove;
@@ -41,7 +63,7 @@ public class PlayerController : MonoBehaviour
     
     private void Movement()
     {
-        if (!m_CanMove)
+        if (!CanMove())
         {
             return;
         }
@@ -51,7 +73,7 @@ public class PlayerController : MonoBehaviour
         m_InputDirection.x = input_horizontal;
         m_InputDirection.y = input_vertical;
         
-        float speed = Input.GetButton("Fire3") ? m_SprintSpeed : m_Speed; 
+        float speed = Input.GetKey(KeyCode.LeftShift) ? m_SprintSpeed : m_Speed; 
         
         transform.Translate(m_InputDirection.normalized * (speed * Time.deltaTime),Space.World);
     }
@@ -67,5 +89,14 @@ public class PlayerController : MonoBehaviour
             m_PlayerSpriteRenderer.flipX = m_SpriteFacesRight;
         }
     }
+
+    public void SetInteractableObject(InteractableObject interactableObject)
+    {
+        m_AvailableInteractableObject = interactableObject;
+    }
     
+    public InteractableObject GetInteractableObject()
+    {
+        return m_AvailableInteractableObject;
+    }
 }

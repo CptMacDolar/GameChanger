@@ -5,10 +5,17 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
     
-    public PlayerController Player => _player;
-
     [SerializeField]
-    private PlayerController _player;
+    private PlayerController m_Player;
+    public PlayerController Player => m_Player;
+    
+    [SerializeField]
+    private InvestigationManager m_InvestigationManager;
+    public InvestigationManager InvestigationManager => m_InvestigationManager;
+    
+    [SerializeField]
+    private UIManager m_UIManager;
+    public UIManager UIManager => m_UIManager;
     
     private void Awake()
     {
