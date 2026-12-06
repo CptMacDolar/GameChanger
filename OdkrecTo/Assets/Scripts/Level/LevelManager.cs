@@ -1,0 +1,31 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class LevelManager : MonoBehaviour
+{
+    [SerializeField]
+    private List<RoomInfo> m_RoomInfos;
+    [SerializeField]
+    private Camera m_MainCamera;
+
+    public RoomController GetRoomController(int room_id)
+    {
+        var room = m_RoomInfos.Find(r => r.RoomId == room_id);
+        return room.RoomController;
+    }
+
+    public void TeleportPlayerToRoom(int room_id)
+    {
+        var room = GetRoomController(room_id);
+        GameManager.Instance.Player.TeleportPlayerToPosition(room.GetSpawnPointPosition());
+        m_MainCamera.transform.position = room.GetCameraPosition();
+    }
+}
+
+[Serializable]
+public struct RoomInfo
+{
+    public int RoomId;
+    public RoomController RoomController;
+} 

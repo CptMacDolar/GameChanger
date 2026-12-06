@@ -50,7 +50,7 @@ public class PlayerController : MonoBehaviour
     
     private void UIControls()
     {
-        if (Input.GetKeyDown(KeyCode.M))
+        if (Input.GetKeyDown(KeyCode.M) || Input.GetKeyDown(KeyCode.Tab))
         {
             GameManager.Instance.UIManager.ToggleMapPanel();
         }  
@@ -98,5 +98,10 @@ public class PlayerController : MonoBehaviour
     public InteractableObject GetInteractableObject()
     {
         return m_AvailableInteractableObject;
+    }
+
+    public void TeleportPlayerToPosition(Vector2 position)
+    {
+        transform.position = position;
     }
 }

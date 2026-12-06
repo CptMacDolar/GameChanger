@@ -4,7 +4,9 @@ public class UIManager : MonoBehaviour
 {
     [SerializeField]
     private GameObject m_MapPanel;
-    
+    [SerializeField]
+    private MapUI m_MapUI;
+    public MapUI MapUI => m_MapUI;
     
     public void ToggleMapPanel()
     {

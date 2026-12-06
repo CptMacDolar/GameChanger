@@ -17,6 +17,10 @@ public class GameManager : MonoBehaviour
     private UIManager m_UIManager;
     public UIManager UIManager => m_UIManager;
     
+    [SerializeField]
+    private LevelManager m_LevelManager;
+    public LevelManager LevelManager => m_LevelManager;
+    
     private void Awake()
     {
         if (Instance == null)
