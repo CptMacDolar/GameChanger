@@ -1186,11 +1186,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4f8fe76fc784354a86dd31597b5f20c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
---- !u!50 &876153013 stripped
-Rigidbody2D:
-  m_CorrespondingSourceObject: {fileID: 7652156414097906140, guid: fc9212458f4c03f4cbbaa9fca921438a, type: 3}
-  m_PrefabInstance: {fileID: 5705994621201995110}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &911872096
 GameObject:
   m_ObjectHideFlags: 0
@@ -3259,38 +3254,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1858009675739179117, guid: fc9212458f4c03f4cbbaa9fca921438a, type: 3}
-      propertyPath: m_Size.x
-      value: 1.25
-      objectReference: {fileID: 0}
-    - target: {fileID: 1858009675739179117, guid: fc9212458f4c03f4cbbaa9fca921438a, type: 3}
-      propertyPath: m_Size.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 1858009675739179117, guid: fc9212458f4c03f4cbbaa9fca921438a, type: 3}
-      propertyPath: m_Offset.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1858009675739179117, guid: fc9212458f4c03f4cbbaa9fca921438a, type: 3}
-      propertyPath: m_Direction
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2818965256920413063, guid: fc9212458f4c03f4cbbaa9fca921438a, type: 3}
-      propertyPath: m_Speed
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 2818965256920413063, guid: fc9212458f4c03f4cbbaa9fca921438a, type: 3}
-      propertyPath: m_SprintSpeed
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 2818965256920413063, guid: fc9212458f4c03f4cbbaa9fca921438a, type: 3}
-      propertyPath: m_CanMoveVertical
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2818965256920413063, guid: fc9212458f4c03f4cbbaa9fca921438a, type: 3}
-      propertyPath: m_PlayerRigidbody
-      value: 
-      objectReference: {fileID: 876153013}
     - target: {fileID: 4686616680652635048, guid: fc9212458f4c03f4cbbaa9fca921438a, type: 3}
       propertyPath: m_LocalPosition.x
       value: -6.37
@@ -3333,10 +3296,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6823764301401802792, guid: fc9212458f4c03f4cbbaa9fca921438a, type: 3}
       propertyPath: m_Name
-      value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 6823764301401802792, guid: fc9212458f4c03f4cbbaa9fca921438a, type: 3}
-      propertyPath: m_TagString
       value: Player
       objectReference: {fileID: 0}
     m_RemovedComponents: []
