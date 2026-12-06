@@ -8,6 +8,8 @@ public class PlayerController : MonoBehaviour
     SpriteRenderer m_PlayerSpriteRenderer;
     [SerializeField]
     bool m_SpriteFacesRight = false;
+    [SerializeField]
+    GameObject m_InteractionPanel;
     
     [Header("Movement")]
     [SerializeField]
@@ -101,6 +103,7 @@ public class PlayerController : MonoBehaviour
     public void SetInteractableObject(InteractableObject interactableObject)
     {
         m_AvailableInteractableObject = interactableObject;
+        m_InteractionPanel.SetActive(m_AvailableInteractableObject != null);
     }
     
     public InteractableObject GetInteractableObject()
