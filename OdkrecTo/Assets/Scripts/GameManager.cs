@@ -20,7 +20,11 @@ public class GameManager : MonoBehaviour
     [SerializeField]
     private LevelManager m_LevelManager;
     public LevelManager LevelManager => m_LevelManager;
-    
+
+    [SerializeField]
+    private CinematicController m_CinematicController;
+    public CinematicController CinematicController => m_CinematicController;
+
     private void Awake()
     {
         if (Instance == null)

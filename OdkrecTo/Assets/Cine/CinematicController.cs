@@ -9,6 +9,7 @@ public class CinematicController : MonoBehaviour
 
     private bool isPlaying = false;
     private CinematicData cinematicData;
+    private Coroutine activePanelCoroutine;
 
     [Header("UI References")]
     [SerializeField]  private GameObject cinematicCanvas;
@@ -16,23 +17,24 @@ public class CinematicController : MonoBehaviour
     [SerializeField]  private TMP_Text subtitleText;
     [SerializeField] private TMP_Text speakerText;
 
+    [Header("Effects")]
+    [SerializeField] private float singleCharTypeDelay = 0.1f;
+    [SerializeField] private float delayBetweenPanels = 0.5f;
+
     private void Awake()
     {
         cinematicCanvas.SetActive(false);
     }
-    
+
     void Start()
     {
         // TEMP
         Debug.Log("DEBUG: Play debug cinematic");
-        PlayCinematic(TEMP_DEBUG_CinematicToPlay);
+        if (TEMP_DEBUG_CinematicToPlay)
+        {
+            PlayCinematic(TEMP_DEBUG_CinematicToPlay);
+        }
     }
-
-    // Update is called once per frame
-    //void Update()
-    //{
-        
-    //}
 
     public void PlayCinematic(CinematicData data)
     {
@@ -64,10 +66,19 @@ public class CinematicController : MonoBehaviour
         foreach (CinematicPanel panel in cinematicData.PanelsToUse)
         {
             backgroundImage.sprite = panel.backgroundImage;
-            subtitleText.text = panel.dialogue;
             speakerText.text = panel.speakerName;
-            yield return new WaitForSeconds(panel.duration);
+            subtitleText.text = panel.dialogue;
+            subtitleText.text = "";
+
+            foreach (char letter in panel.dialogue)
+            {
+                subtitleText.text += letter;
+                yield return new WaitForSeconds(singleCharTypeDelay);
+            }
+
+            yield return new WaitForSeconds(delayBetweenPanels);
         }
+
         isPlaying = false;
         cinematicCanvas.SetActive(false);
     }

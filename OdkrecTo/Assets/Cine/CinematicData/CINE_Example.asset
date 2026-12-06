@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CinematicData
   cinematicName: Example
   PanelsToUse:
-  - backgroundImage: {fileID: 0}
+  - backgroundImage: {fileID: 21300000, guid: 4070eefd74b3abb41bbbab466faa13a7, type: 3}
     speakerName: Jan
     dialogue: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit '
     duration: 2
   - backgroundImage: {fileID: 21300000, guid: a825cfc369bf3e64a801109c0c8cb0c3, type: 3}
     speakerName: Ania
-    dialogue: 'Veni, vidi, vici. '
+    dialogue: Placeholder text
     duration: 2
