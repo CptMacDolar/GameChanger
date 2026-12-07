@@ -31,6 +31,10 @@ MonoBehaviour:
     m_Clips:
     - {fileID: 8300000, guid: c92a3cbc6b91fca49bf84a8818a8bbc6, type: 3}
     m_Volume: 1
+  - m_Id: 202
+    m_Clips:
+    - {fileID: 8300000, guid: 79b8d7a5f908cda46bb71f8ee02ae5ee, type: 3}
+    m_Volume: 1
   m_DialogsMixer: {fileID: -5528008128575747340, guid: a0cbb0e0a853b0542a2c8edbaf42f78e, type: 2}
   m_Dialogs:
   - m_Id: 0

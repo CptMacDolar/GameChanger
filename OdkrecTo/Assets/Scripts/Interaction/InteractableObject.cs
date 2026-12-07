@@ -1,11 +1,14 @@
 using UnityEngine;
 
-public class InteractableObject : MonoBehaviour
+public abstract class InteractableObject : MonoBehaviour
 {
+    [SerializeField]
+    private SoundId m_InteractionSoundId = SoundId.Interaction;
+    
     public virtual void Interact()
     {
         Debug.Log("Interacted with: " + gameObject.name);
-        GameManager.Instance.AudioManager.Play(SoundId.Interaction);
+        GameManager.Instance.AudioManager.Play(m_InteractionSoundId);
     }
     
     private void OnTriggerEnter2D(Collider2D other)

@@ -8,6 +8,7 @@ public enum SoundId
     // Gameplay
     NewInteractable = 200,
     Interaction = 201,
+    InteractionDoor = 202,
     //Dialogs
     DialogIntro = 300,
     // Music

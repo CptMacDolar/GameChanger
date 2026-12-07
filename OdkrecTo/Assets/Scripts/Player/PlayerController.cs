@@ -59,9 +59,9 @@ public class PlayerController : MonoBehaviour
     
     private void UIControls()
     {
-        if (Input.GetKeyDown(KeyCode.M) || Input.GetKeyDown(KeyCode.Tab))
+        if (Input.GetKeyDown(KeyCode.Tab))
         {
-            GameManager.Instance.UIManager.ToggleMapPanel();
+            GameManager.Instance.UIManager.ToggleInvestigationPanel();
         }  
     }
     
@@ -85,7 +85,6 @@ public class PlayerController : MonoBehaviour
         float speed = Input.GetKey(KeyCode.LeftShift) ? m_SprintSpeed : m_Speed;
 
         m_Velocity = m_InputDirection.normalized * speed;
-        // transform.Translate(m_InputDirection.normalized * (speed * Time.deltaTime),Space.World);
     }
     
     private void AdjustSpriteFacing()
@@ -115,7 +114,7 @@ public class PlayerController : MonoBehaviour
     {
         return m_AvailableInteractableObject;
     }
-
+    
     public void TeleportPlayerToPosition(Vector2 position)
     {
         transform.position = position;

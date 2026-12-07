@@ -8,6 +8,8 @@ public class LevelManager : MonoBehaviour
     private List<RoomInfo> m_RoomInfos;
     [SerializeField]
     private Camera m_MainCamera;
+    
+    private int m_CurrentRoomId = 0;
 
     public RoomController GetRoomController(int room_id)
     {
@@ -17,10 +19,17 @@ public class LevelManager : MonoBehaviour
 
     public void TeleportPlayerToRoom(int room_id)
     {
+        if (m_CurrentRoomId == room_id)
+        {
+            return;
+        }
+        m_CurrentRoomId =  room_id;
         var room = GetRoomController(room_id);
         GameManager.Instance.Player.TeleportPlayerToPosition(room.GetSpawnPointPosition());
         m_MainCamera.transform.position = room.GetCameraPosition();
     }
+    
+    public int GetCurrentRoomId() => m_CurrentRoomId;
 }
 
 [Serializable]
