@@ -47,5 +47,8 @@ TagManager:
   - name: Foreground
     uniqueID: 3607251407
     locked: 0
+  - name: Hud
+    uniqueID: 2645278873
+    locked: 0
   m_RenderingLayers:
   - Default
