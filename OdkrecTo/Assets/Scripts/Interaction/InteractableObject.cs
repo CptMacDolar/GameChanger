@@ -5,6 +5,7 @@ public class InteractableObject : MonoBehaviour
     public virtual void Interact()
     {
         Debug.Log("Interacted with: " + gameObject.name);
+        GameManager.Instance.AudioManager.Play(SoundId.Interaction);
     }
     
     private void OnTriggerEnter2D(Collider2D other)

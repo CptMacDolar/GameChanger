@@ -24,6 +24,10 @@ public class GameManager : MonoBehaviour
     [SerializeField]
     private CinematicController m_CinematicController;
     public CinematicController CinematicController => m_CinematicController;
+    
+    [SerializeField]
+    private AudioManager m_AudioManager;
+    public AudioManager AudioManager => m_AudioManager;
 
     private void Awake()
     {

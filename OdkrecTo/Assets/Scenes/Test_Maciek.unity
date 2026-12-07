@@ -1191,7 +1191,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8731235940791896790, guid: cd942fe45e2ce2e4ab4a123d7f0211d0, type: 3}
       propertyPath: m_Size.y
-      value: 4.661358
+      value: 3.0291882
       objectReference: {fileID: 0}
     - target: {fileID: 8731235940791896790, guid: cd942fe45e2ce2e4ab4a123d7f0211d0, type: 3}
       propertyPath: m_Offset.x
@@ -1199,7 +1199,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8731235940791896790, guid: cd942fe45e2ce2e4ab4a123d7f0211d0, type: 3}
       propertyPath: m_Offset.y
-      value: -1.5762188
+      value: -0.760134
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4326,6 +4326,14 @@ PrefabInstance:
     - target: {fileID: 6364930183663691976, guid: cd942fe45e2ce2e4ab4a123d7f0211d0, type: 3}
       propertyPath: m_Name
       value: ClueObject
+      objectReference: {fileID: 0}
+    - target: {fileID: 8731235940791896790, guid: cd942fe45e2ce2e4ab4a123d7f0211d0, type: 3}
+      propertyPath: m_Size.y
+      value: 3.5199103
+      objectReference: {fileID: 0}
+    - target: {fileID: 8731235940791896790, guid: cd942fe45e2ce2e4ab4a123d7f0211d0, type: 3}
+      propertyPath: m_Offset.y
+      value: -1.2599554
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

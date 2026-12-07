@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0588dcc480a306a418ea8b212bdad6cb, type: 3}
+  m_Name: AudioDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::AudioDatabase
+  m_UIMixer: {fileID: 3457552259062778997, guid: a0cbb0e0a853b0542a2c8edbaf42f78e, type: 2}
+  m_UI:
+  - m_Id: 100
+    m_Clips:
+    - {fileID: 8300000, guid: ca69a9b0a5db88d4eaf6db47ef4167a7, type: 3}
+    - {fileID: 8300000, guid: e8bc625571d475440817bfdcb0b11d62, type: 3}
+    - {fileID: 8300000, guid: 82f38b1e4b23121409dc3a4ad772c5fc, type: 3}
+    - {fileID: 8300000, guid: c6b57431938b09b459f63df9a693fdab, type: 3}
+    m_Volume: 1
+  m_GameplayMixer: {fileID: -2736784217778835915, guid: a0cbb0e0a853b0542a2c8edbaf42f78e, type: 2}
+  m_Gameplay:
+  - m_Id: 200
+    m_Clips:
+    - {fileID: 8300000, guid: 38b47faa5f22bd1429236e0fc3d35ba1, type: 3}
+    m_Volume: 1
+  - m_Id: 201
+    m_Clips:
+    - {fileID: 8300000, guid: c92a3cbc6b91fca49bf84a8818a8bbc6, type: 3}
+    m_Volume: 1
+  m_DialogsMixer: {fileID: -5528008128575747340, guid: a0cbb0e0a853b0542a2c8edbaf42f78e, type: 2}
+  m_Dialogs:
+  - m_Id: 0
+    m_Clips: []
+    m_Volume: 0
+  m_MusicMixer: {fileID: -7394375933793954146, guid: a0cbb0e0a853b0542a2c8edbaf42f78e, type: 2}
+  m_Music: []

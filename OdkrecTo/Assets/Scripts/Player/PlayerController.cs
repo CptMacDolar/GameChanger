@@ -104,6 +104,11 @@ public class PlayerController : MonoBehaviour
     {
         m_AvailableInteractableObject = interactableObject;
         m_InteractionPanel.SetActive(m_AvailableInteractableObject != null);
+        
+        if(interactableObject != null)
+        {
+            GameManager.Instance.AudioManager.Play(SoundId.NewInteractable);
+        }
     }
     
     public InteractableObject GetInteractableObject()
