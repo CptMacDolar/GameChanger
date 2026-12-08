@@ -5,6 +5,10 @@ using UnityEngine.EventSystems;
 [RequireComponent(typeof(RectTransform))]
 public class DraggablePicture : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
+    [SerializeField, Tooltip("Legacy string ID. Placement rules use the Picture Data asset reference instead.")]
+    private string m_PictureId;
+    [SerializeField] private InvestigationPictureData m_PictureData;
+
     [SerializeField, Tooltip("Movement bounds. If empty, uses this picture's parent.")]
     private RectTransform m_Board;
 
@@ -16,12 +20,35 @@ public class DraggablePicture : MonoBehaviour, IBeginDragHandler, IDragHandler, 
     private int m_PointerId;
 
     public RectTransform Board => m_Board;
+    public InvestigationPictureData PictureData => m_PictureData;
+
+    public void Initialize(InvestigationPictureData picture, RectTransform board)
+    {
+        ReleaseSlot();
+        m_PictureData = picture;
+        m_Board = board;
+        ApplyPictureImage();
+        ClampToBoard();
+    }
+
+    private void ApplyPictureImage()
+    {
+        if (m_PictureData == null)
+            return;
+        UnityEngine.UI.Image image = GetComponent<UnityEngine.UI.Image>();
+        if (image != null)
+        {
+            image.sprite = m_PictureData.Image;
+            image.preserveAspect = true;
+        }
+    }
 
     private void Awake()
     {
         m_RectTransform = GetComponent<RectTransform>();
         if (m_Board == null)
             m_Board = transform.parent as RectTransform;
+        ApplyPictureImage();
     }
 
     private void Start()
@@ -111,6 +138,15 @@ public class DraggablePicture : MonoBehaviour, IBeginDragHandler, IDragHandler, 
     private void OnDisable()
     {
         m_IsDragging = false;
+        // Closing the entire board keeps the arrangement. Hiding a photo itself
+        // (e.g. on hypothesis change) still frees its slot.
+        if (gameObject.activeSelf && m_Board != null && !m_Board.gameObject.activeInHierarchy)
+            return;
+        ReleaseSlot();
+    }
+
+    private void OnDestroy()
+    {
         ReleaseSlot();
     }
 

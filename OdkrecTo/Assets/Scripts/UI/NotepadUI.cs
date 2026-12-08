@@ -17,6 +17,7 @@ public class NotepadUI : MonoBehaviour
     private bool m_IsShown = false;
     private RectTransform m_RectTransform;
     private Vector2 m_TargetPosition;
+    private InvestigationManager m_InvestigationManager;
 
     private void Awake()
     {
@@ -27,12 +28,15 @@ public class NotepadUI : MonoBehaviour
     {
         m_TargetPosition = new Vector2(m_HiddenPosX, 0);
 
-        GameManager.Instance.InvestigationManager.OnClueAdded.AddListener(UpdateCluesText);
+        m_InvestigationManager = GameManager.Instance.InvestigationManager;
+        m_InvestigationManager.OnClueAdded.AddListener(UpdateCluesText);
+        UpdateCluesText();
     }
 
     private void OnDestroy()
     {
-        GameManager.Instance.InvestigationManager.OnClueAdded.RemoveListener(UpdateCluesText);
+        if (m_InvestigationManager != null)
+            m_InvestigationManager.OnClueAdded.RemoveListener(UpdateCluesText);
     }
 
     public void SwitchShown(bool is_shown)
@@ -53,13 +57,9 @@ public class NotepadUI : MonoBehaviour
 
     private void UpdateCluesText()
     {
-        var clues = GameManager.Instance.InvestigationManager.GetClues();
-
-        m_CluesText.text = "";
-        
-        foreach (var clue in clues)
-        {
-            m_CluesText.text += "- " + clue.ClueInformation + "\n";
-        }
+        if (m_CluesText == null || m_InvestigationManager == null)
+            return;
+        m_CluesText.richText = false;
+        m_CluesText.text = InvestigationUI.BuildClueText(m_InvestigationManager.GetClues());
     }
 }

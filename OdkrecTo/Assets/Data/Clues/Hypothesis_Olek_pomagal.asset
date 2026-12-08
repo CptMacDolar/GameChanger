@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fba0921c37b648a48797e4909e8c1c83, type: 3}
+  m_Name: Hypothesis_Olek_pomagal
+  m_EditorClassIdentifier: Assembly-CSharp::InvestigationHypothesisData
+  Title: "Olek pomaga\u0142"
+  Description: "Olek jest niewinny! Przecina\u0142 tylko ta\u015Bm\u0119 kiedy pomaga\u0142
+    wiesza\u0107 plakat Kamili."
+  Pictures:
+  - {fileID: 11400000, guid: f19d2493f99974b4a936c143ae2cb893, type: 2}
+  - {fileID: 11400000, guid: 39e7dc5af9eaad044ae7ee654641f350, type: 2}
+  - {fileID: 11400000, guid: c9277ad614f0ad0428f1e0ac6bab91bf, type: 2}
+  - {fileID: 11400000, guid: 771bbe2c61a4e6744af69963b045a467, type: 2}
+  - {fileID: 11400000, guid: 19b73429be9ab724b843fe9af9d21c7b, type: 2}
+  UsePicturesOrderAsRules: 1
+  PlacementRules:
+  - SlotId: slot_1
+    Requirement: 0
+    AllowedPictures:
+    - {fileID: 11400000, guid: f19d2493f99974b4a936c143ae2cb893, type: 2}

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fba0921c37b648a48797e4909e8c1c83, type: 3}
+  m_Name: Hypothesis_Olek_zniszczyl_plakat
+  m_EditorClassIdentifier: Assembly-CSharp::InvestigationHypothesisData
+  Title: Olek zniszczyl plakat
+  Description: "Olek jest winny! Chcia\u0142 wykosi\u0107 Kamil\u0119 z wybor\xF3w."
+  Pictures:
+  - {fileID: 11400000, guid: 74e977c49844bfc44a71dc08e0578dec, type: 2}
+  PlacementRules:
+  - SlotId: slot_1
+    Requirement: 0
+    AllowedPictures:
+    - {fileID: 11400000, guid: 74e977c49844bfc44a71dc08e0578dec, type: 2}

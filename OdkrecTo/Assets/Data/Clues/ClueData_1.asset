@@ -16,3 +16,5 @@ MonoBehaviour:
   ClueInformation: "Osoba ze zdj\u0119cia ma zielono-czerwon\u0105 bransoletk\u0119,
     tak\u0105 jak Olek."
   ClueImage: {fileID: 0}
+  Source: {fileID: 11400000, guid: 0fe42962e9b83dc41b47b9e095695390, type: 2}
+  IsTrue: 1
