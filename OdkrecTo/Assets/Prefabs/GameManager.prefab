@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4864484072864632196}
   - component: {fileID: 1368582005569407153}
   - component: {fileID: 4252310408590687033}
+  - component: {fileID: 612958355102215958}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -52,6 +53,8 @@ MonoBehaviour:
   m_LevelManager: {fileID: 0}
   m_CinematicController: {fileID: 0}
   m_AudioManager: {fileID: 4252310408590687033}
+  m_DialogueWithChoiceManager: {fileID: 0}
+  m_coutdownmanager: {fileID: 0}
 --- !u!114 &1368582005569407153
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -64,7 +67,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fb559a3a4f4e2d42a618ed93debc540, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InvestigationManager
+  m_PlacementRules: []
+  m_Hypotheses: []
+  m_DebugGrantAllInformationOnStart: 0
   OnClueAdded:
+    m_PersistentCalls:
+      m_Calls: []
+  OnPictureAdded:
+    m_PersistentCalls:
+      m_Calls: []
+  OnInvestigationSolved:
     m_PersistentCalls:
       m_Calls: []
 --- !u!114 &4252310408590687033
@@ -80,3 +92,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   m_Database: {fileID: 11400000, guid: 95b307253e982804e854aebcc443f275, type: 2}
+--- !u!114 &612958355102215958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5295762600989027341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35ec8e2397849af4384d374632590f79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CinematicController
+  TEMP_DEBUG_CinematicToPlay: {fileID: 0}
+  cinematicCanvas: {fileID: 0}
+  backgroundImage: {fileID: 0}
+  subtitleText: {fileID: 0}
+  speakerText: {fileID: 0}
+  singleCharTypeDelay: 0.1
+  delayBetweenPanels: 0.5

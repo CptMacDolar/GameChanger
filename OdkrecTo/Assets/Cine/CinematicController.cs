@@ -3,10 +3,13 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 using NUnit.Framework;
+using System.Collections.Generic;
 
 public class CinematicController : MonoBehaviour
 {
     public CinematicData TEMP_DEBUG_CinematicToPlay;
+    [Header("Data")]
+    public List<CinematicData> Cinematics;
 
     private bool isPlaying = false;
     private CinematicData cinematicData;
@@ -29,12 +32,18 @@ public class CinematicController : MonoBehaviour
 
     void Start()
     {
-        // TEMP
-        Debug.Log("DEBUG: Play debug cinematic");
-        if (TEMP_DEBUG_CinematicToPlay)
+     
+    }
+
+    public void PlayCinematicFromIndex(int index)
+    {
+        if (index < 0 || index >= Cinematics.Count)
         {
-            PlayCinematic(TEMP_DEBUG_CinematicToPlay);
+            Debug.LogWarning("Cinematic Data not found");
+            return;
         }
+
+        PlayCinematic(Cinematics[index]);
     }
 
     public void PlayCinematic(CinematicData data)
