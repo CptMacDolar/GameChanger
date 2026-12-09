@@ -1,27 +1,22 @@
 using UnityEngine;
 
-public class InteractibleNPCController : InteractableObject
+public class InteractibleNPCController : ClueObject
 {
-    public GameObject DialogueUIPrefab;
-
-    private GameObject ActiveUI;
-    private NPCDialogueUIController NPCDialogueUIController;
+    private NPCDialogueUIController DialogueUIController;
 
     public override void Interact()
     {
         base.Interact();
 
-        if (ActiveUI == null || NPCDialogueUIController == null)
+        if (DialogueUIController)
         {
-            ActiveUI = Instantiate(DialogueUIPrefab);
-            NPCDialogueUIController = ActiveUI.GetComponent<NPCDialogueUIController>();
-            NPCDialogueUIController.StartDialogue();
+            DialogueUIController.StartDialogue();
         }
     }
 
     void Start()
     {
-        
+        DialogueUIController = GetComponent<NPCDialogueUIController>();
     }
 
     void Update()
