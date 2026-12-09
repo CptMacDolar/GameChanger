@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2083830751779766080}
   - component: {fileID: 2851191929081467493}
   - component: {fileID: 5055637465643509802}
+  - component: {fileID: 7522038306260139624}
   m_Layer: 0
   m_Name: NPC_With_Dialogue
   m_TagString: Untagged
@@ -144,6 +145,24 @@ MonoBehaviour:
   m_InteractionSoundId: 201
   m_Clue: {fileID: 0}
   m_DisableAfterPickUp: 0
+  DialogueUIController: {fileID: 2851191929081467493}
+--- !u!114 &7522038306260139624
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5944115231867398799}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f82ed87f5109e041b87b17933fa5acd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogueUIController
+  DialogueCanvas: {fileID: 8187270967065231839}
+  TextWidget: {fileID: 4610476080998524708}
+  DialogueLines: []
+  singleCharTypeDelay: 0.05
+  TextDelay: 1
 --- !u!1 &8916439400076429143
 GameObject:
   m_ObjectHideFlags: 0
