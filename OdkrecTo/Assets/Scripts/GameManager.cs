@@ -32,6 +32,10 @@ public class GameManager : MonoBehaviour
     [SerializeField]
     private DialogueWithChoiceManager m_DialogueWithChoiceManager;
     public DialogueWithChoiceManager DialogueWithChoiceManager => m_DialogueWithChoiceManager;
+   
+    [SerializeField]
+    private CountdownTimer m_coutdownmanager;
+    public CountdownTimer countdowmanager  =>  m_coutdownmanager;
 
     private void Awake()
     {
