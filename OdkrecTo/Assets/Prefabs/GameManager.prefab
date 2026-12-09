@@ -12,6 +12,9 @@ GameObject:
   - component: {fileID: 4864484072864632196}
   - component: {fileID: 1368582005569407153}
   - component: {fileID: 4252310408590687033}
+  - component: {fileID: 612958355102215958}
+  - component: {fileID: 4256393984368771635}
+  - component: {fileID: 7487757197430509291}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -50,8 +53,10 @@ MonoBehaviour:
   m_InvestigationManager: {fileID: 1368582005569407153}
   m_UIManager: {fileID: 0}
   m_LevelManager: {fileID: 0}
-  m_CinematicController: {fileID: 0}
+  m_CinematicController: {fileID: 612958355102215958}
   m_AudioManager: {fileID: 4252310408590687033}
+  m_DialogueWithChoiceManager: {fileID: 7487757197430509291}
+  m_coutdownmanager: {fileID: 0}
 --- !u!114 &1368582005569407153
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -64,7 +69,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fb559a3a4f4e2d42a618ed93debc540, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InvestigationManager
+  m_PlacementRules:
+  - SlotId: slot_1
+    Requirement: 0
+    AllowedPictures:
+    - {fileID: 0}
+  - SlotId: slot_2
+    Requirement: 0
+    AllowedPictures:
+    - {fileID: 0}
+  - SlotId: slot_3
+    Requirement: 0
+    AllowedPictures:
+    - {fileID: 0}
+  - SlotId: slot_4
+    Requirement: 0
+    AllowedPictures:
+    - {fileID: 0}
+  - SlotId: slot_5
+    Requirement: 0
+    AllowedPictures:
+    - {fileID: 0}
+  m_Hypotheses:
+  - {fileID: 11400000, guid: 77afcd3d5a13da84f84e68276eb2c970, type: 2}
+  - {fileID: 11400000, guid: 3a34ac917860f634a9e02b9eb03bfb00, type: 2}
+  m_DebugGrantAllInformationOnStart: 1
   OnClueAdded:
+    m_PersistentCalls:
+      m_Calls: []
+  OnPictureAdded:
+    m_PersistentCalls:
+      m_Calls: []
+  OnInvestigationSolved:
     m_PersistentCalls:
       m_Calls: []
 --- !u!114 &4252310408590687033
@@ -80,3 +116,51 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   m_Database: {fileID: 11400000, guid: 95b307253e982804e854aebcc443f275, type: 2}
+--- !u!114 &612958355102215958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5295762600989027341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35ec8e2397849af4384d374632590f79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CinematicController
+  TEMP_DEBUG_CinematicToPlay: {fileID: 11400000, guid: f28fe1ccbbde5d849a7920296187895a, type: 2}
+  Cinematics:
+  - {fileID: 11400000, guid: f28fe1ccbbde5d849a7920296187895a, type: 2}
+  cinematicCanvas: {fileID: 0}
+  backgroundImage: {fileID: 0}
+  subtitleText: {fileID: 0}
+  speakerText: {fileID: 0}
+  singleCharTypeDelay: 0.1
+  delayBetweenPanels: 0.5
+--- !u!114 &4256393984368771635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5295762600989027341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d207666689757b647b05228fbeb39979, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CountdownTimer
+  m_TimerDuration: 450
+  timerText: {fileID: 0}
+--- !u!114 &7487757197430509291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5295762600989027341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed319bdb86fcc4443a9a57891b8ea97c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueWithChoiceManager
+  UIPrefab: {fileID: 5295762600989027341, guid: dc3bf3d27ae372649b017d20656708aa, type: 3}
