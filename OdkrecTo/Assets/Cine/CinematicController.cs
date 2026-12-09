@@ -5,15 +5,24 @@ using System.Collections;
 using NUnit.Framework;
 using System.Collections.Generic;
 
+public delegate void CutsceneEvent(int cutsceneId);
+
 public class CinematicController : MonoBehaviour
 {
+    public bool bVeryFastCinematics;
+    public bool bPlayCinematicOnStart;
+
+    public CutsceneEvent OnCutsceneEnded;
+
     public CinematicData TEMP_DEBUG_CinematicToPlay;
+
     [Header("Data")]
     public List<CinematicData> Cinematics;
 
     private bool isPlaying = false;
     private CinematicData cinematicData;
     private Coroutine activePanelCoroutine;
+    private int ActiveCinematicIndex = -1;
 
     [Header("UI References")]
     [SerializeField]  private GameObject cinematicCanvas;
@@ -32,7 +41,10 @@ public class CinematicController : MonoBehaviour
 
     void Start()
     {
-     
+        if (bPlayCinematicOnStart)
+        {
+            PlayCinematicFromIndex(0);
+        }
     }
 
     public void PlayCinematicFromIndex(int index)
@@ -43,6 +55,7 @@ public class CinematicController : MonoBehaviour
             return;
         }
 
+        ActiveCinematicIndex = index;
         PlayCinematic(Cinematics[index]);
     }
 
@@ -73,6 +86,9 @@ public class CinematicController : MonoBehaviour
     {
         isPlaying = true;
 
+        float singleLetterDelayConditional = bVeryFastCinematics ? 0.01f : singleCharTypeDelay;
+        float singlePanelDelayConditional = bVeryFastCinematics ? 0.1f : delayBetweenPanels;
+
         foreach (CinematicPanel panel in cinematicData.PanelsToUse)
         {
             backgroundImage.sprite = panel.backgroundImage;
@@ -83,12 +99,15 @@ public class CinematicController : MonoBehaviour
             foreach (char letter in panel.dialogue)
             {
                 subtitleText.text += letter;
-                yield return new WaitForSeconds(singleCharTypeDelay);
+                
+                yield return new WaitForSeconds(singleLetterDelayConditional);
             }
 
-            yield return new WaitForSeconds(delayBetweenPanels);
+            yield return new WaitForSeconds(singlePanelDelayConditional);
         }
 
+        ActiveCinematicIndex = -1;
+        OnCutsceneEnded?.Invoke(ActiveCinematicIndex);
         isPlaying = false;
         cinematicCanvas.SetActive(false);
     }
