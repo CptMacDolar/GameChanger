@@ -4,7 +4,7 @@ using UnityEngine;
 public class ClueObject : InteractableObject
 {
     [SerializeField] private ClueData m_Clue;
-    [SerializeField] private bool m_DisableAfterPickUp = false;
+    [SerializeField] private bool m_DisableAfterPickUp;
 
     public override void Interact()
     {

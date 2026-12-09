@@ -451,7 +451,7 @@ GameObject:
   - component: {fileID: 4460709214094336794}
   - component: {fileID: 2657606113369021006}
   m_Layer: 0
-  m_Name: Dialogue
+  m_Name: Dialogue_With_Choice
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

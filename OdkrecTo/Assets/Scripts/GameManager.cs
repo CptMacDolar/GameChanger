@@ -29,6 +29,10 @@ public class GameManager : MonoBehaviour
     private AudioManager m_AudioManager;
     public AudioManager AudioManager => m_AudioManager;
 
+    [SerializeField]
+    private DialogueWithChoiceManager m_DialogueWithChoiceManager;
+    public DialogueWithChoiceManager DialogueWithChoiceManager => m_DialogueWithChoiceManager;
+
     private void Awake()
     {
         if (Instance == null)

@@ -9,23 +9,31 @@ public class DialogueWithChoiceUIController : MonoBehaviour
     [SerializeField] public Button choiceA;
     [SerializeField] public Button choiceB;
     [SerializeField] public Button closeButton;
-    [SerializeField] public DialogueWithChoiceData dialogueWithChoiceData;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void DisplayDialogue(DialogueWithChoiceData dialogueWithChoiceData)
     {
+        if (dialogueWithChoiceData == null)
+        {
+            Debug.LogError("DialogueWithChoiceData is NULL!");
+            return;
+        }
+
+        if (DialogueCanvas == null || TextWidget == null ||
+            choiceA == null || choiceB == null || closeButton == null)
+        {
+            Debug.LogError("One or more UI references are missing!");
+            return;
+        }
+
+        DialogueCanvas.SetActive(true);
+        TextWidget.text = dialogueWithChoiceData.speakerText;
+
+        choiceA.GetComponentInChildren<TMP_Text>().text = dialogueWithChoiceData.ChoiceA.ChoiceText;
+        choiceB.GetComponentInChildren<TMP_Text>().text = dialogueWithChoiceData.ChoiceB.ChoiceText;
+
         choiceA.onClick.AddListener(() => MakeChoice(dialogueWithChoiceData.ChoiceA));
         choiceB.onClick.AddListener(() => MakeChoice(dialogueWithChoiceData.ChoiceB));
         closeButton.onClick.AddListener(Close);
-        DisplayDialogue();
-    }
-
-    void DisplayDialogue()
-    {
-        DialogueCanvas.SetActive(true);
-        TextWidget.text = dialogueWithChoiceData.speakerText;
-        choiceA.GetComponentInChildren<Text>().text = dialogueWithChoiceData.ChoiceA.ChoiceText;
-        choiceB.GetComponentInChildren<Text>().text = dialogueWithChoiceData.ChoiceB.ChoiceText;
     }
 
     void MakeChoice(SingleChoiceData Choice)

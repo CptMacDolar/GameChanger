@@ -16,7 +16,7 @@ public class InteractibleNPCController : ClueObject
 
     void Start()
     {
-        DialogueUIController = GetComponent<NPCDialogueUIController>();
+        
     }
 
     void Update()
