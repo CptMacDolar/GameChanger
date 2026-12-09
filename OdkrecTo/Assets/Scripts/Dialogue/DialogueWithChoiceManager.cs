@@ -9,8 +9,11 @@ public class DialogueWithChoiceManager : MonoBehaviour
     private GameObject ActiveUI;
     private DialogueWithChoiceUIController UIController;
 
+    bool bIsActive = false;
+
     public void PlayDialogueWithChoice(DialogueWithChoiceData Data)
     {
+        bIsActive = true;
         Debug.Log("Play dialogue with choice");
         ActiveUI = Instantiate(UIPrefab);
         UIController = ActiveUI.GetComponent<DialogueWithChoiceUIController>();

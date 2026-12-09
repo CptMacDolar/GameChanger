@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class InteractibleNPCController : ClueObject
 {
-    private NPCDialogueUIController DialogueUIController;
+    public NPCDialogueUIController DialogueUIController;
 
     public override void Interact()
     {
