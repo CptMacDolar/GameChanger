@@ -3,6 +3,7 @@ using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
 public class InvestigationUI : MonoBehaviour
 {
@@ -15,6 +16,7 @@ public class InvestigationUI : MonoBehaviour
 
     [Header("Collected information")]
     [SerializeField] private List<ClueUI>  m_CollectedClues = new List<ClueUI>();
+    [SerializeField] private ClueUI m_ZoomedClue;
     [SerializeField] private TMP_Dropdown m_HypothesisDropdown;
     [SerializeField] private TMP_Text m_HypothesisDescription;
     [SerializeField] private DraggablePicture m_PicturePrefab;
@@ -32,6 +34,7 @@ public class InvestigationUI : MonoBehaviour
     private readonly List<InvestigationManager.SlotState> m_SlotStates = new List<InvestigationManager.SlotState>();
     private InvestigationManager m_SubscribedManager;
     private bool m_Started;
+    private RectTransform m_ClueBackdrop;
     private bool m_ArrangementDirty;
     private readonly Dictionary<InvestigationPictureData, DraggablePicture> m_PictureViews =
         new Dictionary<InvestigationPictureData, DraggablePicture>();
@@ -73,6 +76,9 @@ public class InvestigationUI : MonoBehaviour
 
         RefreshSlots();
         RefreshHypothesisOptions();
+        foreach (ClueUI clue in m_CollectedClues)
+            if (clue != null)
+                clue.Clicked += ShowZoomedClue;
         RefreshClues();
         RefreshPictures(m_InvestigationManager != null &&
             m_DisplayedHypothesisRevision != m_InvestigationManager.HypothesisRevision);
@@ -82,6 +88,10 @@ public class InvestigationUI : MonoBehaviour
 
     private void Unbind()
     {
+        CloseZoomedClue();
+        foreach (ClueUI clue in m_CollectedClues)
+            if (clue != null)
+                clue.Clicked -= ShowZoomedClue;
         foreach (PictureSlot slot in m_Slots)
             if (slot != null)
                 slot.OnPictureChanged -= OnPictureChanged;
@@ -235,18 +245,58 @@ public class InvestigationUI : MonoBehaviour
 
     private void RefreshClues()
     {
-        foreach (var mCollectedClue in m_CollectedClues)
+        IReadOnlyList<ClueData> clues = m_InvestigationManager != null ? m_InvestigationManager.GetClues() : null;
+        for (int i = 0; i < m_CollectedClues.Count; i++)
         {
-            mCollectedClue.gameObject.SetActive(false);
+            ClueUI view = m_CollectedClues[i];
+            if (view == null)
+                continue;
+
+            ClueData clue = clues != null && i < clues.Count ? clues[i] : null;
+            if (clue != null)
+                view.FillClueData(clue);
+            view.gameObject.SetActive(clue != null);
         }
-     
-        var index = 0;
-        foreach (var clueData in m_InvestigationManager.GetClues())
+    }
+
+    private void ShowZoomedClue(ClueData clue)
+    {
+        if (m_ZoomedClue == null)
+            return;
+
+        if (m_ClueBackdrop == null)
         {
-            m_CollectedClues[index].FillClueData(clueData);
-            m_CollectedClues[index].gameObject.SetActive(true);
-            index++;
+            var backdrop = new GameObject("Clue Zoom Backdrop", typeof(RectTransform), typeof(Image), typeof(Button));
+            m_ClueBackdrop = (RectTransform)backdrop.transform;
+            m_ClueBackdrop.SetParent(m_ZoomedClue.transform.parent, false);
+            m_ClueBackdrop.anchorMin = Vector2.zero;
+            m_ClueBackdrop.anchorMax = Vector2.one;
+            m_ClueBackdrop.offsetMin = Vector2.zero;
+            m_ClueBackdrop.offsetMax = Vector2.zero;
+
+            Image image = backdrop.GetComponent<Image>();
+            image.color = Color.clear;
+            image.canvasRenderer.cullTransparentMesh = false;
+
+            Button button = backdrop.GetComponent<Button>();
+            button.transition = Selectable.Transition.None;
+            button.navigation = new Navigation { mode = Navigation.Mode.None };
+            button.onClick.AddListener(CloseZoomedClue);
         }
+
+        m_ClueBackdrop.SetAsLastSibling();
+        m_ZoomedClue.transform.SetAsLastSibling();
+        m_ZoomedClue.FillClueData(clue);
+        m_ClueBackdrop.gameObject.SetActive(true);
+        m_ZoomedClue.gameObject.SetActive(true);
+    }
+
+    private void CloseZoomedClue()
+    {
+        if (m_ZoomedClue != null)
+            m_ZoomedClue.gameObject.SetActive(false);
+        if (m_ClueBackdrop != null)
+            m_ClueBackdrop.gameObject.SetActive(false);
     }
 
     public static string BuildClueText(IReadOnlyList<ClueData> clues)
