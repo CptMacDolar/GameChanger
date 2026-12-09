@@ -188,20 +188,21 @@ public class InvestigationManager : MonoBehaviour
     {
         if (SelectedHypothesis.Pictures == null)
             return new ArrangementResult(ArrangementStatus.InvalidConfiguration, 0, 0);
-        return EvaluateHypothesisArrangement(SelectedHypothesis.PlacementRules,
-            SelectedHypothesis.Pictures, GetAvailablePictures(), slots);
+        return EvaluateHypothesisArrangement(SelectedHypothesis.Pictures, GetAvailablePictures(), slots);
     }
 
     // Checks a plain-data snapshot, including ownership and hypothesis membership.
-    public static ArrangementResult EvaluateHypothesisArrangement(IReadOnlyList<PlacementRule> rules,
+    public static ArrangementResult EvaluateHypothesisArrangement(
         IReadOnlyList<InvestigationPictureData> hypothesisPictures, IReadOnlyList<InvestigationPictureData> availablePictures,
         IReadOnlyList<SlotState> slots)
     {
-        if (rules == null || rules.Count == 0)
+        if (hypothesisPictures == null)
+            return new ArrangementResult(ArrangementStatus.InvalidConfiguration, 0, 0);
+        int pictureCount = hypothesisPictures.Count;
+        if (pictureCount == 0)
             return new ArrangementResult(ArrangementStatus.NotConfigured, 0, 0);
-        int ruleCount = rules.Count;
-        var invalid = new ArrangementResult(ArrangementStatus.InvalidConfiguration, 0, ruleCount);
-        if (availablePictures == null || slots == null || hypothesisPictures == null)
+        var invalid = new ArrangementResult(ArrangementStatus.InvalidConfiguration, 0, pictureCount);
+        if (availablePictures == null || slots == null)
             return invalid;
 
         var definedPictures = new HashSet<InvestigationPictureData>();
@@ -217,17 +218,21 @@ public class InvestigationManager : MonoBehaviour
             availableSet.Add(picture);
         }
 
-        foreach (PlacementRule rule in rules)
-            if (rule != null && rule.Requirement == SlotRequirement.AllowedPictures && rule.AllowedPictures != null)
-                foreach (InvestigationPictureData picture in rule.AllowedPictures)
-                    if (picture == null || !definedPictures.Contains(picture))
-                        return invalid;
-
         var placedPictures = new HashSet<InvestigationPictureData>();
         foreach (SlotState slot in slots)
             if (slot.IsOccupied && (slot.Picture == null ||
                 !availableSet.Contains(slot.Picture) || !placedPictures.Add(slot.Picture)))
-                return new ArrangementResult(ArrangementStatus.Incorrect, 0, ruleCount);
+                return new ArrangementResult(ArrangementStatus.Incorrect, 0, pictureCount);
+
+        var rules = new List<PlacementRule>(pictureCount);
+        for (int i = 0; i < pictureCount; i++)
+        {
+            rules.Add(new PlacementRule
+            {
+                SlotId = $"slot_{i + 1}",
+                AllowedPictures = new List<InvestigationPictureData> { hypothesisPictures[i] }
+            });
+        }
 
         return EvaluateArrangement(rules, slots);
     }

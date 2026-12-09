@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1504e7cab6e87b34a95d1432de9cfda2, type: 3}
   m_Name: ClueData_2
   m_EditorClassIdentifier: Assembly-CSharp::ClueData
-  ClueName: Iga Aparat
+  ClueTitle: Aparat
+  ClueSubtitle: Iga
   ClueInformation: "Iga wypo\u017Cycza\u0142a aparata w godzinach 10:25-10:40"
   ClueImage: {fileID: 0}
+  IsTrue: 1

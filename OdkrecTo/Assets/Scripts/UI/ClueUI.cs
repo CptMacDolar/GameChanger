@@ -5,7 +5,8 @@ using UnityEngine.EventSystems;
 
 public class ClueUI : MonoBehaviour, IPointerClickHandler
 {
-    [SerializeField] private TextMeshProUGUI m_ClueName;
+    [SerializeField] private TextMeshProUGUI m_ClueTitle;
+    [SerializeField] private TextMeshProUGUI m_ClueSubtitle;
     [SerializeField] private TextMeshProUGUI m_ClueDescription;
 
     private ClueData m_ClueData;
@@ -21,7 +22,8 @@ public class ClueUI : MonoBehaviour, IPointerClickHandler
     public void FillClueData(ClueData clueData)
     {
         m_ClueData = clueData;
-        m_ClueName.text = clueData.ClueName;
+        m_ClueTitle.text = clueData.ClueTitle;
+        m_ClueSubtitle.text = clueData.ClueSubtitle;
         m_ClueDescription.text = clueData.ClueInformation;
     }
 }

@@ -15,9 +15,7 @@ MonoBehaviour:
   Title: Olek zniszczyl plakat
   Description: "Olek jest winny! Chcia\u0142 wykosi\u0107 Kamil\u0119 z wybor\xF3w."
   Pictures:
-  - {fileID: 11400000, guid: 74e977c49844bfc44a71dc08e0578dec, type: 2}
-  PlacementRules:
-  - SlotId: slot_1
-    Requirement: 0
-    AllowedPictures:
-    - {fileID: 11400000, guid: 74e977c49844bfc44a71dc08e0578dec, type: 2}
+  - {fileID: 11400000, guid: 8d621619ab7decf4c9fd2d75d97389cb, type: 2}
+  - {fileID: 11400000, guid: 184eb043678a61049886245b401edd6b, type: 2}
+  - {fileID: 11400000, guid: b7d18f27c686e6840a966a14957468f5, type: 2}
+  - {fileID: 11400000, guid: f75f881934cd69e408de817aebdab1ee, type: 2}

@@ -22,6 +22,8 @@ public class InvestigationUI : MonoBehaviour
     [SerializeField] private DraggablePicture m_PicturePrefab;
     [SerializeField, Tooltip("Optional container inside the board. Leave empty to place pictures directly on the board.")]
     private RectTransform m_PicturesRoot;
+    [SerializeField]
+    private List<RectTransform> m_PictureSpawnPos = new List<RectTransform>();
     [SerializeField] private Vector2 m_PictureSpacing = new Vector2(130f, 130f);
     [SerializeField, Min(1)] private int m_PictureColumns = 6;
     [SerializeField] private Vector2 m_PictureStartOffset = new Vector2(80f, 80f);
@@ -50,6 +52,15 @@ public class InvestigationUI : MonoBehaviour
     {
         if (m_Started)
             Bind();
+
+        foreach (var spaw_pos in m_PictureSpawnPos)
+        {
+            var debug_view = spaw_pos.GetComponentInChildren<Image>();
+            if(debug_view)
+            {
+                debug_view.gameObject.SetActive(false);
+            }
+        }
     }
 
     private void OnDisable()
@@ -231,15 +242,10 @@ public class InvestigationUI : MonoBehaviour
             m_PictureViews[picture] = view;
             
             var rect = (RectTransform)view.transform;
-            // Vector2 point = m_Board.rect.min + m_PictureStartOffset + new Vector2(
-            //     (i % Mathf.Max(1, m_PictureColumns)) * m_PictureSpacing.x,
-            //     (i / Mathf.Max(1, m_PictureColumns)) * m_PictureSpacing.y);
-            Vector2 point = new Vector2(
-                Random.Range(-root.rect.width / 2, root.rect.width / 2),
-                Random.Range(-root.rect.height / 2, root.rect.height / 2));
-            
-            rect.position = m_PicturesRoot.TransformPoint(point);
-            rect.rotation = Quaternion.Euler(0, 0, Random.Range(-20, 20));
+
+            var spawn_rect = m_PictureSpawnPos[Mathf.Clamp(i, 0, m_PictureSpawnPos.Count - 1)];
+            rect.position = spawn_rect.TransformPoint(Vector2.zero);
+            rect.rotation = spawn_rect.rotation;
         }
     }
 
@@ -309,9 +315,6 @@ public class InvestigationUI : MonoBehaviour
             if (clue == null)
                 continue;
             text.Append("• ").AppendLine(clue.ClueInformation);
-            text.Append("Źródło: ").AppendLine(clue.Source != null ? clue.Source.SourceName : "nieznane");
-            if (clue.Source != null && !string.IsNullOrWhiteSpace(clue.Source.Description))
-                text.AppendLine(clue.Source.Description);
             text.AppendLine();
         }
         return text.ToString();
