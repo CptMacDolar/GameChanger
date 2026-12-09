@@ -11,6 +11,11 @@ public class LevelManager : MonoBehaviour
     
     private int m_CurrentRoomId = 0;
 
+    public RoomController GetCurrentRoom()
+    {
+        return GetRoomController(m_CurrentRoomId);
+    }
+
     public RoomController GetRoomController(int room_id)
     {
         var room = m_RoomInfos.Find(r => r.RoomId == room_id);
