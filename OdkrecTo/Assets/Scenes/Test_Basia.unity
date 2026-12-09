@@ -2187,18 +2187,6 @@ PrefabInstance:
       propertyPath: cinematicCanvas
       value: 
       objectReference: {fileID: 1509233111}
-    - target: {fileID: 612958355102215958, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
-      propertyPath: Cinematics.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 612958355102215958, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
-      propertyPath: 'Cinematics.Array.data[0]'
-      value: 
-      objectReference: {fileID: 11400000, guid: f28fe1ccbbde5d849a7920296187895a, type: 2}
-    - target: {fileID: 612958355102215958, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
-      propertyPath: TEMP_DEBUG_CinematicToPlay
-      value: 
-      objectReference: {fileID: 11400000, guid: f28fe1ccbbde5d849a7920296187895a, type: 2}
     - target: {fileID: 4460709214094336794, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.69184
@@ -2247,14 +2235,6 @@ PrefabInstance:
       propertyPath: m_UIManager
       value: 
       objectReference: {fileID: 130683805}
-    - target: {fileID: 4864484072864632196, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
-      propertyPath: m_CinematicController
-      value: 
-      objectReference: {fileID: 1863850790}
-    - target: {fileID: 4864484072864632196, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
-      propertyPath: m_DialogueWithChoiceManager
-      value: 
-      objectReference: {fileID: 1863850789}
     - target: {fileID: 5295762600989027341, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
       propertyPath: m_Name
       value: GameManager
@@ -2262,10 +2242,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5295762600989027341, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1863850789}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
 --- !u!1 &1177194347
 GameObject:
@@ -4436,35 +4413,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
---- !u!1 &1863850784 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5295762600989027341, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
-  m_PrefabInstance: {fileID: 1165694346}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1863850789
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1863850784}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ed319bdb86fcc4443a9a57891b8ea97c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DialogueWithChoiceManager
-  UIPrefab: {fileID: 5295762600989027341, guid: dc3bf3d27ae372649b017d20656708aa, type: 3}
---- !u!114 &1863850790 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 612958355102215958, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
-  m_PrefabInstance: {fileID: 1165694346}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1863850784}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 35ec8e2397849af4384d374632590f79, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CinematicController
 --- !u!1 &1897589626
 GameObject:
   m_ObjectHideFlags: 0

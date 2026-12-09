@@ -1216,7 +1216,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 595e9afb56c90304f848d462ceb65404, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
-  GameSceneName: Test_Maciek
+  GameSceneName: Main
 --- !u!1 &1585801220
 GameObject:
   m_ObjectHideFlags: 0
