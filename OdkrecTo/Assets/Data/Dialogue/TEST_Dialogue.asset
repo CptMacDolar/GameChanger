@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03fbcbc3ec2679c44bd72c5bfa1eb445, type: 3}
+  m_Name: TEST_Dialogue
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueWithChoiceData
+  speakerText: What do you want to know
+  ChoiceA:
+    ChoiceText: Choice one
+    Response: Response one
+    GrantedClue: {fileID: 0}
+  ChoiceB:
+    ChoiceText: Choice two
+    Response: 'Response two '
+    GrantedClue: {fileID: 0}

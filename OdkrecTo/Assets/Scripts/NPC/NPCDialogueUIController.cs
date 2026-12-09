@@ -7,26 +7,52 @@ using UnityEngine.UI;
 public class NPCDialogueUIController : MonoBehaviour
 {
     [Header("UI References")]
-    protected GameObject DialogueCanvas;
-    protected TMP_Text TextWidget;
+    [SerializeField] private GameObject DialogueCanvas;
+    [SerializeField] private TMP_Text TextWidget;
 
     [TextArea(2, 4)]
-    public List<Text> DialogueLines = new List<Text>();
+    public List<string> DialogueLines = new List<string>();
 
-    public bool bIsActive = false;
+    private bool bIsActive = false;
     private int currentIndex = 0;
+    public float singleCharTypeDelay = 0.05f;
+    public float TextDelay = 1.0f;
 
     private void Awake()
     {
         DialogueCanvas.SetActive(false);
     }
 
+    void Start()
+    {
+    }
+
     public void StartDialogue()
     {
-        bIsActive = true;
-        DialogueCanvas.SetActive(true);
+        if (!bIsActive)
+        {
+            bIsActive = true;
+            DialogueCanvas.SetActive(true);
 
+            StartCoroutine(PlayPanels());
+        }
+    }
 
+    private IEnumerator PlayPanels()
+    {
+        foreach (string line in DialogueLines)
+        {
+            TextWidget.text = "";
+            foreach (char letter in line)
+            {
+                TextWidget.text += letter;
+                yield return new WaitForSeconds(singleCharTypeDelay);
+            }
 
+            yield return new WaitForSeconds(TextDelay);
+        }
+
+        bIsActive = false;
+        DialogueCanvas.SetActive(false);
     }
 }
