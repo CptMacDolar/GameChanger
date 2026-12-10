@@ -62,7 +62,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 7
 --- !u!61 &2083830751779766080
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -203,6 +203,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4409376228275385996}
   - component: {fileID: 4629309723300240133}
+  - component: {fileID: 6911341145252231118}
   m_Layer: 0
   m_Name: human
   m_TagString: Untagged
@@ -283,4 +284,19 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
+--- !u!114 &6911341145252231118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8916439400076429143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7daba3c035f46f3aeb56326b038c557, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCBreathing
+  spriteRenderer: {fileID: 4629309723300240133}
+  scaleIncreasePercent: 3
+  halfCycleDuration: 1.2
