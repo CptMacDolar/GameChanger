@@ -13,5 +13,7 @@ MonoBehaviour:
   m_Name: ClueData_2
   m_EditorClassIdentifier: Assembly-CSharp::ClueData
   ClueTitle: "Rejestr wypo\u017Cycze\u0144"
-  ClueSubtitle: Iga
-  ClueInformation: "Iga wypo\u017Cycza\u0142a aparata w godzinach 10:25-10:40"
+  ClueSubtitle: 
+  ClueInformation: "Zapis z sekretariatu wskazuje na to, \u017Ce Iga wypo\u017Cyczy\u0142a
+    aparat nr.2 na 25 min w godzinach, w kt\xF3rych zosta\u0142o wykonane zdj\u0119cie
+    z plakatu."
