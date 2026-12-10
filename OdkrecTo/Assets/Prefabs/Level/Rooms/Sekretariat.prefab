@@ -172,11 +172,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 6046375955653663884, guid: cd942fe45e2ce2e4ab4a123d7f0211d0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.46
+      value: 7.43
       objectReference: {fileID: 0}
     - target: {fileID: 6046375955653663884, guid: cd942fe45e2ce2e4ab4a123d7f0211d0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.72
+      value: -0.68
       objectReference: {fileID: 0}
     - target: {fileID: 6046375955653663884, guid: cd942fe45e2ce2e4ab4a123d7f0211d0, type: 3}
       propertyPath: m_LocalPosition.z
@@ -212,12 +212,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6364930183663691976, guid: cd942fe45e2ce2e4ab4a123d7f0211d0, type: 3}
       propertyPath: m_Name
-      value: ClueObject (2)
+      value: ClueObject
       objectReference: {fileID: 0}
     - target: {fileID: 7395976779303452309, guid: cd942fe45e2ce2e4ab4a123d7f0211d0, type: 3}
       propertyPath: m_Clue
       value: 
-      objectReference: {fileID: 11400000, guid: 6b0763927b178804fb0de446550947d6, type: 2}
+      objectReference: {fileID: 11400000, guid: 4529240375dbf734b8a422f4934d76a9, type: 2}
     - target: {fileID: 7767297896910141554, guid: cd942fe45e2ce2e4ab4a123d7f0211d0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.434
@@ -244,7 +244,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8731235940791896790, guid: cd942fe45e2ce2e4ab4a123d7f0211d0, type: 3}
       propertyPath: m_Size.y
-      value: 3.0291882
+      value: 5.504429
       objectReference: {fileID: 0}
     - target: {fileID: 8731235940791896790, guid: cd942fe45e2ce2e4ab4a123d7f0211d0, type: 3}
       propertyPath: m_Offset.x
@@ -252,7 +252,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8731235940791896790, guid: cd942fe45e2ce2e4ab4a123d7f0211d0, type: 3}
       propertyPath: m_Offset.y
-      value: -0.760134
+      value: -1.9977541
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

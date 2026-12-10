@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03fbcbc3ec2679c44bd72c5bfa1eb445, type: 3}
   m_Name: Dialogue_2
   m_EditorClassIdentifier: Assembly-CSharp::DialogueWithChoiceData
+  SpeakerName: Iga
   speakerText: "Tak, robi\u0142am zdj\u0119cia podczas przygotowa\u0144, ale podawa\u0142am
     te\u017C innym osobom aparat, a co? By\u0142o w sumie tam kilka os\xF3b\u2026
     Nie pami\u0119tam jak to by\u0142o i co uchwyci\u0142am. "
