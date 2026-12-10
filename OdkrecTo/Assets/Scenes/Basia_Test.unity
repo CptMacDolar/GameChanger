@@ -1949,6 +1949,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: OutOfTimeNewLoop
       objectReference: {fileID: 0}
+    - target: {fileID: 7359468114247313377, guid: 2b431d14880698349950a9e345937d69, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2525,6 +2529,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
   m_MapUI: {fileID: 40755377}
   m_InvestigationUI: {fileID: 868120203}
+  m_BookOpenIcon: {fileID: 0}
+  m_BookClosedIcon: {fileID: 0}
+  m_BookIconImage: {fileID: 0}
   m_InvestigationManager: {fileID: 979200641}
   m_InvestigationPopup: {fileID: 796826914}
   m_PopupButton: {fileID: 796826915}
@@ -3085,6 +3092,10 @@ PrefabInstance:
       propertyPath: m_CinematicController
       value: 
       objectReference: {fileID: 2044882176}
+    - target: {fileID: 4864484072864632196, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
+      propertyPath: m_outOfTimeController
+      value: 
+      objectReference: {fileID: 2044882181}
     - target: {fileID: 5295762600989027341, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
       propertyPath: m_Name
       value: GameManager
