@@ -11,6 +11,10 @@ public class UIManager : MonoBehaviour
     [SerializeField] private InvestigationUI m_InvestigationUI;
     public InvestigationUI InvestigationUI => m_InvestigationUI;
 
+    [SerializeField] private Sprite m_BookOpenIcon;
+    [SerializeField] private Sprite m_BookClosedIcon;
+    [SerializeField] private Image m_BookIconImage;
+
     [Header("Investigation Popup")]
     [SerializeField] private InvestigationManager m_InvestigationManager;
     [SerializeField] private RectTransform m_InvestigationPopup;
@@ -197,6 +201,9 @@ public class UIManager : MonoBehaviour
     {
         if (m_InvestigationPanel != null)
             SetPanelVisible(m_InvestigationPanel, !m_InvestigationPanel.WantsToBeVisible);
+
+
+        m_BookIconImage.sprite = m_InvestigationPanel.WantsToBeVisible ? m_BookOpenIcon : m_BookClosedIcon;
     }
 
     private void SetPanelVisible(PanelTransition panel, bool visible)

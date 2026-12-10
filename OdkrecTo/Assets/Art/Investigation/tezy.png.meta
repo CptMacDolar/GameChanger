@@ -1,0 +1,259 @@
+fileFormatVersion: 2
+guid: 2a6644dd5c2d7e64a9db02a055bda556
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2089242566542923565
+    second: tezy_0
+  - first:
+      213: 8864116186730994095
+    second: tezy_1
+  - first:
+      213: 2774353146839296243
+    second: tezy_2
+  - first:
+      213: 182363707361230489
+    second: tezy_3
+  - first:
+      213: -1389492990956884919
+    second: tezy_4
+  - first:
+      213: 7307970952180497188
+    second: tezy_5
+  - first:
+      213: -6666706125187671242
+    second: tezy_6
+  - first:
+      213: 6842031464152440649
+    second: tezy_7
+  - first:
+      213: 5955535908034402987
+    second: tezy_8
+  - first:
+      213: -996920100788442965
+    second: tezy_9
+  - first:
+      213: 291772769028398880
+    second: tezy_10
+  - first:
+      213: 4665341481596087759
+    second: tezy_11
+  - first:
+      213: 4128375952697412049
+    second: tezy_12
+  - first:
+      213: 5569091209734537534
+    second: tezy_13
+  - first:
+      213: 2488995549619329204
+    second: tezy_14
+  - first:
+      213: 1499163912129708869
+    second: tezy_15
+  - first:
+      213: 7137221630793366238
+    second: tezy_16
+  - first:
+      213: -5113671905175362764
+    second: tezy_17
+  - first:
+      213: -8091416101149083980
+    second: tezy_18
+  - first:
+      213: 6004660615230574878
+    second: tezy_19
+  - first:
+      213: 1396423572108939461
+    second: tezy_20
+  - first:
+      213: 5682558555481138567
+    second: tezy_21
+  - first:
+      213: -2135948223760018698
+    second: tezy_22
+  - first:
+      213: 1382384832829767182
+    second: tezy_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: tezy_0
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 123
+        width: 193
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d279a648b0b7efc10800000000000000
+      internalID: 2089242566542923565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tezy_1
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 11
+        width: 282
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa914ed25baa30b70800000000000000
+      internalID: 8864116186730994095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 57e1ffeda957bc04483361bba16e5b9f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      tezy_0: 2089242566542923565
+      tezy_1: 8864116186730994095
+      tezy_10: 291772769028398880
+      tezy_11: 4665341481596087759
+      tezy_12: 4128375952697412049
+      tezy_13: 5569091209734537534
+      tezy_14: 2488995549619329204
+      tezy_15: 1499163912129708869
+      tezy_16: 7137221630793366238
+      tezy_17: -5113671905175362764
+      tezy_18: -8091416101149083980
+      tezy_19: 6004660615230574878
+      tezy_2: 2774353146839296243
+      tezy_20: 1396423572108939461
+      tezy_21: 5682558555481138567
+      tezy_22: -2135948223760018698
+      tezy_23: 1382384832829767182
+      tezy_24: -1606446235
+      tezy_25: 1184903527
+      tezy_3: 182363707361230489
+      tezy_4: -1389492990956884919
+      tezy_5: 7307970952180497188
+      tezy_6: -6666706125187671242
+      tezy_7: 6842031464152440649
+      tezy_8: 5955535908034402987
+      tezy_9: -996920100788442965
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
