@@ -919,7 +919,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!114 &796826916 stripped
 MonoBehaviour:
@@ -930,7 +930,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!224 &868120199 stripped
 RectTransform:
@@ -1556,8 +1556,9 @@ MonoBehaviour:
   m_InvestigationPopup: {fileID: 796826914}
   m_PopupButton: {fileID: 796826915}
   m_PopupText: {fileID: 796826916}
-  m_CluePopupText: "Znalaz\u0142e\u015B now\u0105 wskaz\u00F3wk\u0119"
+  m_CluePopupText: "Znalaz\u0142e\u015B now\u0105 wskaz\xF3wk\u0119"
   m_PicturePopupText: "Znalaz\u0142e\u015B nowe zdj\u0119cie"
+  m_MixedPopupText: "Znalaz\u0142e\u015B nowe wskaz\xF3wki i zdj\u0119cia"
   m_PopupShowDuration: 0.32
   m_PopupHideDuration: 0.2
   m_PanelOpenDuration: 0.42
@@ -2846,17 +2847,61 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1943248344191700314, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 45.2329
+      objectReference: {fileID: 0}
+    - target: {fileID: 1943248344191700314, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9574586
+      objectReference: {fileID: 0}
+    - target: {fileID: 1943248344191700314, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.28857058
+      objectReference: {fileID: 0}
+    - target: {fileID: 1943248344191700314, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 82
+      objectReference: {fileID: 0}
+    - target: {fileID: 1943248344191700314, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -21.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1943248344191700314, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 33.545
+      objectReference: {fileID: 0}
     - target: {fileID: 5832860300731640134, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
       propertyPath: m_InvestigationManager
       value: 
       objectReference: {fileID: 979200641}
+    - target: {fileID: 6668173774423713947, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 705.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6668173774423713947, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 292.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8393348063237110047, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
+      propertyPath: m_text
+      value: Zmiana Tezy
+      objectReference: {fileID: 0}
+    - target: {fileID: 8393348063237110047, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
+      propertyPath: m_fontSize
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 8393348063237110047, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 8977768422835231012, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
       propertyPath: m_Name
       value: DraggingPicturesPuzzle
       objectReference: {fileID: 0}
     - target: {fileID: 8977768422835231012, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
