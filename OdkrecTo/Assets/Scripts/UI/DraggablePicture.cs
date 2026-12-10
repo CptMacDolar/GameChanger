@@ -70,6 +70,7 @@ public class DraggablePicture : MonoBehaviour, IBeginDragHandler, IDragHandler, 
         m_PointerId = eventData.pointerId;
         m_PointerOffset = m_Board.InverseTransformPoint(m_RectTransform.position) - (Vector3)pointer;
         transform.SetAsLastSibling();
+        transform.TweenScale(this, Vector3.one * 1, 0.25f);
         OnDrag(eventData);
     }
 
@@ -118,6 +119,7 @@ public class DraggablePicture : MonoBehaviour, IBeginDragHandler, IDragHandler, 
             m_CurrentSlot = closestSlot;
             MoveCenterTo(closestSlot.Center);
             transform.rotation = closestSlot.transform.rotation;
+            transform.TweenScale(this, Vector3.one * 1.5f, 0.25f);
         }
     }
 

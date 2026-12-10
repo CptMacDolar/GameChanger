@@ -32,6 +32,9 @@ public class InvestigationUI : MonoBehaviour
     [SerializeField] private UnityEvent m_OnCorrectArrangement = new UnityEvent();
     [SerializeField] private UnityEvent m_OnIncorrectArrangement = new UnityEvent();
 
+    [SerializeField] private Image m_CorrectOrder;
+    [SerializeField] private Image m_WrongOrder;
+
     private PictureSlot[] m_Slots = new PictureSlot[0];
     private readonly List<InvestigationManager.SlotState> m_SlotStates = new List<InvestigationManager.SlotState>();
     private InvestigationManager m_SubscribedManager;
@@ -52,15 +55,6 @@ public class InvestigationUI : MonoBehaviour
     {
         if (m_Started)
             Bind();
-
-        foreach (var spaw_pos in m_PictureSpawnPos)
-        {
-            var debug_view = spaw_pos.GetComponentInChildren<Image>();
-            if(debug_view)
-            {
-                debug_view.gameObject.SetActive(false);
-            }
-        }
     }
 
     private void OnDisable()
@@ -394,6 +388,9 @@ public class InvestigationUI : MonoBehaviour
                     m_ResultText.text = "Poprawne ułożenie!";
                     break;
             }
+
+            m_CorrectOrder.gameObject.SetActive(result.Status == InvestigationManager.ArrangementStatus.Correct);
+            m_WrongOrder.gameObject.SetActive(result.Status == InvestigationManager.ArrangementStatus.Incorrect);
         }
 
         if (result.IsCorrect)
