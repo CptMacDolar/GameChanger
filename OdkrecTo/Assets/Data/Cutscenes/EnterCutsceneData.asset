@@ -15,11 +15,11 @@ MonoBehaviour:
   dialogueLines:
   - Line: <Szkolny dzwonek>
     Speaker: ...
-  - Line: <Gwara na korytarzu>
+  - Line: <Gwar na korytarzu>
     Speaker: ...
   - Line: Ale wredna zagrywka.
     Speaker: 'BARTEK:'
-  - Line: "Ciekawe kto to zrobi\u0142 Kamie."
+  - Line: "Ciekawe, kto to zrobi\u0142 Kamie."
     Speaker: 'BARTEK:'
   - Line: "Mam nadziej\u0119, \u017Ce nikt z naszej klasy."
     Speaker: 'LENA:'
@@ -31,7 +31,7 @@ MonoBehaviour:
     Speaker: 'BARTEK:'
   - Line: "Przecie\u017C Olek tak\u0105 nosi\u0142."
     Speaker: 'LENA:'
-  - Line: <Gwara cichenie>
+  - Line: <Gwar cichnie>
     Speaker: ...
   - Line: Olek,
     Speaker: 'BARTEK:'
