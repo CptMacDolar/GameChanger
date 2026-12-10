@@ -34,8 +34,12 @@ public class GameManager : MonoBehaviour
     public DialogueWithChoiceManager DialogueWithChoiceManager => m_DialogueWithChoiceManager;
    
     [SerializeField]
+    private OutOfTimeTransitionController m_outOfTimeController;
+    public OutOfTimeTransitionController OutOfTimeController  => m_outOfTimeController;
+
+    [SerializeField]
     private CountdownTimer m_coutdownmanager;
-    public CountdownTimer CountdownTimer  =>  m_coutdownmanager;
+    public CountdownTimer CountdownTimer => m_coutdownmanager;
 
     private void Awake()
     {

@@ -15,7 +15,7 @@ public class OutOfTimeTransitionController : MonoBehaviour
 
     private void OnEnable()
     {
-        GameManager.Instance.CountdownTimer.OnTimerEnded += HandleTimerEnded;
+        GameManager.Instance.CountdownTimer.OnTimerEnded += NewLoop;
         Cutscene.SetActive(false);
         Background.SetActive(false);
     }
@@ -23,7 +23,7 @@ public class OutOfTimeTransitionController : MonoBehaviour
     private void OnDisable()
     {
         if (GameManager.Instance != null)
-            GameManager.Instance.CountdownTimer.OnTimerEnded -= HandleTimerEnded;
+            GameManager.Instance.CountdownTimer.OnTimerEnded -= NewLoop;
 
         if (animationCoroutine != null)
         {
@@ -32,7 +32,7 @@ public class OutOfTimeTransitionController : MonoBehaviour
         }
     }
 
-    private void HandleTimerEnded()
+    public void NewLoop()
     {
         if (animationCoroutine != null)
             return;
