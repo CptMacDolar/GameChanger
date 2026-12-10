@@ -9,7 +9,7 @@ public struct SingleChoiceData
     [TextArea(2, 4)]
     public string Response;
     public ClueData GrantedClue;
-    private bool bWasAlreadyChosen; 
+    public InvestigationPictureData GrantedPicture;
 }
 
 [CreateAssetMenu(fileName = "NewDialogueWithChoice")]

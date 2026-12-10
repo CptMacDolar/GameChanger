@@ -40,4 +40,13 @@ public class CountdownTimer : MonoBehaviour
         m_TimeRemaining = m_TimerDuration;
     }
     
+    public void PauseTimer()
+    {
+        timerRunning = true;
+    }
+
+    public void UnpauseTimer()
+    {
+        timerRunning = true;
+    }
  }

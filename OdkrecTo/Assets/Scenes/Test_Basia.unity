@@ -4869,6 +4869,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 35ec8e2397849af4384d374632590f79, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CinematicController
+  bVeryFastCinematics: 0
+  bPlayCinematicOnStart: 0
   TEMP_DEBUG_CinematicToPlay: {fileID: 0}
   Cinematics: []
   cinematicCanvas: {fileID: 1509233111}

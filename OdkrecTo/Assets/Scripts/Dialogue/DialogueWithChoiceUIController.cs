@@ -54,7 +54,17 @@ public class DialogueWithChoiceUIController : MonoBehaviour
     void MakeChoice(SingleChoiceData Choice, char choiceId)
     {
         TextWidget.text = Choice.Response;
-        GameManager.Instance.InvestigationManager.AddClue(Choice.GrantedClue);
+
+        if (Choice.GrantedClue)
+        {
+            GameManager.Instance.InvestigationManager.AddClue(Choice.GrantedClue);
+        }
+
+        if (Choice.GrantedPicture)
+        {
+            GameManager.Instance.InvestigationManager.AddPicture(Choice.GrantedPicture);
+        }
+        
         closeButton.gameObject.SetActive(true);
         choiceA.gameObject.SetActive(false);
         choiceB.gameObject.SetActive(false);
