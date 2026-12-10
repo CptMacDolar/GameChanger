@@ -265,6 +265,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 55058103448243450, guid: a5d2392287fcc934fab577abee6e2864, type: 3}
+      insertIndex: 0
+      addedObject: {fileID: 9006528213772221616}
+    - targetCorrespondingSourceObject: {fileID: 55058103448243450, guid: a5d2392287fcc934fab577abee6e2864, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2106675533092090630}
     - targetCorrespondingSourceObject: {fileID: 55058103448243450, guid: a5d2392287fcc934fab577abee6e2864, type: 3}
@@ -276,6 +279,76 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 55058103448243450, guid: a5d2392287fcc934fab577abee6e2864, type: 3}
   m_PrefabInstance: {fileID: 3028030716052920774}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4219008868273723935
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3082189379998078268}
+    m_Modifications:
+    - target: {fileID: 5075965280706930351, guid: a7e2a298e7f31bf4e80b0a200827fd0f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 6.49
+      objectReference: {fileID: 0}
+    - target: {fileID: 5075965280706930351, guid: a7e2a298e7f31bf4e80b0a200827fd0f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -4.89
+      objectReference: {fileID: 0}
+    - target: {fileID: 5075965280706930351, guid: a7e2a298e7f31bf4e80b0a200827fd0f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5075965280706930351, guid: a7e2a298e7f31bf4e80b0a200827fd0f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5075965280706930351, guid: a7e2a298e7f31bf4e80b0a200827fd0f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5075965280706930351, guid: a7e2a298e7f31bf4e80b0a200827fd0f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5075965280706930351, guid: a7e2a298e7f31bf4e80b0a200827fd0f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5075965280706930351, guid: a7e2a298e7f31bf4e80b0a200827fd0f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5075965280706930351, guid: a7e2a298e7f31bf4e80b0a200827fd0f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5075965280706930351, guid: a7e2a298e7f31bf4e80b0a200827fd0f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5944115231867398799, guid: a7e2a298e7f31bf4e80b0a200827fd0f, type: 3}
+      propertyPath: m_Name
+      value: NPC_Roch_With_Choice_Dialogue
+      objectReference: {fileID: 0}
+    - target: {fileID: 5944115231867398799, guid: a7e2a298e7f31bf4e80b0a200827fd0f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7513680901514292861, guid: a7e2a298e7f31bf4e80b0a200827fd0f, type: 3}
+      propertyPath: DialogueData
+      value: 
+      objectReference: {fileID: 11400000, guid: 429b9a1243e46684fa58d861308dade3, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a7e2a298e7f31bf4e80b0a200827fd0f, type: 3}
+--- !u!4 &9006528213772221616 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5075965280706930351, guid: a7e2a298e7f31bf4e80b0a200827fd0f, type: 3}
+  m_PrefabInstance: {fileID: 4219008868273723935}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5680552993641394058
 PrefabInstance:

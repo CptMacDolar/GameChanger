@@ -20,15 +20,13 @@ MonoBehaviour:
       je\u015Bli si\u0119 \u017Ale czujesz."
     Response: "Uff\u2026 Dzi\u0119ki, wol\u0119 nie miesza\u0107 si\u0119 w te sprawy.
       Nie by\u0142o mnie przy tej sytuacji i kropka. S\u0142ysza\u0142am, \u017Ce
-      Bartek tam by\u0142 - tak, to on musia\u0142 robi\u0107 to zdj\u0119cie. (-
-      Bartek zrobi\u0142 zdj\u0119cie Olkowi)"
-    GrantedClue: {fileID: 0}
-    GrantedPicture: {fileID: 0}
+      Bartek tam by\u0142 - tak, to on musia\u0142 robi\u0107 to zdj\u0119cie."
+    GrantedClue: {fileID: 11400000, guid: 87b7ccbb26a02784ab8fbca2697cf99a, type: 2}
+    GrantedPicture: {fileID: 11400000, guid: 184eb043678a61049886245b401edd6b, type: 2}
   ChoiceB:
     ChoiceText: "Kto jeszcze tam z tob\u0105 by\u0142?\r\n"
     Response: "No by\u0142am ja i\u2026 Olek i\u2026 Kamila. Troch\u0119 inaczej
       wygl\u0105da\u0142 orygina\u0142 tego zdj\u0119cia, ale ja przes\u0142a\u0142am
-      je od razu do Franka! Nic nie zrobi\u0142am, obiecuje. (+ Iga zrobi\u0142a
-      zdj\u0119cie Olkowi, wygl\u0105da\u0142o inaczej)"
-    GrantedClue: {fileID: 0}
-    GrantedPicture: {fileID: 0}
+      je od razu do Franka! Nic nie zrobi\u0142am, obiecuje."
+    GrantedClue: {fileID: 11400000, guid: 87b7ccbb26a02784ab8fbca2697cf99a, type: 2}
+    GrantedPicture: {fileID: 11400000, guid: 39e7dc5af9eaad044ae7ee654641f350, type: 2}

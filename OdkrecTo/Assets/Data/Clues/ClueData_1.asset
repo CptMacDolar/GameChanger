@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1504e7cab6e87b34a95d1432de9cfda2, type: 3}
   m_Name: ClueData_1
   m_EditorClassIdentifier: Assembly-CSharp::ClueData
-  ClueTitle: Bransoletka
-  ClueSubtitle: Biblioteka
-  ClueInformation: "Osoba ze zdj\u0119cia ma zielono-czerwon\u0105 bransoletk\u0119,
-    tak\u0105 jak Olek."
-  ClueImage: {fileID: 0}
-  IsTrue: 1
+  ClueTitle: Wydruk gazetki
+  ClueSubtitle: "z drukuj\u0105cym gazetk\u0119 "
+  ClueInformation: "Odblokowuje si\u0119 po rozmowie z drukuj\u0105cym gazetk\u0119\r\nJak
+    zobaczy\u0142 zdj\u0119cie Olka to by\u0142 pewny, \u017Ce ten mia\u0142 dok\u0142adnie
+    to na my\u015Bli. \u017Be chcia\u0142 zniszczy\u0107 plakat, dlatego wpad\u0142
+    na ten pomys\u0142."

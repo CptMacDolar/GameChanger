@@ -22,11 +22,11 @@ MonoBehaviour:
     Response: "Kacper powiedzia\u0142 kiedy\u015B, \u017Ce Olek ma problem do Kamili.
       Teraz wszystkie kropki si\u0119 \u0142\u0105cz\u0105. Wiedzia\u0142, \u017Ce
       nie b\u0119dzie nikogo opr\xF3cz niej, wi\u0119c zero \u015Bwiadk\xF3w."
-    GrantedClue: {fileID: 11400000, guid: 79b64bbc2b114654295610fa06e6fe22, type: 2}
-    GrantedPicture: {fileID: 0}
+    GrantedClue: {fileID: 11400000, guid: 3cad7ac009b8a2b45ad8f36b62af3ef4, type: 2}
+    GrantedPicture: {fileID: 11400000, guid: 8d621619ab7decf4c9fd2d75d97389cb, type: 2}
   ChoiceB:
     ChoiceText: "Kiedy si\u0119 m\xF3g\u0142 zaczai\u0107?"
     Response: "Wtedy kiedy je rozwiesza\u0142a! Albo\u2026 po przerwie? Chyba czeka\u0142
       a\u017C odejdzie od niego, bo ze sob\u0105 rozmawiali przed matematyk\u0105."
-    GrantedClue: {fileID: 0}
-    GrantedPicture: {fileID: 0}
+    GrantedClue: {fileID: 11400000, guid: 3cad7ac009b8a2b45ad8f36b62af3ef4, type: 2}
+    GrantedPicture: {fileID: 11400000, guid: f19d2493f99974b4a936c143ae2cb893, type: 2}

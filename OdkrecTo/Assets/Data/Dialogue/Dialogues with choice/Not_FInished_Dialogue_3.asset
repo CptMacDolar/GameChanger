@@ -10,17 +10,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 03fbcbc3ec2679c44bd72c5bfa1eb445, type: 3}
-  m_Name: NOT_FINISHED_Dialogue_4
+  m_Name: Not_FInished_Dialogue_3
   m_EditorClassIdentifier: Assembly-CSharp::DialogueWithChoiceData
-  speakerText: "Doda\u0142 podpis bo mu kazano, nie wie czemu. Nie zna si\u0119 na
-    tym w sumie."
+  speakerText: "O, to zdj\u0119cie jak Olek psuje plakat Kamili. Jak przycina\u0142em
+    je do gazetki to widzia\u0142em w jego oczach, \u017Ce chcia\u0142 to zrobi\u0107!
+    Serio, jak dosta\u0142em orygina\u0142 od Igi to to, \u017Ce jest s\u0142abszym
+    kandydatem od razu si\u0119 potwierdzi\u0142o."
   ChoiceA:
     ChoiceText: placeholder
-    Response: 'Minus '
+    Response: Minus
     GrantedClue: {fileID: 0}
-    GrantedPicture: {fileID: 0}
+    GrantedPicture: {fileID: 11400000, guid: c9277ad614f0ad0428f1e0ac6bab91bf, type: 2}
   ChoiceB:
     ChoiceText: placeholder
     Response: plus
     GrantedClue: {fileID: 0}
-    GrantedPicture: {fileID: 0}
+    GrantedPicture: {fileID: 11400000, guid: b7d18f27c686e6840a966a14957468f5, type: 2}
