@@ -14,7 +14,6 @@ public class UIManager : MonoBehaviour
     [Header("Investigation Popup")]
     [SerializeField] private InvestigationManager m_InvestigationManager;
     [SerializeField] private RectTransform m_InvestigationPopup;
-    [SerializeField] private MainMenu m_PauseMenu;
     [SerializeField] private UnityEngine.UI.Button m_PopupButton;
     [SerializeField] private TMP_Text m_PopupText;
     [SerializeField, TextArea] private string m_CluePopupText = "Znalazłeś nową wskazówkę";
@@ -26,6 +25,9 @@ public class UIManager : MonoBehaviour
     [Header("Panel Transitions")]
     [SerializeField, Min(0f)] private float m_PanelOpenDuration = 0.42f;
     [SerializeField, Min(0f)] private float m_PanelCloseDuration = 0.30f;
+
+    [SerializeField] private MainMenu m_PauseMenu;
+    [SerializeField] private CutsceneDialogueController m_OpenCutscene;
 
     private const float PopupHiddenScale = 0.75f;
     private const float PanelHiddenScale = 0.65f;
@@ -293,6 +295,6 @@ public class UIManager : MonoBehaviour
     public bool AnyPanelOpen()
     {
         return m_MapPanel?.IsActive == true || m_PausePanel?.IsActive == true ||
-            m_InvestigationPanel?.IsActive == true;
+            m_InvestigationPanel?.IsActive == true || m_OpenCutscene?.gameObject.activeSelf == true;
     }
 }

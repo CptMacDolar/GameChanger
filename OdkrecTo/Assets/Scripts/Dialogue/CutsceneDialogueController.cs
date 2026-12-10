@@ -27,6 +27,12 @@ public class CutsceneDialogueController : MonoBehaviour
         fade = null;
     }
 
+    public void CloseCutscene()
+    {
+        GameManager.Instance.CountdownTimer.StartTimer();
+        gameObject.SetActive(false);
+    }
+
     public void ShowNextText()
     {
         if (!CanPlayDialogue() || nextDialogueIndex >= cutsceneData.DialogueLines.Count)
