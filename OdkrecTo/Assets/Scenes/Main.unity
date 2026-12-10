@@ -798,6 +798,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: 3829479726987938329, guid: 532c91c0fac95824c99f6d2e9c440e2d, type: 3}
+      propertyPath: PauseTime
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5209636721881617203, guid: 532c91c0fac95824c99f6d2e9c440e2d, type: 3}
       propertyPath: m_Name
       value: MainMenuPanel
@@ -3343,42 +3347,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 375715266}
     m_Modifications:
-    - target: {fileID: 58533128916393602, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 845756376273952126, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 211.096
-      objectReference: {fileID: 0}
-    - target: {fileID: 845756376273952126, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 281.303
-      objectReference: {fileID: 0}
-    - target: {fileID: 845756376273952126, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 836
-      objectReference: {fileID: 0}
-    - target: {fileID: 845756376273952126, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -22
-      objectReference: {fileID: 0}
-    - target: {fileID: 1857645413455785858, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: -8647701362631412855, guid: 7af5d50f125a44e4d81adab58d57f531, type: 3}
-    - target: {fileID: 1857645413455785858, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_PreserveAspect
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2044055490508493272, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_Type
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2044055490508493272, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: -1472685867982398199, guid: 5e2be83dbc2f86147998e0fa8239365f, type: 3}
     - target: {fileID: 2478606496426205055, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
       propertyPath: m_Name
       value: Hud
@@ -3387,10 +3355,6 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1693260064}
-    - target: {fileID: 3292804229296741045, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 29
-      objectReference: {fileID: 0}
     - target: {fileID: 4240082083472512918, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -3470,58 +3434,6 @@ PrefabInstance:
     - target: {fileID: 4240082083472512918, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5360743313423537195, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5774464567012793134, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_fontAsset
-      value: 
-      objectReference: {fileID: 11400000, guid: b6cd86051c239d246a884382dc682228, type: 2}
-    - target: {fileID: 5774464567012793134, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_fontColor.b
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5774464567012793134, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_fontColor.g
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5774464567012793134, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_fontColor.r
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5774464567012793134, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_sharedMaterial
-      value: 
-      objectReference: {fileID: 2929261557034644105, guid: b6cd86051c239d246a884382dc682228, type: 2}
-    - target: {fileID: 5774464567012793134, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4278190080
-      objectReference: {fileID: 0}
-    - target: {fileID: 5774464567012793134, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_hasFontAssetChanged
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6316582719924604087, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: -4937638004907451072, guid: 77cc102e118ee47458d67bd742020d1a, type: 3}
-    - target: {fileID: 7473655465848792244, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 202.9013
-      objectReference: {fileID: 0}
-    - target: {fileID: 7473655465848792244, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 140.3041
-      objectReference: {fileID: 0}
-    - target: {fileID: 7695731076045898123, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -66
-      objectReference: {fileID: 0}
-    - target: {fileID: 7695731076045898123, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -38
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3714,10 +3626,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6602288632507910945, guid: fc9212458f4c03f4cbbaa9fca921438a, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: 2260515292ab7b54a879275a5f745c20, type: 3}
     - target: {fileID: 6823764301401802792, guid: fc9212458f4c03f4cbbaa9fca921438a, type: 3}
       propertyPath: m_Name
       value: Player
@@ -4091,13 +3999,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3870785080960056824, guid: c348f265e28da8948958879eb9b90ed7, type: 3}
+      propertyPath: pause_time
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4661687425873557218, guid: c348f265e28da8948958879eb9b90ed7, type: 3}
       propertyPath: m_Name
       value: EnterCutscene
       objectReference: {fileID: 0}
     - target: {fileID: 4661687425873557218, guid: c348f265e28da8948958879eb9b90ed7, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
