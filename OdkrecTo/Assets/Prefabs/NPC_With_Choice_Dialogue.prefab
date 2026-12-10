@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2083830751779766080}
   - component: {fileID: 7513680901514292861}
   m_Layer: 0
-  m_Name: NPC_With_Choice_Dialogue 1
+  m_Name: NPC_With_Choice_Dialogue
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -122,7 +122,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractibleWithDialogueWithChoice
   m_InteractionSoundId: 201
   DialogueData: {fileID: 0}
-  SpriteRenderer: {fileID: 4629309723300240133}
 --- !u!1 &8916439400076429143
 GameObject:
   m_ObjectHideFlags: 0
