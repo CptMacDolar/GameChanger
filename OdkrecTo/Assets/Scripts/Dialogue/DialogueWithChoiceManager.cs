@@ -28,6 +28,7 @@ public class DialogueWithChoiceManager : MonoBehaviour
         }
         if (!bIsActive)
         {
+            GameManager.Instance.CountdownTimer.PauseTimer();
             bIsActive = true;
             Debug.Log("Play dialogue with choice");
             ActiveUI = Instantiate(UIPrefab);
@@ -43,6 +44,7 @@ public class DialogueWithChoiceManager : MonoBehaviour
         Destroy(ActiveUI);
         UIController = null;
         bIsActive = false;
+        GameManager.Instance.CountdownTimer.UnpauseTimer();
     }
 
     private void UIController_OnChoiceMade(char choiceId)

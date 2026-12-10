@@ -35,7 +35,7 @@ public class GameManager : MonoBehaviour
    
     [SerializeField]
     private CountdownTimer m_coutdownmanager;
-    public CountdownTimer countdowmanager  =>  m_coutdownmanager;
+    public CountdownTimer CountdownTimer  =>  m_coutdownmanager;
 
     private void Awake()
     {
