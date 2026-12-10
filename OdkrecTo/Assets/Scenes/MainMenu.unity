@@ -181,15 +181,15 @@ MonoBehaviour:
     -  narrative designer\nNikola Snoch - grafik\nMonika Gawerek - narrative designer\nSzymon
     Lisowski - programista\n\u0141ukasz Helt - beta tester"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d2cc4145ce114d64fbc88098a7c9144b, type: 2}
-  m_sharedMaterial: {fileID: 545221586764666801, guid: d2cc4145ce114d64fbc88098a7c9144b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b6cd86051c239d246a884382dc682228, type: 2}
+  m_sharedMaterial: {fileID: 2929261557034644105, guid: b6cd86051c239d246a884382dc682228, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -496,7 +496,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &433396705
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1006,8 +1006,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Wyj\u015Bcie"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d2cc4145ce114d64fbc88098a7c9144b, type: 2}
-  m_sharedMaterial: {fileID: 545221586764666801, guid: d2cc4145ce114d64fbc88098a7c9144b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b6cd86051c239d246a884382dc682228, type: 2}
+  m_sharedMaterial: {fileID: 2929261557034644105, guid: b6cd86051c239d246a884382dc682228, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1412,8 +1412,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Tw\xF3rcy"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d2cc4145ce114d64fbc88098a7c9144b, type: 2}
-  m_sharedMaterial: {fileID: 545221586764666801, guid: d2cc4145ce114d64fbc88098a7c9144b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b6cd86051c239d246a884382dc682228, type: 2}
+  m_sharedMaterial: {fileID: 2929261557034644105, guid: b6cd86051c239d246a884382dc682228, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1905,8 +1905,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Graj
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d2cc4145ce114d64fbc88098a7c9144b, type: 2}
-  m_sharedMaterial: {fileID: 545221586764666801, guid: d2cc4145ce114d64fbc88098a7c9144b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b6cd86051c239d246a884382dc682228, type: 2}
+  m_sharedMaterial: {fileID: 2929261557034644105, guid: b6cd86051c239d246a884382dc682228, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
