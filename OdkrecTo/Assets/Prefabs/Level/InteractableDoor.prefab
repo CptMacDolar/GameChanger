@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 455029387717100673}
   - component: {fileID: 3286013244084866852}
   m_Layer: 0
-  m_Name: temp_ai_door
+  m_Name: DoorSprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
