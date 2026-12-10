@@ -1302,7 +1302,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1208552884
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3281,10 +3281,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: EnterCutscene
       objectReference: {fileID: 0}
-    - target: {fileID: 4661687425873557218, guid: c348f265e28da8948958879eb9b90ed7, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3388,7 +3384,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8977768422835231012, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
