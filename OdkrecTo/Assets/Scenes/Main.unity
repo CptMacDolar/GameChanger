@@ -2013,6 +2013,11 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1451311367 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4661687425873557218, guid: c348f265e28da8948958879eb9b90ed7, type: 3}
+  m_PrefabInstance: {fileID: 1967706232}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1541696474
 GameObject:
   m_ObjectHideFlags: 0
@@ -2937,6 +2942,42 @@ PrefabInstance:
       propertyPath: TEMP_DEBUG_CinematicToPlay
       value: 
       objectReference: {fileID: 11400000, guid: f28fe1ccbbde5d849a7920296187895a, type: 2}
+    - target: {fileID: 1368582005569407153, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
+      propertyPath: m_DebugGrantAllInformationOnStart
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1368582005569407153, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
+      propertyPath: OnInvestigationSolved.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1368582005569407153, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
+      propertyPath: OnInvestigationSolved.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1368582005569407153, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
+      propertyPath: OnInvestigationSolved.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1451311367}
+    - target: {fileID: 1368582005569407153, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
+      propertyPath: OnInvestigationSolved.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1368582005569407153, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
+      propertyPath: OnInvestigationSolved.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 1368582005569407153, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
+      propertyPath: OnInvestigationSolved.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 1368582005569407153, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
+      propertyPath: OnInvestigationSolved.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1368582005569407153, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
+      propertyPath: OnInvestigationSolved.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 4256393984368771635, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
       propertyPath: timerText
       value: 
@@ -3700,7 +3741,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4661687425873557218, guid: c348f265e28da8948958879eb9b90ed7, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3799,6 +3840,38 @@ PrefabInstance:
       propertyPath: m_InvestigationManager
       value: 
       objectReference: {fileID: 979200641}
+    - target: {fileID: 5832860300731640134, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
+      propertyPath: m_OnCutsceneRequested.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5832860300731640134, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
+      propertyPath: m_OnCutsceneRequested.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5832860300731640134, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
+      propertyPath: m_OnCutsceneRequested.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1451311367}
+    - target: {fileID: 5832860300731640134, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
+      propertyPath: m_OnCutsceneRequested.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5832860300731640134, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
+      propertyPath: m_OnCutsceneRequested.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 5832860300731640134, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
+      propertyPath: m_OnCutsceneRequested.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 5832860300731640134, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
+      propertyPath: m_OnCutsceneRequested.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5832860300731640134, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
+      propertyPath: m_OnCutsceneRequested.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 8977768422835231012, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
       propertyPath: m_Name
       value: DraggingPicturesPuzzle
