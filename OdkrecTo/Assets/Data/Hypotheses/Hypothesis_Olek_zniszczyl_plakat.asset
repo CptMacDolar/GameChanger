@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Hypothesis_Olek_zniszczyl_plakat
   m_EditorClassIdentifier: Assembly-CSharp::InvestigationHypothesisData
   Title: Olek zniszczyl plakat
-  Description: "Olek jest winny! Chcia\u0142 wykosi\u0107 Kamil\u0119 z wybor\xF3w."
+  Description: "Olek sabotowa\u0142 Kamil\u0119"
+  FinalPicture: {fileID: 21300000, guid: dd2467d0a48202f4789517e7e681a2e9, type: 3}
   Pictures:
   - {fileID: 11400000, guid: 8d621619ab7decf4c9fd2d75d97389cb, type: 2}
   - {fileID: 11400000, guid: 184eb043678a61049886245b401edd6b, type: 2}

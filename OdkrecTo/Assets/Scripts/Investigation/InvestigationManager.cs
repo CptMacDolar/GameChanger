@@ -127,6 +127,21 @@ public class InvestigationManager : MonoBehaviour
         OnPictureAdded?.Invoke();
     }
 
+    public void SelectNextHypothesis()
+    {
+        int currentIndex = SelectedHypothesis != null ? m_Hypotheses.IndexOf(SelectedHypothesis) : -1;
+        for (int offset = 1; offset <= m_Hypotheses.Count; offset++)
+        {
+            int index = (currentIndex + offset) % m_Hypotheses.Count;
+            InvestigationHypothesisData candidate = m_Hypotheses[index];
+            if (candidate == null || candidate == SelectedHypothesis)
+                continue;
+
+            SelectHypothesis(index);
+            return;
+        }
+    }
+
     public bool SelectHypothesis(int index)
     {
         return index >= 0 && index < m_Hypotheses.Count && SelectHypothesis(m_Hypotheses[index]);
