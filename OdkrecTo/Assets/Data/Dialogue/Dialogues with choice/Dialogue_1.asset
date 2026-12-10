@@ -23,7 +23,7 @@ MonoBehaviour:
       nie b\u0119dzie nikogo opr\xF3cz niej, wi\u0119c zero \u015Bwiadk\xF3w. (-
       Olek pr\xF3bowa\u0142 zem\u015Bci\u0107 si\u0119 na Kamili kiedy wiedzia\u0142,
       \u017Ce b\u0119dzie sama)"
-    GrantedClue: {fileID: 0}
+    GrantedClue: {fileID: 11400000, guid: 79b64bbc2b114654295610fa06e6fe22, type: 2}
     GrantedPicture: {fileID: 0}
   ChoiceB:
     ChoiceText: "Kiedy si\u0119 m\xF3g\u0142 zaczai\u0107?"
