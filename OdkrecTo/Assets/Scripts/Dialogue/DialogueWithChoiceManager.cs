@@ -22,6 +22,7 @@ public class DialogueWithChoiceManager : MonoBehaviour
     private DialogueWithChoiceUIController UIController;
 
     private bool bIsActive = false;
+    public bool IsActive => bIsActive;
 
     private DialogueChoiceRuntimeState currentlyEvaluatedRuntimeState;
 

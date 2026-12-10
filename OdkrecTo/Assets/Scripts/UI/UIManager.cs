@@ -115,10 +115,8 @@ public class UIManager : MonoBehaviour
             }
 
             m_PopupButton.onClick.RemoveListener(OnPopupClicked);
-            m_PopupTween?.Kill();
-            m_PopupTween = null;
             m_PopupContents = PopupContents.None;
-            m_InvestigationPopup.gameObject.SetActive(false);
+            HidePopup();
         }
 
         CompletePanelTransition(m_InvestigationPanel);
@@ -131,8 +129,7 @@ public class UIManager : MonoBehaviour
 
     private void NotifyCollected(PopupContents collected)
     {
-        bool popupVisible = m_InvestigationPopup.gameObject.activeSelf;
-        if (popupVisible && !m_PopupButton.interactable)
+        if (m_InvestigationPopup.gameObject.activeSelf && !m_PopupButton.interactable)
             return;
 
         PopupContents contents = m_PopupContents | collected;
@@ -146,6 +143,25 @@ public class UIManager : MonoBehaviour
             PopupContents.Picture => m_PicturePopupText,
             _ => m_MixedPopupText
         };
+    }
+
+    private void LateUpdate()
+    {
+        if (m_PopupContents == PopupContents.None)
+            return;
+
+        bool popupVisible = m_InvestigationPopup.gameObject.activeSelf;
+        if (popupVisible && !m_PopupButton.interactable)
+            return;
+
+        GameManager gameManager = GameManager.Instance;
+        DialogueWithChoiceManager dialogue = gameManager != null ? gameManager.DialogueWithChoiceManager : null;
+        if (dialogue != null && dialogue.IsActive)
+        {
+            if (popupVisible)
+                HidePopup();
+            return;
+        }
 
         if (!popupVisible)
             ShowPopup();
@@ -188,22 +204,34 @@ public class UIManager : MonoBehaviour
             })
             .SetEase(TweenEase.InQuad)
             .SetUpdate(true)
-            .OnComplete(() =>
-            {
-                m_PopupTween = null;
-                m_PopupContents = PopupContents.None;
-                m_InvestigationPopup.gameObject.SetActive(false);
-                SetPanelVisible(m_InvestigationPanel, true);
-            });
+            .OnComplete(() => SetInvestigationPanelVisible(true));
+    }
+
+    private void HidePopup()
+    {
+        m_PopupTween?.Kill();
+        m_PopupTween = null;
+        if (m_PopupGroup != null)
+            m_InvestigationPopup.gameObject.SetActive(false);
     }
 
     public void ToggleInvestigationPanel()
     {
         if (m_InvestigationPanel != null)
-            SetPanelVisible(m_InvestigationPanel, !m_InvestigationPanel.WantsToBeVisible);
+            SetInvestigationPanelVisible(!m_InvestigationPanel.WantsToBeVisible);
+    }
 
+    private void SetInvestigationPanelVisible(bool visible)
+    {
+        if (visible)
+        {
+            m_PopupContents = PopupContents.None;
+            HidePopup();
+        }
 
-        m_BookIconImage.sprite = m_InvestigationPanel.WantsToBeVisible ? m_BookOpenIcon : m_BookClosedIcon;
+        SetPanelVisible(m_InvestigationPanel, visible);
+        if (m_InvestigationPanel != null && m_BookIconImage != null)
+            m_BookIconImage.sprite = m_InvestigationPanel.WantsToBeVisible ? m_BookOpenIcon : m_BookClosedIcon;
     }
 
     private void SetPanelVisible(PanelTransition panel, bool visible)
