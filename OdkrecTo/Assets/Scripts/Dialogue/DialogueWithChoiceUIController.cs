@@ -40,7 +40,7 @@ public class DialogueWithChoiceUIController : MonoBehaviour
         }
 
         if (!RuntimeState.ChoicesMade.Contains('B')){
-            choiceB.onClick.AddListener(() => MakeChoice(dialogueWithChoiceData.ChoiceA, 'B'));
+            choiceB.onClick.AddListener(() => MakeChoice(dialogueWithChoiceData.ChoiceB, 'B'));
         }
         else
         {
