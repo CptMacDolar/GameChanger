@@ -11,44 +11,59 @@ public class DialogueChoiceRuntimeState
     public List<char> ChoicesMade = new List<char>();
 }
 
+
 public class DialogueWithChoiceManager : MonoBehaviour
 {
     [SerializeField]
     public GameObject UIPrefab;
+
     private GameObject ActiveUI;
     private DialogueWithChoiceUIController UIController;
-    private DialogueChoiceRuntimeState RuntimeState = new DialogueChoiceRuntimeState();
 
-    bool bIsActive = false;
+    private bool bIsActive = false;
 
-    public void PlayDialogueWithChoice(DialogueWithChoiceData Data)
+    private DialogueChoiceRuntimeState currentlyEvaluatedRuntimeState;
+
+    public void PlayDialogueWithChoice(DialogueWithChoiceData Data, DialogueChoiceRuntimeState RuntimeState)
     {
-        if ((RuntimeState.ChoicesMade.Contains('A') && RuntimeState.ChoicesMade.Contains('B'))){
+        if (bIsActive)
             return;
-        }
-        if (!bIsActive)
-        {
-            GameManager.Instance.CountdownTimer.PauseTimer();
-            bIsActive = true;
-            Debug.Log("Play dialogue with choice");
-            ActiveUI = Instantiate(UIPrefab);
-            UIController = ActiveUI.GetComponent<DialogueWithChoiceUIController>();
-            UIController.DisplayDialogue(Data, RuntimeState);
-            UIController.OnChoiceMade += UIController_OnChoiceMade;
-            UIController.OnFinishedMakingChoice += UIController_OnFinishedMakingChoice;
-        }
-    }
 
-    private void UIController_OnFinishedMakingChoice()
-    {
-        Destroy(ActiveUI);
-        UIController = null;
-        bIsActive = false;
-        GameManager.Instance.CountdownTimer.UnpauseTimer();
+        currentlyEvaluatedRuntimeState = RuntimeState;
+
+        GameManager.Instance.CountdownTimer.PauseTimer();
+
+        bIsActive = true;
+
+        ActiveUI = Instantiate(UIPrefab);
+
+        UIController = ActiveUI.GetComponent<DialogueWithChoiceUIController>();
+
+        UIController.OnChoiceMade += UIController_OnChoiceMade;
+        UIController.OnFinishedMakingChoice += UIController_OnFinishedMakingChoice;
+
+        UIController.DisplayDialogue(Data, RuntimeState);
     }
 
     private void UIController_OnChoiceMade(char choiceId)
     {
-        RuntimeState.ChoicesMade.Add(choiceId);
+        currentlyEvaluatedRuntimeState.ChoicesMade.Add(choiceId);
+    }
+
+    private void UIController_OnFinishedMakingChoice()
+    {
+        UIController.OnChoiceMade -= UIController_OnChoiceMade;
+        UIController.OnFinishedMakingChoice -= UIController_OnFinishedMakingChoice;
+
+        Destroy(ActiveUI);
+
+        ActiveUI = null;
+        UIController = null;
+
+        currentlyEvaluatedRuntimeState = null;
+
+        bIsActive = false;
+
+        GameManager.Instance.CountdownTimer.UnpauseTimer();
     }
 }

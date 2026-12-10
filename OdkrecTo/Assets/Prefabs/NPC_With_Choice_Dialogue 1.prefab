@@ -122,6 +122,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractibleWithDialogueWithChoice
   m_InteractionSoundId: 201
   DialogueData: {fileID: 0}
+  SpriteRenderer: {fileID: 4629309723300240133}
 --- !u!1 &8916439400076429143
 GameObject:
   m_ObjectHideFlags: 0
