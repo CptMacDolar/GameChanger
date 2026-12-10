@@ -86,9 +86,9 @@ public class PlayerController : MonoBehaviour
         m_InputDirection.x = input_horizontal;
         m_InputDirection.y = input_vertical;
 
-        ToggleMovementAnimation(!Mathf.Approximately(m_InputDirection.x, 0f));
-
         float speed = Input.GetKey(KeyCode.LeftShift) ? m_SprintSpeed : m_Speed;
+
+        ToggleMovementAnimation(!Mathf.Approximately(m_InputDirection.sqrMagnitude, 0f));
 
         m_Velocity = m_InputDirection.normalized * speed;
     }
