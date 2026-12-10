@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 612958355102215958}
   - component: {fileID: 4256393984368771635}
   - component: {fileID: 7487757197430509291}
+  - component: {fileID: 3520974831379741781}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -56,6 +57,7 @@ MonoBehaviour:
   m_CinematicController: {fileID: 612958355102215958}
   m_AudioManager: {fileID: 4252310408590687033}
   m_DialogueWithChoiceManager: {fileID: 7487757197430509291}
+  m_outOfTimeController: {fileID: 3520974831379741781}
   m_coutdownmanager: {fileID: 4256393984368771635}
 --- !u!114 &1368582005569407153
 MonoBehaviour:
@@ -93,7 +95,7 @@ MonoBehaviour:
   m_Hypotheses:
   - {fileID: 11400000, guid: 77afcd3d5a13da84f84e68276eb2c970, type: 2}
   - {fileID: 11400000, guid: 3a34ac917860f634a9e02b9eb03bfb00, type: 2}
-  m_DebugGrantAllInformationOnStart: 1
+  m_DebugGrantAllInformationOnStart: 0
   OnClueAdded:
     m_PersistentCalls:
       m_Calls: []
@@ -151,7 +153,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d207666689757b647b05228fbeb39979, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CountdownTimer
-  m_TimerDuration: 450
+  m_TimerDuration: 5
   timerText: {fileID: 0}
 --- !u!114 &7487757197430509291
 MonoBehaviour:
@@ -166,3 +168,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueWithChoiceManager
   UIPrefab: {fileID: 5295762600989027341, guid: dc3bf3d27ae372649b017d20656708aa, type: 3}
+--- !u!114 &3520974831379741781
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5295762600989027341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5766b4c6ed8bc944b50fcc2f373115a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OutOfTimeTransitionController
+  animator: {fileID: 0}
+  SoundId: 203
+  Cutscene: {fileID: 0}
+  Background: {fileID: 0}
+  NewLocation: {x: -6, y: -5, z: 0}
+  WaitDuration: 4.2

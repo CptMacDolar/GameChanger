@@ -272,11 +272,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!1 &115536677 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5295762600989027341, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
-  m_PrefabInstance: {fileID: 587271906096584253}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &235520254
 GameObject:
   m_ObjectHideFlags: 0
@@ -1839,7 +1834,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1368582005569407153, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
   m_PrefabInstance: {fileID: 587271906096584253}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 115536677}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0fb559a3a4f4e2d42a618ed93debc540, type: 3}
@@ -1948,6 +1943,10 @@ PrefabInstance:
     - target: {fileID: 7359468114247313377, guid: 2b431d14880698349950a9e345937d69, type: 3}
       propertyPath: m_Name
       value: OutOfTimeNewLoop
+      objectReference: {fileID: 0}
+    - target: {fileID: 7359468114247313377, guid: 2b431d14880698349950a9e345937d69, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2525,6 +2524,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
   m_MapUI: {fileID: 40755377}
   m_InvestigationUI: {fileID: 868120203}
+  m_BookOpenIcon: {fileID: 0}
+  m_BookClosedIcon: {fileID: 0}
+  m_BookIconImage: {fileID: 0}
   m_InvestigationManager: {fileID: 979200641}
   m_InvestigationPopup: {fileID: 796826914}
   m_PopupButton: {fileID: 796826915}
@@ -2861,7 +2863,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4256393984368771635, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
   m_PrefabInstance: {fileID: 587271906096584253}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 115536677}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d207666689757b647b05228fbeb39979, type: 3}
@@ -2872,30 +2874,23 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 612958355102215958, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
   m_PrefabInstance: {fileID: 587271906096584253}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 115536677}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 35ec8e2397849af4384d374632590f79, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CinematicController
---- !u!114 &2044882181
+--- !u!114 &2044882181 stripped
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 3520974831379741781, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
+  m_PrefabInstance: {fileID: 587271906096584253}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 115536677}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e5766b4c6ed8bc944b50fcc2f373115a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutOfTimeTransitionController
-  animator: {fileID: 1710903969}
-  SoundId: 203
-  Cutscene: {fileID: 1710903967}
-  Background: {fileID: 296767769}
-  NewLocation: {x: -6, y: -5, z: 0}
-  WaitDuration: 4.2
 --- !u!1 &2101677478
 GameObject:
   m_ObjectHideFlags: 0
@@ -3017,6 +3012,18 @@ PrefabInstance:
       propertyPath: TEMP_DEBUG_CinematicToPlay
       value: 
       objectReference: {fileID: 11400000, guid: f28fe1ccbbde5d849a7920296187895a, type: 2}
+    - target: {fileID: 3520974831379741781, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
+      propertyPath: Cutscene
+      value: 
+      objectReference: {fileID: 1710903967}
+    - target: {fileID: 3520974831379741781, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
+      propertyPath: animator
+      value: 
+      objectReference: {fileID: 1710903969}
+    - target: {fileID: 3520974831379741781, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
+      propertyPath: Background
+      value: 
+      objectReference: {fileID: 296767769}
     - target: {fileID: 4256393984368771635, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
       propertyPath: timerText
       value: 
@@ -3085,6 +3092,10 @@ PrefabInstance:
       propertyPath: m_CinematicController
       value: 
       objectReference: {fileID: 2044882176}
+    - target: {fileID: 4864484072864632196, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
+      propertyPath: m_outOfTimeController
+      value: 
+      objectReference: {fileID: 2044882181}
     - target: {fileID: 5295762600989027341, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
       propertyPath: m_Name
       value: GameManager
@@ -3092,10 +3103,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5295762600989027341, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2044882181}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
 --- !u!1001 &588823499678581262
 PrefabInstance:

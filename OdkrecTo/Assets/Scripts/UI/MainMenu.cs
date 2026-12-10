@@ -5,6 +5,8 @@ public class MainMenu : MonoBehaviour
 {
     [SerializeField] private string GameSceneName;
     [SerializeField] private string MainMenuSceneName;
+    [SerializeField] private bool PauseTime;
+
 
     public void StartGame()
     {
@@ -20,5 +22,16 @@ public class MainMenu : MonoBehaviour
     public void ExitGame()
     {     // Exit the application
         Application.Quit();
+    }
+
+    void OnEnable()
+    {
+        if(PauseTime)
+            Time.timeScale = 0.0f;
+    }
+
+    void OnDisable()
+    {
+        Time.timeScale = 1.0f;
     }
 }

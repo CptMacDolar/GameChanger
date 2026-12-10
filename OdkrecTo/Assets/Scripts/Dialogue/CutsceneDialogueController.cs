@@ -1,18 +1,26 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class CutsceneDialogueController : MonoBehaviour
 {
     [SerializeField] private CutsceneData cutsceneData;
     [SerializeField] private TMP_Text characterText;
     [SerializeField] private TMP_Text dialogueText;
+    [SerializeField, Min(0f)] private float closeFadeDuration = 0.75f;
 
     private int nextDialogueIndex;
+    private CanvasGroup cutsceneGroup;
     private SimpleTween fade;
+    private SimpleTween closeFade;
 
     private void OnEnable()
     {
+        if (!TryGetComponent(out cutsceneGroup))
+            cutsceneGroup = gameObject.AddComponent<CanvasGroup>();
+
+        cutsceneGroup.alpha = 1f;
         nextDialogueIndex = 0;
         if (characterText && dialogueText)
         {
@@ -25,12 +33,28 @@ public class CutsceneDialogueController : MonoBehaviour
     {
         fade?.Kill();
         fade = null;
+        closeFade?.Kill();
+        closeFade = null;
     }
 
     public void CloseCutscene()
     {
-        GameManager.Instance.CountdownTimer.StartTimer();
-        gameObject.SetActive(false);
+        if (!isActiveAndEnabled || closeFade != null)
+            return;
+
+        closeFade = cutsceneGroup.TweenFade(this, 0f, closeFadeDuration)
+            .SetEase(TweenEase.Linear)
+            .SetUpdate(true)
+            .OnComplete(() =>
+            {
+                GameManager.Instance.CountdownTimer.StartTimer();
+                gameObject.SetActive(false);
+            });
+    }
+
+    public void ReturnToMainMenu()
+    {
+        SceneManager.LoadScene("MainMenu");
     }
 
     public void ShowNextText()
