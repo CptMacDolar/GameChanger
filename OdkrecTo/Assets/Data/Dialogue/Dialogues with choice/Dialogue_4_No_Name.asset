@@ -12,11 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03fbcbc3ec2679c44bd72c5bfa1eb445, type: 3}
   m_Name: Dialogue_4_No_Name
   m_EditorClassIdentifier: Assembly-CSharp::DialogueWithChoiceData
-  SpeakerName: "Ucze\u0144 klasy VIId"
+  SpeakerName: "Ucze\u0144 VIId"
   speakerText: "O, to zdj\u0119cie jak Olek psuje plakat Kamili. Jak przycina\u0142em
-    je do gazetki to widzia\u0142em w jego oczach, \u017Ce chcia\u0142 to zrobi\u0107!
-    Serio, jak dosta\u0142em orygina\u0142 od Igi to to, \u017Ce jest s\u0142abszym
-    kandydatem od razu si\u0119 potwierdzi\u0142o. "
+    je do gazetki to widzia\u0142em w jego oczach, \u017Ce chcia\u0142 to zrobi\u0107! "
   ChoiceA:
     ChoiceText: "W tej sytuacji nie liczy si\u0119 w\u0142asna opinia."
     Response: "Chcia\u0142em tylko da\u0107 wyb\xF3r tym, kt\xF3rzy nie s\u0105 jeszcze

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Dialogue_1_Bartek
   m_EditorClassIdentifier: Assembly-CSharp::DialogueWithChoiceData
   SpeakerName: Bartek
-  speakerText: "Pytasz mnie o zdj\u0119cie z gazetki? Kamila si\u0119 pyta\u0142a
+  speakerText: "Pytacie mnie o zdj\u0119cie z gazetki? Kamila si\u0119 pyta\u0142a
     ludzi o pomoc z plakatami, a jako \u017Ce nikt si\u0119 nie znalaz\u0142 to Olek
     si\u0119 zaczai\u0142 i zrobi\u0142 sobie zdj\u0119cie jak niszczy plakat, nie
     widzieli\u015Bcie? Ludzie m\xF3wi\u0105, \u017Ce ma do niej problem o nic."

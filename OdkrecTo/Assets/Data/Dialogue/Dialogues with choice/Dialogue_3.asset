@@ -13,17 +13,22 @@ MonoBehaviour:
   m_Name: Dialogue_3
   m_EditorClassIdentifier: Assembly-CSharp::DialogueWithChoiceData
   SpeakerName: Roch
-  speakerText: "O, to zdj\u0119cie jak Olek psuje plakat Kamili. Jak przycina\u0142em
-    je do gazetki to widzia\u0142em w jego oczach, \u017Ce chcia\u0142 to zrobi\u0107!
-    Serio, jak dosta\u0142em orygina\u0142 od Igi to to, \u017Ce jest s\u0142abszym
-    kandydatem od razu si\u0119 potwierdzi\u0142o."
+  speakerText: "Aaaa czyli do tego artyku\u0142u potrzebny by\u0142 tekst. \u201CTak
+    si\u0119 usuwa konkurencj\u0119!\u201D To zapisa\u0142em ja. Tylko notowa\u0142em
+    co s\u0142ysza\u0142em, a czasami zbieram pomys\u0142y z korytarza, bo jestem
+    nowy w teamie gazetki i nie do ko\u0144ca wiem jak to si\u0119 robi."
   ChoiceA:
-    ChoiceText: placeholder
-    Response: Minus
+    ChoiceText: "Czyli us\u0142ysza\u0142e\u015B to od Olka."
+    Response: "Kto\u015B powiedzia\u0142, \u017Ce Olek tak powiedzia\u0142. Pewnie
+      ten go\u015B\u0107 z VII d znalaz\u0142 moj\u0105 parafraz\u0119 w naszym gazetowym
+      pliku."
     GrantedClue: {fileID: 0}
     GrantedPicture: {fileID: 11400000, guid: c9277ad614f0ad0428f1e0ac6bab91bf, type: 2}
   ChoiceB:
-    ChoiceText: placeholder
-    Response: plus
+    ChoiceText: "Czyli us\u0142ysza\u0142e\u015B to od \u2026 ?"
+    Response: "Chyba us\u0142ysza\u0142em jak na korytarzu si\u0119 o to k\u0142\xF3cili.
+      W\u0142a\u015Bnie o niszczeniu konkurencji na wybory, to doda\u0142em jako
+      pomys\u0142 na chwytliwy tytu\u0142 do naszego pliku, kt\xF3re potem czyta\u0142
+      go\u015B\u0107 z VIId."
     GrantedClue: {fileID: 0}
     GrantedPicture: {fileID: 11400000, guid: b7d18f27c686e6840a966a14957468f5, type: 2}
