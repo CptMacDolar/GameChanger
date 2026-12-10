@@ -53,6 +53,8 @@ public class InvestigationManager : MonoBehaviour
     [SerializeField, Tooltip("Configure the two hypotheses here. More can be added without changing code.")]
     private List<InvestigationHypothesisData> m_Hypotheses = new List<InvestigationHypothesisData>();
 
+    public List<ClueData> AddCluesOnStart = new List<ClueData>();
+
 #if UNITY_EDITOR
     [Header("Debug (Editor only)")]
     [SerializeField, Tooltip("Collect every ClueData and InvestigationPictureData asset in the project when entering Play Mode.")]
@@ -62,6 +64,12 @@ public class InvestigationManager : MonoBehaviour
     {
         if (m_DebugGrantAllInformationOnStart)
             DebugGrantAllInformation();
+
+        foreach (var clue in AddCluesOnStart)
+        {
+            if(clue == null) continue;
+            AddClue(clue);
+        }
     }
 
     [ContextMenu("Debug/Grant All Clues And Pictures")]

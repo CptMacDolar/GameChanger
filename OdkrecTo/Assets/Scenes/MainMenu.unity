@@ -176,11 +176,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Maciej Sobczy\u0144ski - programista\nBart\u0142omiej \u015Awierszczu
-    Kalisz - level designer\nBarbara Bugajak - programistka\nZuzanna Uzi Jakacka
-    -  narrative designer\nNikola Snoch - grafik\nMonika Gawerek - narrative designer\nMagdalena
+  m_text: "Maciej \"MacDolar\" Sobczy\u0144ski - programista\nBart\u0142omiej \"\u015Awierszczu\"
+    Kalisz - game designer\nBarbara Bugajak - programistka\nZuzanna Uzi Jakacka - 
+    narrative designer\nNikola Snoch - grafik\nMonika Gawerek - narrative designer\nMagdalena
     \u0141atkowska - narrative designer\nSzymon Lisowski - programista\n\u0141ukasz
-    Helt - beta tester"
+    Helt - beta tester\nJagoda Jazownik - sound designer"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d2cc4145ce114d64fbc88098a7c9144b, type: 2}
   m_sharedMaterial: {fileID: 545221586764666801, guid: d2cc4145ce114d64fbc88098a7c9144b, type: 2}

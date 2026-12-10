@@ -780,7 +780,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3453227538001032530, guid: 532c91c0fac95824c99f6d2e9c440e2d, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3791578598736810410, guid: 532c91c0fac95824c99f6d2e9c440e2d, type: 3}
       propertyPath: m_AnchorMax.y
@@ -3157,6 +3157,14 @@ PrefabInstance:
       propertyPath: cinematicCanvas
       value: 
       objectReference: {fileID: 1311472603}
+    - target: {fileID: 1368582005569407153, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
+      propertyPath: AddCluesOnStart.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1368582005569407153, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
+      propertyPath: 'AddCluesOnStart.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 6b0763927b178804fb0de446550947d6, type: 2}
     - target: {fileID: 3520974831379741781, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
       propertyPath: Cutscene
       value: 
