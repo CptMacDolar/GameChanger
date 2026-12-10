@@ -19,7 +19,8 @@ public class CountdownTimer : MonoBehaviour
 
     private void Start()
     {
-        StartTimer();
+        // Dont start on start
+        //StartTimer();
     }
 
     void Update()
