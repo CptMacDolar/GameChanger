@@ -3347,30 +3347,6 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 845756376273952126, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 211.096
-      objectReference: {fileID: 0}
-    - target: {fileID: 845756376273952126, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 281.303
-      objectReference: {fileID: 0}
-    - target: {fileID: 845756376273952126, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 836
-      objectReference: {fileID: 0}
-    - target: {fileID: 845756376273952126, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -22
-      objectReference: {fileID: 0}
-    - target: {fileID: 1857645413455785858, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: -8647701362631412855, guid: 7af5d50f125a44e4d81adab58d57f531, type: 3}
-    - target: {fileID: 1857645413455785858, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
-      propertyPath: m_PreserveAspect
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 2044055490508493272, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
       propertyPath: m_Type
       value: 0

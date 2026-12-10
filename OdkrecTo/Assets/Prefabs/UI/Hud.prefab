@@ -446,11 +446,11 @@ RectTransform:
   - {fileID: 3034744101775596617}
   m_Father: {fileID: 4240082083472512918}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 160.3386, y: -5}
-  m_SizeDelta: {x: 114.1921, y: 127.45}
-  m_Pivot: {x: 0.5, y: 1}
+  m_AnchorMin: {x: 1, y: 0}
+  m_AnchorMax: {x: 1, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 179.4011, y: 200.2245}
+  m_Pivot: {x: 1, y: 0}
 --- !u!222 &3234798171951659394
 CanvasRenderer:
   m_ObjectHideFlags: 0
