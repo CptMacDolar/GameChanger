@@ -362,6 +362,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
   m_MapUI: {fileID: 0}
   m_InvestigationUI: {fileID: 0}
+  m_InvestigationManager: {fileID: 0}
+  m_InvestigationPopup: {fileID: 0}
+  m_PopupButton: {fileID: 0}
+  m_PopupText: {fileID: 0}
+  m_CluePopupText: "Znalaz\u0142e\u015B now\u0105 wskaz\xF3wk\u0119"
+  m_PicturePopupText: "Znalaz\u0142e\u015B nowe zdj\u0119cie"
+  m_MixedPopupText: "Znalaz\u0142e\u015B nowe wskaz\xF3wki i zdj\u0119cia"
+  m_PopupShowDuration: 0.32
+  m_PopupHideDuration: 0.2
+  m_PanelOpenDuration: 0.42
+  m_PanelCloseDuration: 0.3
 --- !u!4 &130683806
 Transform:
   m_ObjectHideFlags: 0
@@ -518,79 +529,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1001 &195603822
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2851191929081467493, guid: 0fe744968b8ffd041bb09eca6aecba3c, type: 3}
-      propertyPath: DialogueLines.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2851191929081467493, guid: 0fe744968b8ffd041bb09eca6aecba3c, type: 3}
-      propertyPath: 'DialogueLines.Array.data[0]'
-      value: "Zawsze monitorujemy kto wypo\u017Cycza aparaty w rejestrze."
-      objectReference: {fileID: 0}
-    - target: {fileID: 5075965280706930351, guid: 0fe744968b8ffd041bb09eca6aecba3c, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.78
-      objectReference: {fileID: 0}
-    - target: {fileID: 5075965280706930351, guid: 0fe744968b8ffd041bb09eca6aecba3c, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -4.3562217
-      objectReference: {fileID: 0}
-    - target: {fileID: 5075965280706930351, guid: 0fe744968b8ffd041bb09eca6aecba3c, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5075965280706930351, guid: 0fe744968b8ffd041bb09eca6aecba3c, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5075965280706930351, guid: 0fe744968b8ffd041bb09eca6aecba3c, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5075965280706930351, guid: 0fe744968b8ffd041bb09eca6aecba3c, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5075965280706930351, guid: 0fe744968b8ffd041bb09eca6aecba3c, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5075965280706930351, guid: 0fe744968b8ffd041bb09eca6aecba3c, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5075965280706930351, guid: 0fe744968b8ffd041bb09eca6aecba3c, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5075965280706930351, guid: 0fe744968b8ffd041bb09eca6aecba3c, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5944115231867398799, guid: 0fe744968b8ffd041bb09eca6aecba3c, type: 3}
-      propertyPath: m_Name
-      value: NPC_With_Dialogue
-      objectReference: {fileID: 0}
-    - target: {fileID: 7522038306260139624, guid: 0fe744968b8ffd041bb09eca6aecba3c, type: 3}
-      propertyPath: DialogueLines.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7522038306260139624, guid: 0fe744968b8ffd041bb09eca6aecba3c, type: 3}
-      propertyPath: 'DialogueLines.Array.data[0]'
-      value: "Zawsze monitorujemy kto wypo\u017Cycza aparaty w rejestrze."
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 0fe744968b8ffd041bb09eca6aecba3c, type: 3}
 --- !u!4 &296429618 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5075965280706930351, guid: 71d358469c2b98d4bb09440ebe958d03, type: 3}
@@ -869,7 +807,7 @@ PrefabInstance:
     - target: {fileID: 7513680901514292861, guid: a7e2a298e7f31bf4e80b0a200827fd0f, type: 3}
       propertyPath: DialogueData
       value: 
-      objectReference: {fileID: 11400000, guid: 348b2a0d42272d346b352f6eff94d6a7, type: 2}
+      objectReference: {fileID: 11400000, guid: 0f7687e9391cab744951d12aefd656ac, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2203,6 +2141,18 @@ PrefabInstance:
       propertyPath: cinematicCanvas
       value: 
       objectReference: {fileID: 1509233111}
+    - target: {fileID: 612958355102215958, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
+      propertyPath: bPlayCinematicOnStart
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 612958355102215958, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
+      propertyPath: 'Cinematics.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e893286aa681077468ae57d99216f812, type: 2}
+    - target: {fileID: 612958355102215958, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
+      propertyPath: TEMP_DEBUG_CinematicToPlay
+      value: 
+      objectReference: {fileID: 11400000, guid: e893286aa681077468ae57d99216f812, type: 2}
     - target: {fileID: 4460709214094336794, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.69184
@@ -5007,4 +4957,3 @@ SceneRoots:
   - {fileID: 1921717328}
   - {fileID: 1983733202}
   - {fileID: 473116966}
-  - {fileID: 195603822}

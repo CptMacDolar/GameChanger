@@ -10,6 +10,7 @@ public class DialogueWithChoiceUIController : MonoBehaviour
 {
     [SerializeField] public GameObject DialogueCanvas;
     [SerializeField] public TMP_Text TextWidget;
+    [SerializeField] public TMP_Text SpeakerText;
     [SerializeField] public Button choiceA;
     [SerializeField] public Button choiceB;
     [SerializeField] public Button closeButton;
@@ -23,7 +24,7 @@ public class DialogueWithChoiceUIController : MonoBehaviour
             Debug.LogError("DialogueWithChoiceData is NULL!");
         }
 
-        if (DialogueCanvas == null || TextWidget == null || choiceA == null || choiceB == null || closeButton == null)
+        if (DialogueCanvas == null || TextWidget == null || choiceA == null || choiceB == null || closeButton == null || SpeakerText == null)
         {
             Debug.LogError("One or more UI references are missing!");
         }
@@ -39,7 +40,7 @@ public class DialogueWithChoiceUIController : MonoBehaviour
         }
 
         if (!RuntimeState.ChoicesMade.Contains('B')){
-            choiceB.onClick.AddListener(() => MakeChoice(dialogueWithChoiceData.ChoiceA, 'B'));
+            choiceB.onClick.AddListener(() => MakeChoice(dialogueWithChoiceData.ChoiceB, 'B'));
         }
         else
         {
@@ -47,6 +48,7 @@ public class DialogueWithChoiceUIController : MonoBehaviour
         }
         choiceA.GetComponentInChildren<TMP_Text>().text = dialogueWithChoiceData.ChoiceA.ChoiceText;
         choiceB.GetComponentInChildren<TMP_Text>().text = dialogueWithChoiceData.ChoiceB.ChoiceText;
+        SpeakerText.GetComponentInChildren<TMP_Text>().text = dialogueWithChoiceData.SpeakerName;
 
         closeButton.onClick.AddListener(Close);
     }

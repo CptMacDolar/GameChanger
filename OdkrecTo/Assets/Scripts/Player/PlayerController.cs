@@ -66,18 +66,26 @@ public class PlayerController : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Tab))
         {
             GameManager.Instance.UIManager.ToggleInvestigationPanel();
-        }  
+        }
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            GameManager.Instance.UIManager.TogglePauseMenu();
+        }
     }
     
     private bool CanMove()
     {
-        return m_CanMove;
+        return m_CanMove && !GameManager.Instance.UIManager.AnyPanelOpen();
     }
     
     private void Movement()
     {
         if (!CanMove())
         {
+            ToggleMovementAnimation(!Mathf.Approximately(0f, 0f));
+            m_Velocity = Vector2.zero;
+            m_InputDirection.x = 0f;
+            m_InputDirection.y = 0f;
             return;
         }
         

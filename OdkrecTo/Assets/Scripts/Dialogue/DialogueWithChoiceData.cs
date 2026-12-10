@@ -15,6 +15,7 @@ public struct SingleChoiceData
 [CreateAssetMenu(fileName = "NewDialogueWithChoice")]
 public class DialogueWithChoiceData : ScriptableObject
 {
+    public string SpeakerName;
     public string speakerText;
     public SingleChoiceData ChoiceA;
     public SingleChoiceData ChoiceB;

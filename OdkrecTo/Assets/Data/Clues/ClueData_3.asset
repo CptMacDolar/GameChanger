@@ -14,5 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ClueData
   ClueTitle: Olek
   ClueSubtitle: "Oskar\u017Cony"
-  ClueInformation: "Olek nie doszed\u0142 do s\u0142owa, mo\u017Ce co\u015B ukrywa\u0107,
-    bo po lekcji szybko gdzie\u015B znik\u0142."
+  ClueInformation: "Podczas sytuacji na korytarzu, Olek nie doszed\u0142 do s\u0142owa.
+    Mo\u017Ce co\u015B ukrywa\u0107, bo po lekcji szybko gdzie\u015B znik\u0142.
+    Z ty\u0142u plakatu, kt\xF3ry zosta\u0142 wywieszony znale\u017Ali\u015Bcie napis
+    \u201EWybory do SU, aparat nr 2, godz. 10.31\u201D."
