@@ -13,24 +13,13 @@ public class OutOfTimeTransitionController : MonoBehaviour
 
     private Coroutine animationCoroutine;
 
-    private void OnEnable()
+    private void Start()
     {
         GameManager.Instance.CountdownTimer.OnTimerEnded += NewLoop;
         Cutscene.SetActive(false);
         Background.SetActive(false);
     }
 
-    private void OnDisable()
-    {
-        if (GameManager.Instance != null)
-            GameManager.Instance.CountdownTimer.OnTimerEnded -= NewLoop;
-
-        if (animationCoroutine != null)
-        {
-            StopCoroutine(animationCoroutine);
-            animationCoroutine = null;
-        }
-    }
 
     public void NewLoop()
     {
