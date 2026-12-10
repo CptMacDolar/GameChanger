@@ -17,11 +17,6 @@ public class CountdownTimer : MonoBehaviour
     public TimerStateChanged OnTimerStarted;
     public TimerStateChanged OnTimerEnded;
 
-    void Start()
-    {
-        StartTimer();
-    }
-
     void Update()
     {
         if(!timerRunning)

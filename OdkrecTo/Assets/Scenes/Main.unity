@@ -865,17 +865,12 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3829479726987938329, guid: 532c91c0fac95824c99f6d2e9c440e2d, type: 3}
   m_PrefabInstance: {fileID: 398799027}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 398799031}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 595e9afb56c90304f848d462ceb65404, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
---- !u!1 &398799031 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5209636721881617203, guid: 532c91c0fac95824c99f6d2e9c440e2d, type: 3}
-  m_PrefabInstance: {fileID: 398799027}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -1727,6 +1722,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fb559a3a4f4e2d42a618ed93debc540, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InvestigationManager
+--- !u!114 &1055395387 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3870785080960056824, guid: c348f265e28da8948958879eb9b90ed7, type: 3}
+  m_PrefabInstance: {fileID: 8701143673721796673}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdd17ae3c5524e5984e21457a2f0086a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CutsceneDialogueController
 --- !u!1 &1057511955
 GameObject:
   m_ObjectHideFlags: 0
@@ -2300,7 +2306,6 @@ MonoBehaviour:
   m_InvestigationUI: {fileID: 868120203}
   m_InvestigationManager: {fileID: 979200641}
   m_InvestigationPopup: {fileID: 796826914}
-  m_PauseMenu: {fileID: 398799030}
   m_PopupButton: {fileID: 796826915}
   m_PopupText: {fileID: 796826916}
   m_CluePopupText: "Znalaz\u0142e\u015B now\u0105 wskaz\xF3wk\u0119"
@@ -2310,6 +2315,8 @@ MonoBehaviour:
   m_PopupHideDuration: 0.2
   m_PanelOpenDuration: 0.42
   m_PanelCloseDuration: 0.3
+  m_PauseMenu: {fileID: 398799030}
+  m_OpenCutscene: {fileID: 1055395387}
 --- !u!1 &1739131333
 GameObject:
   m_ObjectHideFlags: 0
@@ -2752,6 +2759,10 @@ PrefabInstance:
       propertyPath: cinematicCanvas
       value: 
       objectReference: {fileID: 1311472603}
+    - target: {fileID: 612958355102215958, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
+      propertyPath: bPlayCinematicOnStart
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 612958355102215958, guid: 69aafd47427d42346b9f3edb9cbe3e0e, type: 3}
       propertyPath: TEMP_DEBUG_CinematicToPlay
       value: 
@@ -3499,7 +3510,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4661687425873557218, guid: c348f265e28da8948958879eb9b90ed7, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
