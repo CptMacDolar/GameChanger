@@ -19,8 +19,11 @@ public class InvestigationUI : MonoBehaviour
     [Header("Collected information")]
     [SerializeField] private List<ClueUI>  m_CollectedClues = new List<ClueUI>();
     [SerializeField] private ClueUI m_ZoomedClue;
+    [SerializeField, Min(0f)] private float m_ClueZoomInDuration = 0.25f;
+    [SerializeField, Min(0f)] private float m_ClueZoomOutDuration = 0.2f;
     [SerializeField] private UnityEngine.UI.Button m_ChangeHypothesisButton;
     [SerializeField] private TMP_Text m_HypothesisDescription;
+    [SerializeField] private Image m_Thesis;
     [SerializeField] private DraggablePicture m_PicturePrefab;
     [SerializeField, Tooltip("Optional container inside the board. Leave empty to place pictures directly on the board.")]
     private RectTransform m_PicturesRoot;
@@ -67,13 +70,29 @@ public class InvestigationUI : MonoBehaviour
     private readonly List<InvestigationManager.SlotState> m_SlotStates = new List<InvestigationManager.SlotState>();
     private InvestigationManager m_SubscribedManager;
     private bool m_Started;
-    private RectTransform m_ClueBackdrop;
+    private Button m_ClueBackdrop;
+    private RectTransform m_ClueZoomSource;
+    private Vector3 m_ClueZoomRestPosition;
+    private Vector3 m_ClueZoomRestScale;
+    private SimpleTween m_ClueZoomTween;
     private bool m_ArrangementDirty;
     private readonly Dictionary<InvestigationPictureData, DraggablePicture> m_PictureViews =
         new Dictionary<InvestigationPictureData, DraggablePicture>();
     private readonly Dictionary<DraggablePicture, (SimpleTween Tween, System.Action Finish)> m_PictureTransitions =
         new Dictionary<DraggablePicture, (SimpleTween, System.Action)>();
     private int m_DisplayedHypothesisRevision = -1;
+
+    private const float ClueZoomCollapsedScale = 0.25f;
+
+    private void Awake()
+    {
+        if (m_ZoomedClue == null)
+            return;
+
+        var zoomed = (RectTransform)m_ZoomedClue.transform;
+        m_ClueZoomRestPosition = zoomed.anchoredPosition3D;
+        m_ClueZoomRestScale = zoomed.localScale;
+    }
 
     private void Start()
     {
@@ -140,7 +159,7 @@ public class InvestigationUI : MonoBehaviour
 
     private void Unbind()
     {
-        CloseZoomedClue();
+        HideZoomedClue();
         foreach (ClueUI clue in m_CollectedClues)
             if (clue != null)
                 clue.Clicked -= ShowZoomedClue;
@@ -169,6 +188,8 @@ public class InvestigationUI : MonoBehaviour
         {
             m_HypothesisDescription.richText = false;
             m_HypothesisDescription.text = selected != null ? selected.Description : "Brak dostępnych hipotez.";
+            m_Thesis.sprite = selected.ThesisPicture;
+            m_Thesis.SetNativeSize();
         }
 
         if (m_ChangeHypothesisButton == null)
@@ -373,42 +394,100 @@ public class InvestigationUI : MonoBehaviour
         }
     }
 
-    private void ShowZoomedClue(ClueData clue)
+    private void ShowZoomedClue(ClueUI source, ClueData clue)
     {
-        if (m_ZoomedClue == null)
+        if (m_ZoomedClue == null || m_ZoomedClue.gameObject.activeSelf)
             return;
 
+        var zoomed = (RectTransform)m_ZoomedClue.transform;
         if (m_ClueBackdrop == null)
         {
             var backdrop = new GameObject("Clue Zoom Backdrop", typeof(RectTransform), typeof(Image), typeof(Button));
-            m_ClueBackdrop = (RectTransform)backdrop.transform;
-            m_ClueBackdrop.SetParent(m_ZoomedClue.transform.parent, false);
-            m_ClueBackdrop.anchorMin = Vector2.zero;
-            m_ClueBackdrop.anchorMax = Vector2.one;
-            m_ClueBackdrop.offsetMin = Vector2.zero;
-            m_ClueBackdrop.offsetMax = Vector2.zero;
+            var backdropRect = (RectTransform)backdrop.transform;
+            backdropRect.SetParent(zoomed.parent, false);
+            backdropRect.anchorMin = Vector2.zero;
+            backdropRect.anchorMax = Vector2.one;
+            backdropRect.offsetMin = Vector2.zero;
+            backdropRect.offsetMax = Vector2.zero;
 
             Image image = backdrop.GetComponent<Image>();
             image.color = Color.clear;
             image.canvasRenderer.cullTransparentMesh = false;
 
-            Button button = backdrop.GetComponent<Button>();
-            button.transition = Selectable.Transition.None;
-            button.navigation = new Navigation { mode = Navigation.Mode.None };
-            button.onClick.AddListener(CloseZoomedClue);
+            m_ClueBackdrop = backdrop.GetComponent<Button>();
+            m_ClueBackdrop.transition = Selectable.Transition.None;
+            m_ClueBackdrop.navigation = new Navigation { mode = Navigation.Mode.None };
+            m_ClueBackdrop.onClick.AddListener(CloseZoomedClue);
         }
 
-        m_ClueBackdrop.SetAsLastSibling();
-        m_ZoomedClue.transform.SetAsLastSibling();
+        m_ClueZoomSource = (RectTransform)source.transform;
+        m_ClueBackdrop.transform.SetAsLastSibling();
+        zoomed.SetAsLastSibling();
         m_ZoomedClue.FillClueData(clue);
+        m_ClueBackdrop.interactable = true;
         m_ClueBackdrop.gameObject.SetActive(true);
         m_ZoomedClue.gameObject.SetActive(true);
+        zoomed.anchoredPosition3D = GetCollapsedCluePosition(zoomed);
+        zoomed.localScale = m_ClueZoomRestScale * ClueZoomCollapsedScale;
+        TweenZoomedClue(zoomed, m_ClueZoomRestPosition, m_ClueZoomRestScale, closing: false);
     }
 
     private void CloseZoomedClue()
     {
+        if (m_ZoomedClue == null || !m_ClueBackdrop.interactable)
+            return;
+
+        m_ClueBackdrop.interactable = false;
+        var zoomed = (RectTransform)m_ZoomedClue.transform;
+        TweenZoomedClue(zoomed, GetCollapsedCluePosition(zoomed),
+            m_ClueZoomRestScale * ClueZoomCollapsedScale, closing: true);
+    }
+
+    private Vector3 GetCollapsedCluePosition(RectTransform zoomed)
+    {
+        if (m_ClueZoomSource == null)
+            return m_ClueZoomRestPosition;
+
+        Vector3 sourceCenter = m_ClueZoomSource.TransformPoint(m_ClueZoomSource.rect.center);
+        Vector3 sourceInParent = zoomed.parent.InverseTransformPoint(sourceCenter);
+        return zoomed.anchoredPosition3D + (sourceInParent - zoomed.localPosition);
+    }
+
+    private void TweenZoomedClue(RectTransform zoomed, Vector3 endPosition, Vector3 endScale, bool closing)
+    {
+        m_ClueZoomTween?.Kill();
+        Vector3 startPosition = zoomed.anchoredPosition3D;
+        Vector3 startScale = zoomed.localScale;
+        float duration = closing ? m_ClueZoomOutDuration : m_ClueZoomInDuration;
+
+        m_ClueZoomTween = SimpleTween.Value(this, zoomed, 0f, 1f, duration, progress =>
+            {
+                zoomed.anchoredPosition3D = Vector3.LerpUnclamped(startPosition, endPosition, progress);
+                zoomed.localScale = Vector3.LerpUnclamped(startScale, endScale, progress);
+            })
+            .SetEase(closing ? TweenEase.InQuad : TweenEase.OutQuad)
+            .SetUpdate(true)
+            .OnComplete(() =>
+            {
+                m_ClueZoomTween = null;
+                if (closing)
+                    HideZoomedClue();
+            });
+    }
+
+    private void HideZoomedClue()
+    {
+        m_ClueZoomTween?.Kill();
+        m_ClueZoomTween = null;
+        m_ClueZoomSource = null;
         if (m_ZoomedClue != null)
+        {
             m_ZoomedClue.gameObject.SetActive(false);
+            var zoomed = (RectTransform)m_ZoomedClue.transform;
+            zoomed.anchoredPosition3D = m_ClueZoomRestPosition;
+            zoomed.localScale = m_ClueZoomRestScale;
+        }
+
         if (m_ClueBackdrop != null)
             m_ClueBackdrop.gameObject.SetActive(false);
     }

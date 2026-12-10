@@ -2074,6 +2074,17 @@ MonoBehaviour:
   - RoomId: 4
     RoomController: {fileID: 1997677101}
   m_MainCamera: {fileID: 519420031}
+--- !u!114 &1560095318 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2044055490508493272, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
+  m_PrefabInstance: {fileID: 588823499678581262}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &1575985604
 GameObject:
   m_ObjectHideFlags: 0
@@ -2304,6 +2315,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
   m_MapUI: {fileID: 40755377}
   m_InvestigationUI: {fileID: 868120203}
+  m_BookOpenIcon: {fileID: 627966857858758250, guid: 5e2be83dbc2f86147998e0fa8239365f, type: 3}
+  m_BookClosedIcon: {fileID: -1472685867982398199, guid: 5e2be83dbc2f86147998e0fa8239365f, type: 3}
+  m_BookIconImage: {fileID: 1560095318}
   m_InvestigationManager: {fileID: 979200641}
   m_InvestigationPopup: {fileID: 796826914}
   m_PopupButton: {fileID: 796826915}
@@ -2631,7 +2645,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4661687425873557218, guid: c348f265e28da8948958879eb9b90ed7, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5306176878180259235, guid: c348f265e28da8948958879eb9b90ed7, type: 3}
       propertyPath: m_Color.b
@@ -3004,6 +3018,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 375715266}
     m_Modifications:
+    - target: {fileID: 58533128916393602, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2044055490508493272, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2044055490508493272, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1472685867982398199, guid: 5e2be83dbc2f86147998e0fa8239365f, type: 3}
     - target: {fileID: 2478606496426205055, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
       propertyPath: m_Name
       value: Hud
@@ -3091,6 +3117,14 @@ PrefabInstance:
     - target: {fileID: 4240082083472512918, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7473655465848792244, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 202.9013
+      objectReference: {fileID: 0}
+    - target: {fileID: 7473655465848792244, guid: 47af1c26e2397704dbe203878b8b09bc, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 140.3041
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3761,54 +3795,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1943248344191700314, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 45.2329
-      objectReference: {fileID: 0}
-    - target: {fileID: 1943248344191700314, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.9574586
-      objectReference: {fileID: 0}
-    - target: {fileID: 1943248344191700314, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0.28857058
-      objectReference: {fileID: 0}
-    - target: {fileID: 1943248344191700314, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 82
-      objectReference: {fileID: 0}
-    - target: {fileID: 1943248344191700314, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -21.7
-      objectReference: {fileID: 0}
-    - target: {fileID: 1943248344191700314, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 33.545
-      objectReference: {fileID: 0}
     - target: {fileID: 5832860300731640134, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
       propertyPath: m_InvestigationManager
       value: 
       objectReference: {fileID: 979200641}
-    - target: {fileID: 6668173774423713947, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 705.8
-      objectReference: {fileID: 0}
-    - target: {fileID: 6668173774423713947, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 292.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8393348063237110047, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
-      propertyPath: m_text
-      value: Zmiana Tezy
-      objectReference: {fileID: 0}
-    - target: {fileID: 8393348063237110047, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
-      propertyPath: m_fontSize
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 8393348063237110047, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
-      propertyPath: m_fontSizeBase
-      value: 30
-      objectReference: {fileID: 0}
     - target: {fileID: 8977768422835231012, guid: d2132730996c5dc408c8312c0c02f808, type: 3}
       propertyPath: m_Name
       value: DraggingPicturesPuzzle
