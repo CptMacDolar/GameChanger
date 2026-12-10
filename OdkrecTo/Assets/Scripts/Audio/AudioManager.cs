@@ -20,11 +20,6 @@ public sealed class AudioManager : MonoBehaviour
 
     private void Awake()
     {
-        if (transform.parent == null)
-        {
-            DontDestroyOnLoad(gameObject);
-        }
-
         if (m_Database == null)
         {
             m_Database = Resources.Load<AudioDatabase>("Audio/AudioDatabase");
