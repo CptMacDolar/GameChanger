@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Picture_Niszczyl_2
   m_EditorClassIdentifier: Assembly-CSharp::InvestigationPictureData
   PictureName: Niszczyl 2
-  Image: {fileID: 21300000, guid: 9c33a3110db7ef848b8fa9f5a941ccde, type: 3}
-  Source: {fileID: 0}
+  PictureTooltip: "Bartek zrobi\u0142 zdj\u0119cie Olkowi"
+  Image: {fileID: 21300000, guid: bb359ad4efe11c74f8b864b6889908c8, type: 3}

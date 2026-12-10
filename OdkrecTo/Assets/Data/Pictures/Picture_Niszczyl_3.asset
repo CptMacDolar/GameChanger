@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Picture_Niszczyl_3
   m_EditorClassIdentifier: Assembly-CSharp::InvestigationPictureData
   PictureName: Niszczyl 3
-  Image: {fileID: 21300000, guid: d3ee83a18ebd506408e8e8fdad0c6d46, type: 3}
-  Source: {fileID: 0}
+  PictureTooltip: "Olek wypowiedzia\u0142 te s\u0142owa, wi\u0119c Roch je zapisa\u0142"
+  Image: {fileID: 21300000, guid: 136216ed7fb19a14fab7caae6d833e54, type: 3}

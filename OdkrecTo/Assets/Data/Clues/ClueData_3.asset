@@ -12,8 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1504e7cab6e87b34a95d1432de9cfda2, type: 3}
   m_Name: ClueData_3
   m_EditorClassIdentifier: Assembly-CSharp::ClueData
-  ClueTitle: Dialog 1
-  ClueSubtitle: Npc 1
-  ClueInformation: Lorem ipsum
-  ClueImage: {fileID: 0}
-  IsTrue: 1
+  ClueTitle: Olek
+  ClueSubtitle: "Oskar\u017Cony"
+  ClueInformation: "Olek nie doszed\u0142 do s\u0142owa, mo\u017Ce co\u015B ukrywa\u0107,
+    bo po lekcji szybko gdzie\u015B znik\u0142."

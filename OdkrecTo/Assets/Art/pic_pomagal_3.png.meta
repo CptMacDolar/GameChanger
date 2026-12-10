@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: cceaeb07c3da4a0408e66c07359e7af4
+guid: 4b88e2e09b03a374cb71c906eb6b76d4
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4500415127669169384
-    second: pic_3_0
+      213: 161559657525524264
+    second: pic_pomagal_3_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,7 +100,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: pic_3_0
+      name: pic_pomagal_3_0
       rect:
         serializedVersion: 2
         x: 0
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8ecd382e6bfa47e30800000000000000
-      internalID: 4500415127669169384
+      spriteID: 827b7dc07a9fd3200800000000000000
+      internalID: 161559657525524264
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      pic_3_0: 4500415127669169384
+      pic_pomagal_3_0: 161559657525524264
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

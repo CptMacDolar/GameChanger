@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1504e7cab6e87b34a95d1432de9cfda2, type: 3}
   m_Name: ClueData_4
   m_EditorClassIdentifier: Assembly-CSharp::ClueData
-  ClueTitle: Dialog 2
-  ClueSubtitle: Npc 2
-  ClueInformation: Lorem ipsum
-  ClueImage: {fileID: 0}
-  IsTrue: 1
+  ClueTitle: Iga
+  ClueSubtitle: Fotografka
+  ClueInformation: "Iga m\xF3wi, \u017Ce u\u017Cywa\u0142a aparatu na zmian\u0119
+    z innymi. Nie chce ponie\u015B\u0107 konsekwencji i zosta\u0107 zamieszana w
+    t\u0105 spraw\u0119."

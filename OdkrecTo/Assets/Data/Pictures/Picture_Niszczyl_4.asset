@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: Picture_Niszczyl_4
   m_EditorClassIdentifier: Assembly-CSharp::InvestigationPictureData
   PictureName: Niszczyl 4
-  Image: {fileID: 21300000, guid: 3013026c4ef4f514b94c23b68f64d149, type: 3}
-  Source: {fileID: 0}
+  PictureTooltip: "Franek wyci\u0105\u0142 fragment zdj\u0119cia, kt\xF3ry by\u0142
+    wa\u017Cny do pokazania tego co si\u0119 liczy"
+  Image: {fileID: 21300000, guid: be9d4bfe44e54f546a31ea20d983b331, type: 3}
