@@ -34,7 +34,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4409376228275385996}
-  - {fileID: 7112751029859854812}
+  - {fileID: 3240760230874241556}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!50 &7501809861504642967
@@ -138,9 +138,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f82ed87f5109e041b87b17933fa5acd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCDialogueUIController
-  DialogueCanvas: {fileID: 8187270967065231839}
-  TextWidget: {fileID: 4610476080998524708}
+  DialogueCanvas: {fileID: 4599275500276625943}
+  TextWidget: {fileID: 8194119972649555180}
   DialogueLines: []
+  RuntimeState:
+    ChoicesMade: 
+    bAllChoicesMade: 0
   singleCharTypeDelay: 0.05
   TextDelay: 1
 --- !u!1 &8916439400076429143
@@ -234,7 +237,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1001 &7216830791576330977
+--- !u!1001 &3056741815147155753
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -242,37 +245,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5075965280706930351}
     m_Modifications:
-    - target: {fileID: 335585391997011672, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 106.5075
-      objectReference: {fileID: 0}
-    - target: {fileID: 335585391997011672, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 155.2811
-      objectReference: {fileID: 0}
-    - target: {fileID: 335585391997011672, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 2.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 335585391997011672, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 2.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 335585391997011672, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -112.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 335585391997011672, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -14.7
-      objectReference: {fileID: 0}
     - target: {fileID: 473656682310077245, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -97
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 473656682310077245, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.5484462
+      value: 2.74
       objectReference: {fileID: 0}
     - target: {fileID: 473656682310077245, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
       propertyPath: m_LocalPosition.z
@@ -306,110 +285,57 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1604017483921558115, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
-      propertyPath: m_Pivot.x
-      value: 0.5195133
-      objectReference: {fileID: 0}
-    - target: {fileID: 1604017483921558115, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
-      propertyPath: m_Pivot.y
-      value: 0.43493828
-      objectReference: {fileID: 0}
-    - target: {fileID: 1604017483921558115, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 137.8011
-      objectReference: {fileID: 0}
-    - target: {fileID: 1604017483921558115, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 41.0006
-      objectReference: {fileID: 0}
-    - target: {fileID: 1604017483921558115, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
+    - target: {fileID: 4421478866434744837, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.383998
+      value: 0.04
       objectReference: {fileID: 0}
-    - target: {fileID: 1604017483921558115, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
+    - target: {fileID: 4421478866434744837, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.6215706
+      value: 0.04
       objectReference: {fileID: 0}
-    - target: {fileID: 1604017483921558115, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
+    - target: {fileID: 4421478866434744837, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 4421478866434744837, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -102.67441
+      value: -4.83
       objectReference: {fileID: 0}
-    - target: {fileID: 1604017483921558115, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
+    - target: {fileID: 4421478866434744837, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -22.038101
+      value: 1.75
       objectReference: {fileID: 0}
-    - target: {fileID: 2692535459659522249, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: -7185696701821761629, guid: def62c054ecffb44ebd0d175cc08df72, type: 3}
-    - target: {fileID: 2692535459659522249, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
-      propertyPath: m_PreserveAspect
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3691904236680825728, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
-      propertyPath: DialogueLines.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3691904236680825728, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
-      propertyPath: 'DialogueLines.Array.data[0]'
-      value: Text
-      objectReference: {fileID: 0}
-    - target: {fileID: 3691904236680825728, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
-      propertyPath: 'DialogueLines.Array.data[1]'
-      value: Text
-      objectReference: {fileID: 0}
-    - target: {fileID: 6619419329686930885, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
-      propertyPath: m_text
-      value: 'Your recovery codes have not been saved in the past year. Make sure
-        you still have them stored somewhere safe by viewing and downloading them
-        again. '
-      objectReference: {fileID: 0}
-    - target: {fileID: 6619419329686930885, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
-      propertyPath: m_fontSize
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 6619419329686930885, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
-      propertyPath: m_margin.w
-      value: 1.515274
-      objectReference: {fileID: 0}
-    - target: {fileID: 6619419329686930885, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
-      propertyPath: m_margin.x
-      value: 1.2622681
-      objectReference: {fileID: 0}
-    - target: {fileID: 6619419329686930885, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
-      propertyPath: m_margin.y
-      value: -0.9191437
-      objectReference: {fileID: 0}
-    - target: {fileID: 6619419329686930885, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
-      propertyPath: m_margin.z
-      value: 0.018096924
-      objectReference: {fileID: 0}
-    - target: {fileID: 6619419329686930885, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
-      propertyPath: m_fontSizeMax
-      value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 6619419329686930885, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
-      propertyPath: m_fontSizeMin
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 6619419329686930885, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
-      propertyPath: m_enableAutoSizing
+    - target: {fileID: 4421478866434744837, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
+      propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7979974187861975745, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
       propertyPath: m_Name
       value: UI_DialogueNPC
       objectReference: {fileID: 0}
+    - target: {fileID: 7979974187861975745, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 1920958199462207383, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
---- !u!114 &4610476080998524708 stripped
+--- !u!4 &3240760230874241556 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 473656682310077245, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
+  m_PrefabInstance: {fileID: 3056741815147155753}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4599275500276625943 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1565091921129956158, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
+  m_PrefabInstance: {fileID: 3056741815147155753}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8194119972649555180 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6619419329686930885, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
-  m_PrefabInstance: {fileID: 7216830791576330977}
+  m_PrefabInstance: {fileID: 3056741815147155753}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
@@ -417,13 +343,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
---- !u!4 &7112751029859854812 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 473656682310077245, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
-  m_PrefabInstance: {fileID: 7216830791576330977}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &8187270967065231839 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1565091921129956158, guid: 628b779cd2179bb45a0d8bfef376b49e, type: 3}
-  m_PrefabInstance: {fileID: 7216830791576330977}
-  m_PrefabAsset: {fileID: 0}
