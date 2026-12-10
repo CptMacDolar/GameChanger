@@ -92,7 +92,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &4790664541279364401
 RectTransform:
   m_ObjectHideFlags: 0
@@ -710,7 +710,8 @@ MonoBehaviour:
   m_text: "Maciej Sobczy\u0144ski - programista\nBart\u0142omiej \u015Awierszczu
     Kalisz - level designer\nBarbara Bugajak - programistka\nZuzanna Uzi Jakacka
     -  narrative designer\nNikola Snoch - grafik\nMonika Gawerek - narrative designer\nSzymon
-    Lisowski - programista\n\u0141ukasz Helt - beta tester"
+    Lisowski - programista\n\u0141ukasz Helt - beta tester\nJagoda Jazownik - sound
+    designer"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d2cc4145ce114d64fbc88098a7c9144b, type: 2}
   m_sharedMaterial: {fileID: 545221586764666801, guid: d2cc4145ce114d64fbc88098a7c9144b, type: 2}
@@ -737,8 +738,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 30
-  m_fontSizeBase: 30
+  m_fontSize: 28
+  m_fontSizeBase: 28
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
