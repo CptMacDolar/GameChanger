@@ -18,7 +18,7 @@ public class ClueUI : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
     private SimpleTween m_HoverTween;
     private int? m_HoverPointerId;
 
-    public event Action<ClueData> Clicked;
+    public event Action<ClueUI, ClueData> Clicked;
 
     private void Awake()
     {
@@ -67,7 +67,7 @@ public class ClueUI : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
     public void OnPointerClick(PointerEventData eventData)
     {
         if (eventData.button == PointerEventData.InputButton.Left && m_ClueData != null)
-            Clicked?.Invoke(m_ClueData);
+            Clicked?.Invoke(this, m_ClueData);
     }
 
     public void FillClueData(ClueData clueData)
