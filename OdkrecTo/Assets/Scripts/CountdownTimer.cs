@@ -2,6 +2,8 @@ using UnityEngine;
 using TMPro;
 using System;
 
+public delegate void TimerStateChanged();
+
 public class CountdownTimer : MonoBehaviour
 {
     [SerializeField]
@@ -11,6 +13,14 @@ public class CountdownTimer : MonoBehaviour
 
     private bool timerRunning = false;
     private float m_TimeRemaining;
+
+    public TimerStateChanged OnTimerStarted;
+    public TimerStateChanged OnTimerEnded;
+
+    void Start()
+    {
+        // StartTimer();
+    }
 
     void Update()
     {
@@ -27,7 +37,11 @@ public class CountdownTimer : MonoBehaviour
         else
         {
             m_TimeRemaining = 0;
+            OnTimerEnded?.Invoke();
             timerRunning = false;
+
+            // TEMP
+            // StartTimer();
         }
 
         float minutes = Mathf.FloorToInt(m_TimeRemaining / 60);
@@ -38,11 +52,13 @@ public class CountdownTimer : MonoBehaviour
     public void StartTimer()
     {
         m_TimeRemaining = m_TimerDuration;
+        timerRunning = true;
+        OnTimerStarted?.Invoke();
     }
     
     public void PauseTimer()
     {
-        timerRunning = true;
+        timerRunning = false;
     }
 
     public void UnpauseTimer()
