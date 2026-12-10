@@ -10,4 +10,5 @@ public class InvestigationHypothesisData : ScriptableObject
     public Sprite ThesisPicture;
     [Tooltip("Correct picture order, starting at slot_1. The player only sees collected pictures.")]
     public List<InvestigationPictureData> Pictures = new List<InvestigationPictureData>();
+    public bool IsCorrect;
 }

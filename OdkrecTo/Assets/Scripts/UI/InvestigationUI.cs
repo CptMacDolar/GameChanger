@@ -801,7 +801,15 @@ public class InvestigationUI : MonoBehaviour
         if (hypothesis == null)
             return;
 
-        m_CutsceneRequested = true;
-        m_OnCutsceneRequested.Invoke(hypothesis);
+
+        if(hypothesis.IsCorrect)
+        {
+            m_CutsceneRequested = true;
+            m_OnCutsceneRequested.Invoke(hypothesis);
+        }
+        else
+        {
+            GameManager.Instance.OutOfTimeController.NewLoop();
+        }
     }
 }

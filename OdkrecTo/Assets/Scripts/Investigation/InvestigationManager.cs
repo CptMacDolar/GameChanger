@@ -176,8 +176,8 @@ public class InvestigationManager : MonoBehaviour
         if (SelectedHypothesis == null || SelectedHypothesis.Pictures == null)
             return pictures;
 
-        foreach (InvestigationPictureData picture in SelectedHypothesis.Pictures)
-            if (picture != null && m_KnownPictures.Contains(picture) && !pictures.Contains(picture))
+        foreach (InvestigationPictureData picture in m_KnownPictures)
+            if (picture != null && SelectedHypothesis.Pictures.Contains(picture))
                 pictures.Add(picture);
         return pictures;
     }

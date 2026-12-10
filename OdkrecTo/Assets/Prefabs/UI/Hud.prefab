@@ -423,6 +423,7 @@ GameObject:
   - component: {fileID: 3234798171951659394}
   - component: {fileID: 1857645413455785858}
   - component: {fileID: 4989657520660331736}
+  - component: {fileID: 1343169078925328581}
   m_Layer: 5
   m_Name: ButtonClock
   m_TagString: Untagged
@@ -544,6 +545,19 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+--- !u!114 &1343169078925328581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790258153079287452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1aae8e5329e81614b9a8b8adee2e1dbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NewLoopButton
+  Button: {fileID: 4989657520660331736}
 --- !u!1 &2478606496426205055
 GameObject:
   m_ObjectHideFlags: 0
