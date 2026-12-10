@@ -9,6 +9,7 @@ using System.Collections.Generic;
 public class DialogueChoiceRuntimeState
 {
     public List<char> ChoicesMade = new List<char>();
+    public bool bAllChoicesMade;
 }
 
 
@@ -48,6 +49,10 @@ public class DialogueWithChoiceManager : MonoBehaviour
     private void UIController_OnChoiceMade(char choiceId)
     {
         currentlyEvaluatedRuntimeState.ChoicesMade.Add(choiceId);
+        if (currentlyEvaluatedRuntimeState.ChoicesMade.Count == 2)
+        {
+            currentlyEvaluatedRuntimeState.bAllChoicesMade = true;
+        }
     }
 
     private void UIController_OnFinishedMakingChoice()

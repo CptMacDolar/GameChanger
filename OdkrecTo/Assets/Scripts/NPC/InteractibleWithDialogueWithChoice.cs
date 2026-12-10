@@ -18,7 +18,7 @@ public class InteractibleWithDialogueWithChoice : InteractableObject
 
     public override void Interact()
     {
-        if (RuntimeState.ChoicesMade.Count == 2)
+        if (RuntimeState.bAllChoicesMade)
         {
             return;
         }
@@ -35,11 +35,14 @@ public class InteractibleWithDialogueWithChoice : InteractableObject
 
     private void OnTimerStarted()
     {
-        gameObject.SetActive(true);
-        Collider.enabled = true;
-        Color newColor = SpriteRenderer.color;
-        newColor.a = 1f;
-        SpriteRenderer.color = newColor;
+        if (!RuntimeState.bAllChoicesMade)
+        {
+            gameObject.SetActive(true);
+            Collider.enabled = true;
+            Color newColor = SpriteRenderer.color;
+            newColor.a = 1f;
+            SpriteRenderer.color = newColor;
+        }
     }
 
 }
