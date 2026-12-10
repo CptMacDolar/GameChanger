@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ba5ae9552eb4e56abbf09f62090310c, type: 3}
+  m_Name: FinishingCutsceneData
+  m_EditorClassIdentifier: Assembly-CSharp::CutsceneData
+  dialogueLines:
+  - Line: "<Bartek dogania Len\u0119. Pokazuje jej pe\u0142ne zdj\u0119cie i wskazuje
+      ta\u015Bm\u0119 mi\u0119dzy ostrzami.>"
+    Speaker: <SALA A>
+  - Line: "Lena, poczekaj. Widzia\u0142em zdj\u0119cie i \u017Ale je zrozumia\u0142em.
+      Zobacz, co jest mi\u0119dzy ostrzami."
+    Speaker: 'BARTEK:'
+  - Line: "<Lena \u0142apie Ol\u0119 za r\u0119kaw.>"
+    Speaker: <SALA B>
+  - Line: "Iga, z tym zdj\u0119ciem to by\u0142o inaczej. Olek odcina\u0142 ta\u015Bm\u0119
+      przy plakacie Kamili. Zobacz. <Iga pochyla si\u0119 nad zdj\u0119ciem.>"
+    Speaker: 'LENA:'
+  - Line: "<Bartek, do Olka> Sorry. Nawet nie da\u0142em ci doko\u0144czy\u0107."
+    Speaker: <KORYTARZ>
+  - Line: "<Zn\xF3w wida\u0107 d\u0142o\u0144 z no\u017Cyczkami przy plakacie Kamili.
+      S\u0142ycha\u0107 ciche ciach. Po sekundzie wida\u0107 pe\u0142en obraz. Kamila
+      odcina ta\u015Bm\u0119, a Olek przytrzymuje plakat.>"
+    Speaker: "<NAST\u0118PNA PRZERWA>"
+  - Line: "Ej, teraz moja r\u0119ka wygl\u0105da podejrzanie."
+    Speaker: 'KAMILA:'
+  - Line: "<Olek parska \u015Bmiechem. Obok plakatu wisi pe\u0142ne zdj\u0119cie
+      ze sprostowaniem dru\u017Cyny.>"
+    Speaker: 
+  fadeInDuration: 0.25
+  fadeOutDuration: 0.25

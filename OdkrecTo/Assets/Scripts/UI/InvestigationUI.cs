@@ -21,6 +21,7 @@ public class InvestigationUI : MonoBehaviour
     [SerializeField] private ClueUI m_ZoomedClue;
     [SerializeField] private UnityEngine.UI.Button m_ChangeHypothesisButton;
     [SerializeField] private TMP_Text m_HypothesisDescription;
+    [SerializeField] private Image m_Thesis;
     [SerializeField] private DraggablePicture m_PicturePrefab;
     [SerializeField, Tooltip("Optional container inside the board. Leave empty to place pictures directly on the board.")]
     private RectTransform m_PicturesRoot;
@@ -169,6 +170,8 @@ public class InvestigationUI : MonoBehaviour
         {
             m_HypothesisDescription.richText = false;
             m_HypothesisDescription.text = selected != null ? selected.Description : "Brak dostępnych hipotez.";
+            m_Thesis.sprite = selected.ThesisPicture;
+            m_Thesis.SetNativeSize();
         }
 
         if (m_ChangeHypothesisButton == null)

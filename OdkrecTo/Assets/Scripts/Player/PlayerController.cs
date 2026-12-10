@@ -139,4 +139,9 @@ public class PlayerController : MonoBehaviour
         m_Animator.SetBool("bMovement", bIsMoving);
 
     }
+
+    public void SetCanMove(bool b)
+    {
+        m_CanMove = b;
+    }
 }
