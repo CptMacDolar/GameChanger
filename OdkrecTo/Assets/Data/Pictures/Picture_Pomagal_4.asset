@@ -13,5 +13,4 @@ MonoBehaviour:
   m_Name: Picture_Pomagal_4
   m_EditorClassIdentifier: Assembly-CSharp::InvestigationPictureData
   PictureName: Pomagal 4
-  Image: {fileID: 21300000, guid: 3013026c4ef4f514b94c23b68f64d149, type: 3}
-  Source: {fileID: 0}
+  Image: {fileID: 21300000, guid: 6911d8dafbb0938499a299f98eb04bef, type: 3}
