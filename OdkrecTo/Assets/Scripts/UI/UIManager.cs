@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -13,6 +14,7 @@ public class UIManager : MonoBehaviour
     [Header("Investigation Popup")]
     [SerializeField] private InvestigationManager m_InvestigationManager;
     [SerializeField] private RectTransform m_InvestigationPopup;
+    [SerializeField] private MainMenu m_PauseMenu;
     [SerializeField] private UnityEngine.UI.Button m_PopupButton;
     [SerializeField] private TMP_Text m_PopupText;
     [SerializeField, TextArea] private string m_CluePopupText = "Znalazłeś nową wskazówkę";
@@ -242,5 +244,15 @@ public class UIManager : MonoBehaviour
     public void SwitchMapPanel(bool is_enabled)
     {
         m_MapUI.gameObject.SetActive(is_enabled);
+    }
+
+    public void TogglePauseMenu()
+    {
+        m_PauseMenu.gameObject.SetActive(!m_PauseMenu.gameObject.activeSelf);
+    }
+
+    public bool AnyPanelOpen()
+    {
+        return m_MapUI.gameObject.activeSelf || m_PauseMenu.gameObject.activeSelf || m_InvestigationUI.gameObject.activeSelf;
     }
 }
