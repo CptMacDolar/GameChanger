@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03fbcbc3ec2679c44bd72c5bfa1eb445, type: 3}
+  m_Name: Dialogue_2
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueWithChoiceData
+  speakerText: "Tak, robi\u0142am zdj\u0119cia podczas przygotowa\u0144, ale podawa\u0142am
+    te\u017C innym osobom aparat, a co? By\u0142o w sumie tam kilka os\xF3b\u2026
+    Nie pami\u0119tam jak to by\u0142o i co uchwyci\u0142am. "
+  ChoiceA:
+    ChoiceText: "Wydajesz si\u0119 zestresowana, nie b\u0119dziemy naciska\u0107
+      je\u015Bli si\u0119 \u017Ale czujesz."
+    Response: "Uff\u2026 Dzi\u0119ki, wol\u0119 nie miesza\u0107 si\u0119 w te sprawy.
+      Nie by\u0142o mnie przy tej sytuacji i kropka. S\u0142ysza\u0142am, \u017Ce
+      Bartek tam by\u0142 - tak, to on musia\u0142 robi\u0107 to zdj\u0119cie. (-
+      Bartek zrobi\u0142 zdj\u0119cie Olkowi)"
+    GrantedClue: {fileID: 0}
+    GrantedPicture: {fileID: 0}
+  ChoiceB:
+    ChoiceText: "Kto jeszcze tam z tob\u0105 by\u0142?\r\n"
+    Response: "No by\u0142am ja i\u2026 Olek i\u2026 Kamila. Troch\u0119 inaczej
+      wygl\u0105da\u0142 orygina\u0142 tego zdj\u0119cia, ale ja przes\u0142a\u0142am
+      je od razu do Franka! Nic nie zrobi\u0142am, obiecuje. (+ Iga zrobi\u0142a
+      zdj\u0119cie Olkowi, wygl\u0105da\u0142o inaczej)"
+    GrantedClue: {fileID: 0}
+    GrantedPicture: {fileID: 0}
