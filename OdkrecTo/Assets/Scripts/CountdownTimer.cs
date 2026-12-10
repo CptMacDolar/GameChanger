@@ -19,7 +19,7 @@ public class CountdownTimer : MonoBehaviour
 
     void Start()
     {
-        // StartTimer();
+        StartTimer();
     }
 
     void Update()
@@ -41,7 +41,7 @@ public class CountdownTimer : MonoBehaviour
             timerRunning = false;
 
             // TEMP
-            // StartTimer();
+            StartTimer();
         }
 
         float minutes = Mathf.FloorToInt(m_TimeRemaining / 60);

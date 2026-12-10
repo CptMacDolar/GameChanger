@@ -10,11 +10,17 @@ public class NPCDialogueUIController : MonoBehaviour
     [SerializeField] private GameObject DialogueCanvas;
     [SerializeField] private TMP_Text TextWidget;
 
+    [Header("Dialogue")]
     [TextArea(2, 4)]
     public List<string> DialogueLines = new List<string>();
 
+    [Header("Choice Runtime State")]
+    [SerializeField]
+    private DialogueChoiceRuntimeState RuntimeState = new DialogueChoiceRuntimeState();
+
     private bool bIsActive = false;
     private int currentIndex = 0;
+
     public float singleCharTypeDelay = 0.05f;
     public float TextDelay = 1.0f;
 
@@ -23,8 +29,9 @@ public class NPCDialogueUIController : MonoBehaviour
         DialogueCanvas.SetActive(false);
     }
 
-    void Start()
+    public DialogueChoiceRuntimeState GetRuntimeState()
     {
+        return RuntimeState;
     }
 
     public void StartDialogue()
@@ -43,6 +50,7 @@ public class NPCDialogueUIController : MonoBehaviour
         foreach (string line in DialogueLines)
         {
             TextWidget.text = "";
+
             foreach (char letter in line)
             {
                 TextWidget.text += letter;

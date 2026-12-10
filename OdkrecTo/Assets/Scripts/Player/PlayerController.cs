@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using static UnityEngine.Rendering.DebugUI;
 
 public class PlayerController : MonoBehaviour
 {
@@ -26,7 +27,10 @@ public class PlayerController : MonoBehaviour
     private Vector2 m_InputDirection;
     private Vector2 m_Velocity;
     private InteractableObject m_AvailableInteractableObject;
-    
+
+    [SerializeField]
+    private Animator m_Animator;
+
     void Start()
     {
         m_InputDirection =  Vector2.zero;
@@ -81,7 +85,9 @@ public class PlayerController : MonoBehaviour
         float input_vertical = m_CanMoveVertical ? Input.GetAxisRaw("Vertical") : 0.0f;
         m_InputDirection.x = input_horizontal;
         m_InputDirection.y = input_vertical;
-        
+
+        ToggleMovementAnimation(!Mathf.Approximately(m_InputDirection.x, 0f));
+
         float speed = Input.GetKey(KeyCode.LeftShift) ? m_SprintSpeed : m_Speed;
 
         m_Velocity = m_InputDirection.normalized * speed;
@@ -89,11 +95,11 @@ public class PlayerController : MonoBehaviour
     
     private void AdjustSpriteFacing()
     {
-        if (m_InputDirection.x > 0.0f)
+        if (m_InputDirection.x < 0.0f)
         {
             m_PlayerSpriteRenderer.flipX = !m_SpriteFacesRight;
         }
-        else if (m_InputDirection.x < 0.0f)
+        else if (m_InputDirection.x > 0.0f)
         {
             m_PlayerSpriteRenderer.flipX = m_SpriteFacesRight;
         }
@@ -118,5 +124,11 @@ public class PlayerController : MonoBehaviour
     public void TeleportPlayerToPosition(Vector2 position)
     {
         transform.position = position;
+    }
+
+    private void ToggleMovementAnimation(bool bIsMoving)
+    {
+        m_Animator.SetBool("bMovement", bIsMoving);
+
     }
 }

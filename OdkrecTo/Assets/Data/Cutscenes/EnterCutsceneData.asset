@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ba5ae9552eb4e56abbf09f62090310c, type: 3}
+  m_Name: EnterCutsceneData
+  m_EditorClassIdentifier: Assembly-CSharp::CutsceneData
+  dialogueLines:
+  - Line: <Szkolny dzwonek>
+    Speaker: ...
+  - Line: <Gwara na korytarzu>
+    Speaker: ...
+  - Line: Ale wredna zagrywka.
+    Speaker: 'BARTEK:'
+  - Line: "Ciekawe kto to zrobi\u0142 Kamie."
+    Speaker: 'BARTEK:'
+  - Line: "Mam nadziej\u0119, \u017Ce nikt z naszej klasy."
+    Speaker: 'LENA:'
+  - Line: 'Ej, '
+    Speaker: 'BARTEK:'
+  - Line: "Ej, zobacz t\u0119 r\u0119k\u0119. "
+    Speaker: 'BARTEK:'
+  - Line: "Widzisz bransoletk\u0119?"
+    Speaker: 'BARTEK:'
+  - Line: "Przecie\u017C Olek tak\u0105 nosi\u0142."
+    Speaker: 'LENA:'
+  - Line: <Gwara cichenie>
+    Speaker: ...
+  - Line: Olek,
+    Speaker: 'BARTEK:'
+  - Line: "Olek, serio chcia\u0142e\u015B jej poci\u0105\u0107 plakat."
+    Speaker: 'BARTEK:'
+  - Line: Co?
+    Speaker: 'OLEK:'
+  - Line: "Co? Przecie\u017C ja tylko..."
+    Speaker: 'OLEK:'
+  - Line: "Nie t\u0142umacz si\u0119."
+    Speaker: 'BARTEK:'
+  - Line: "Przecie\u017C widzimy, co zrobi\u0142e\u015B."
+    Speaker: 'BARTEK:'
+  fadeInDuration: 0.25
+  fadeOutDuration: 0.25
