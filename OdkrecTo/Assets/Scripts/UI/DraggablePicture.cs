@@ -16,6 +16,10 @@ public class DraggablePicture : MonoBehaviour, IBeginDragHandler, IDragHandler, 
     [SerializeField] private CanvasGroup m_Tooltip;
     [SerializeField] private TextMeshProUGUI m_TooltipText;
 
+    [Header("Hover")]
+    [SerializeField, Min(1f)] private float m_HoverScale = 1.05f;
+    [SerializeField, Min(0f)] private float m_HoverDuration = 0.14f;
+
     private const float TooltipDelay = 0.5f;
     private const float TooltipFadeDuration = 0.15f;
     private const float TooltipGap = 12f;
@@ -28,7 +32,9 @@ public class DraggablePicture : MonoBehaviour, IBeginDragHandler, IDragHandler, 
     private float m_TooltipPreferredHeight;
     private Coroutine m_TooltipDelayRoutine;
     private SimpleTween m_TooltipFade;
-    private int m_HoverPointerId;
+    private int? m_HoverPointerId;
+    private Vector3 m_RestScale;
+    private SimpleTween m_ScaleTween;
 
     private RectTransform m_RectTransform;
     private PictureSlot m_CurrentSlot;
@@ -65,6 +71,7 @@ public class DraggablePicture : MonoBehaviour, IBeginDragHandler, IDragHandler, 
     private void Awake()
     {
         m_RectTransform = GetComponent<RectTransform>();
+        m_RestScale = m_RectTransform.localScale;
         if (m_Tooltip != null)
         {
             m_TooltipRect = (RectTransform)m_Tooltip.transform;
@@ -84,7 +91,20 @@ public class DraggablePicture : MonoBehaviour, IBeginDragHandler, IDragHandler, 
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if (m_IsDragging || m_TooltipRect == null || m_TooltipText == null || m_PictureData == null)
+        if (!m_IsDragging)
+            ShowHover(eventData, m_HoverDuration);
+    }
+
+    private void ShowHover(PointerEventData eventData, float scaleDuration)
+    {
+        m_HoverPointerId = eventData.pointerId;
+        Vector3 hoverScale = m_RestScale * m_HoverScale;
+        Vector3 center = m_CurrentSlot != null
+            ? m_CurrentSlot.Center
+            : m_RectTransform.TransformPoint(m_RectTransform.rect.center);
+        TweenScale(m_Board == null || CanFitAt(center, hoverScale) ? hoverScale : m_RestScale, scaleDuration);
+
+        if (m_TooltipRect == null || m_TooltipText == null || m_PictureData == null)
             return;
 
         string text = string.IsNullOrWhiteSpace(m_PictureData.PictureTooltip)
@@ -94,14 +114,31 @@ public class DraggablePicture : MonoBehaviour, IBeginDragHandler, IDragHandler, 
             return;
 
         HideTooltip();
-        m_HoverPointerId = eventData.pointerId;
         m_TooltipDelayRoutine = StartCoroutine(ShowTooltipAfterDelay(text));
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        if (eventData.pointerId == m_HoverPointerId)
-            HideTooltip();
+        if (eventData.pointerId != m_HoverPointerId)
+            return;
+
+        m_HoverPointerId = null;
+        HideTooltip();
+        if (!m_IsDragging)
+            TweenScale(m_RestScale, m_HoverDuration);
+    }
+
+    private void TweenScale(Vector3 target, float duration)
+    {
+        m_ScaleTween?.Kill();
+        if (duration <= 0f || transform.localScale == target)
+        {
+            m_ScaleTween = null;
+            transform.localScale = target;
+            return;
+        }
+
+        m_ScaleTween = transform.TweenScale(this, target, duration).SetUpdate(true);
     }
 
     private IEnumerator ShowTooltipAfterDelay(string text)
@@ -190,12 +227,14 @@ public class DraggablePicture : MonoBehaviour, IBeginDragHandler, IDragHandler, 
             return;
 
         HideTooltip();
+        m_HoverPointerId = null;
         ReleaseSlot();
         m_IsDragging = true;
         m_PointerId = eventData.pointerId;
         m_PointerOffset = m_Board.InverseTransformPoint(m_RectTransform.position) - (Vector3)pointer;
         transform.SetAsLastSibling();
-        transform.TweenScale(this, Vector3.one * 1, 0.25f);
+        m_RestScale = Vector3.one;
+        TweenScale(m_RestScale, 0.25f);
         OnDrag(eventData);
     }
 
@@ -232,7 +271,7 @@ public class DraggablePicture : MonoBehaviour, IBeginDragHandler, IDragHandler, 
                 continue;
 
             float distance = (slot.Center - m_RectTransform.TransformPoint(m_RectTransform.rect.center)).sqrMagnitude;
-            if (distance < closestDistance && CanFitAt(slot.Center))
+            if (distance < closestDistance && CanFitAt(slot.Center, m_RectTransform.localScale))
             {
                 closestSlot = slot;
                 closestDistance = distance;
@@ -244,19 +283,21 @@ public class DraggablePicture : MonoBehaviour, IBeginDragHandler, IDragHandler, 
             m_CurrentSlot = closestSlot;
             MoveCenterTo(closestSlot.Center);
             transform.rotation = closestSlot.transform.rotation;
-            transform.TweenScale(this, Vector3.one * 1.5f, 0.25f);
+            m_RestScale = Vector3.one * 1.5f;
         }
 
         GameObject hovered = eventData.pointerCurrentRaycast.gameObject;
         if (hovered != null && hovered.transform.IsChildOf(transform))
-            OnPointerEnter(eventData);
+            ShowHover(eventData, 0.25f);
+        else
+            TweenScale(m_RestScale, 0.25f);
     }
 
     private void LateUpdate()
     {
         if (m_CurrentSlot != null)
         {
-            if (!m_CurrentSlot.isActiveAndEnabled || !CanFitAt(m_CurrentSlot.Center))
+            if (!m_CurrentSlot.isActiveAndEnabled || !CanFitAt(m_CurrentSlot.Center, m_RectTransform.localScale))
                 ReleaseSlot();
             else
                 MoveCenterTo(m_CurrentSlot.Center);
@@ -271,6 +312,11 @@ public class DraggablePicture : MonoBehaviour, IBeginDragHandler, IDragHandler, 
     private void OnDisable()
     {
         HideTooltip();
+        m_HoverPointerId = null;
+        m_ScaleTween?.Kill();
+        m_ScaleTween = null;
+        if (enabled)
+            transform.localScale = m_RestScale;
         m_IsDragging = false;
         // Closing the entire board keeps the arrangement. Hiding a photo itself
         // (e.g. on hypothesis change) still frees its slot.
@@ -309,15 +355,25 @@ public class DraggablePicture : MonoBehaviour, IBeginDragHandler, IDragHandler, 
         }
     }
 
-    private bool CanFitAt(Vector3 worldCenter)
+    private bool CanFitAt(Vector3 worldCenter, Vector3 localScale)
     {
-        GetBoundsIn(m_Board, out Vector2 min, out Vector2 max);
-        Vector3 currentCenter = m_RectTransform.TransformPoint(m_RectTransform.rect.center);
-        Vector2 offset = m_Board.InverseTransformVector(worldCenter - currentCenter);
+        m_RectTransform.GetLocalCorners(m_Corners);
+        Vector3 localCenter = m_RectTransform.rect.center;
+        Vector3 boardCenter = m_Board.InverseTransformPoint(worldCenter);
+        Matrix4x4 pictureToBoard = m_Board.worldToLocalMatrix * m_RectTransform.parent.localToWorldMatrix *
+            Matrix4x4.TRS(Vector3.zero, m_RectTransform.localRotation, localScale);
         Rect bounds = m_Board.rect;
         const float tolerance = 0.01f;
-        return min.x + offset.x >= bounds.xMin - tolerance && max.x + offset.x <= bounds.xMax + tolerance &&
-               min.y + offset.y >= bounds.yMin - tolerance && max.y + offset.y <= bounds.yMax + tolerance;
+
+        foreach (Vector3 corner in m_Corners)
+        {
+            Vector3 point = boardCenter + pictureToBoard.MultiplyVector(corner - localCenter);
+            if (point.x < bounds.xMin - tolerance || point.x > bounds.xMax + tolerance ||
+                point.y < bounds.yMin - tolerance || point.y > bounds.yMax + tolerance)
+                return false;
+        }
+
+        return true;
     }
 
     private void ClampToBoard()

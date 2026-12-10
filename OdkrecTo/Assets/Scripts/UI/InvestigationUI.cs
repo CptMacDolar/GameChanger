@@ -1,8 +1,10 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class InvestigationUI : MonoBehaviour
@@ -17,13 +19,15 @@ public class InvestigationUI : MonoBehaviour
     [Header("Collected information")]
     [SerializeField] private List<ClueUI>  m_CollectedClues = new List<ClueUI>();
     [SerializeField] private ClueUI m_ZoomedClue;
-    [SerializeField] private TMP_Dropdown m_HypothesisDropdown;
+    [SerializeField] private UnityEngine.UI.Button m_ChangeHypothesisButton;
     [SerializeField] private TMP_Text m_HypothesisDescription;
     [SerializeField] private DraggablePicture m_PicturePrefab;
     [SerializeField, Tooltip("Optional container inside the board. Leave empty to place pictures directly on the board.")]
     private RectTransform m_PicturesRoot;
     [SerializeField]
     private List<RectTransform> m_PictureSpawnPos = new List<RectTransform>();
+    [SerializeField, Min(0f)] private float m_PictureSpawnDuration = 0.35f;
+    [SerializeField, Min(0f)] private float m_PictureDespawnDuration = 0.25f;
 
     [Header("Visual feedback (optional: animations, sounds, panels)")]
     [SerializeField] private Image m_CorrectOrder;
@@ -31,6 +35,34 @@ public class InvestigationUI : MonoBehaviour
     [SerializeField] private UnityEvent m_OnCorrectArrangement = new UnityEvent();
     [SerializeField] private UnityEvent m_OnIncorrectArrangement = new UnityEvent();
 
+    [Header("Confirmation")]
+    [SerializeField] private CanvasGroup m_ConfirmationWindow;
+    [SerializeField, Min(0f)] private float m_ConfirmationShowDelay = 0.2f;
+    [SerializeField, Min(0f)] private float m_ConfirmationFadeInDuration = 0.25f;
+    [SerializeField, Min(0f)] private float m_ConfirmationFadeOutDuration = 0.2f;
+    [SerializeField] private UnityEngine.UI.Image m_FinalPicture;
+    [SerializeField] private GameObject m_ConfirmationProgress;
+    [SerializeField] private RectTransform m_ConfirmationProgressFill;
+    [SerializeField, Min(0.1f)] private float m_ConfirmationHoldSeconds = 1f;
+    [SerializeField] private UnityEvent<InvestigationHypothesisData> m_OnCutsceneRequested = new();
+
+    [Header("Final picture shake")]
+    [SerializeField] private bool m_ShakeEnabled = true;
+    [SerializeField, Min(0f), Tooltip("Oscillations per second.")]
+    private float m_ShakeFrequency = 8f;
+    [SerializeField, Min(0f), Tooltip("Rotation amplitude in degrees at the start of the hold.")]
+    private float m_ShakeStartAngle = 0.2f;
+    [SerializeField, Min(0f), Tooltip("Rotation amplitude in degrees at the end of the hold.")]
+    private float m_ShakeEndAngle = 1f;
+
+    private bool m_ConfirmationRequested;
+    private Coroutine m_ConfirmationDelay;
+    private SimpleTween m_ConfirmationFade;
+    private Coroutine m_ConfirmationHold;
+    private RectTransform m_ShakingPicture;
+    private Quaternion m_PictureRestRotation;
+    private int m_ConfirmationPointerId;
+    private bool m_CutsceneRequested;
     private PictureSlot[] m_Slots = new PictureSlot[0];
     private readonly List<InvestigationManager.SlotState> m_SlotStates = new List<InvestigationManager.SlotState>();
     private InvestigationManager m_SubscribedManager;
@@ -39,6 +71,8 @@ public class InvestigationUI : MonoBehaviour
     private bool m_ArrangementDirty;
     private readonly Dictionary<InvestigationPictureData, DraggablePicture> m_PictureViews =
         new Dictionary<InvestigationPictureData, DraggablePicture>();
+    private readonly Dictionary<DraggablePicture, (SimpleTween Tween, System.Action Finish)> m_PictureTransitions =
+        new Dictionary<DraggablePicture, (SimpleTween, System.Action)>();
     private int m_DisplayedHypothesisRevision = -1;
 
     private void Start()
@@ -56,6 +90,16 @@ public class InvestigationUI : MonoBehaviour
     private void OnDisable()
     {
         Unbind();
+        foreach (var transition in m_PictureTransitions.Values)
+        {
+            transition.Tween.Kill();
+            transition.Finish();
+        }
+        m_PictureTransitions.Clear();
+
+        m_ConfirmationRequested = false;
+        StopConfirmationTransition();
+        HideConfirmation();
     }
 
     private void Bind()
@@ -69,6 +113,8 @@ public class InvestigationUI : MonoBehaviour
         m_SubscribedManager = m_InvestigationManager;
         if (m_SubscribedManager != null)
         {
+            if (m_SubscribedManager.SelectedHypothesis == null)
+                m_SubscribedManager.SelectNextHypothesis();
             m_SubscribedManager.OnArrangementChecked += ShowResult;
             m_SubscribedManager.OnClueAdded.AddListener(RefreshClues);
             m_SubscribedManager.OnPictureAdded.AddListener(OnCollectedPictureAdded);
@@ -76,13 +122,18 @@ public class InvestigationUI : MonoBehaviour
         }
 
         RefreshSlots();
-        RefreshHypothesisOptions();
+        if (m_ChangeHypothesisButton != null)
+            m_ChangeHypothesisButton.onClick.AddListener(ChangeHypothesis);
+        RefreshHypothesisSelection();
         foreach (ClueUI clue in m_CollectedClues)
             if (clue != null)
                 clue.Clicked += ShowZoomedClue;
         RefreshClues();
-        RefreshPictures(m_InvestigationManager != null &&
-            m_DisplayedHypothesisRevision != m_InvestigationManager.HypothesisRevision);
+        bool hypothesisChanged = m_InvestigationManager != null &&
+            m_DisplayedHypothesisRevision != m_InvestigationManager.HypothesisRevision;
+        if (hypothesisChanged)
+            ResetConfirmation();
+        RefreshPictures(hypothesisChanged);
         if (m_CheckAutomatically)
             CheckArrangement();
     }
@@ -103,59 +154,42 @@ public class InvestigationUI : MonoBehaviour
             m_SubscribedManager.OnPictureAdded.RemoveListener(OnCollectedPictureAdded);
             m_SubscribedManager.OnHypothesisChanged -= OnHypothesisChanged;
         }
-        if (m_HypothesisDropdown != null)
-            m_HypothesisDropdown.onValueChanged.RemoveListener(OnHypothesisDropdownChanged);
+        if (m_ChangeHypothesisButton != null)
+            m_ChangeHypothesisButton.onClick.RemoveListener(ChangeHypothesis);
+        CancelConfirmationHold();
         m_SubscribedManager = null;
-    }
-
-    private void RefreshHypothesisOptions()
-    {
-        if (m_HypothesisDropdown != null)
-        {
-            m_HypothesisDropdown.onValueChanged.RemoveListener(OnHypothesisDropdownChanged);
-            var options = new List<string> { "Wybierz hipotezę" };
-            if (m_InvestigationManager != null)
-                foreach (InvestigationHypothesisData hypothesis in m_InvestigationManager.Hypotheses)
-                    options.Add(hypothesis != null ? hypothesis.Title : "Brak hipotezy");
-            m_HypothesisDropdown.ClearOptions();
-            m_HypothesisDropdown.AddOptions(options);
-            m_HypothesisDropdown.onValueChanged.AddListener(OnHypothesisDropdownChanged);
-        }
-        RefreshHypothesisSelection();
     }
 
     private void RefreshHypothesisSelection()
     {
-        InvestigationHypothesisData selected = m_InvestigationManager != null ? m_InvestigationManager.SelectedHypothesis : null;
+        InvestigationHypothesisData selected = m_InvestigationManager != null
+            ? m_InvestigationManager.SelectedHypothesis
+            : null;
         if (m_HypothesisDescription != null)
         {
             m_HypothesisDescription.richText = false;
-            m_HypothesisDescription.text = selected != null ? selected.Description : "Wybierz hipotezę, aby ułożyć zdjęcia.";
+            m_HypothesisDescription.text = selected != null ? selected.Description : "Brak dostępnych hipotez.";
         }
-        if (m_HypothesisDropdown == null)
+
+        if (m_ChangeHypothesisButton == null)
             return;
-        int value = 0;
-        if (m_InvestigationManager != null && selected != null)
-            for (int i = 0; i < m_InvestigationManager.Hypotheses.Count; i++)
-                if (m_InvestigationManager.Hypotheses[i] == selected)
+
+        m_ChangeHypothesisButton.interactable = false;
+        if (m_InvestigationManager != null)
+            foreach (InvestigationHypothesisData hypothesis in m_InvestigationManager.Hypotheses)
+                if (hypothesis != null && hypothesis != selected)
                 {
-                    value = i + 1;
+                    m_ChangeHypothesisButton.interactable = true;
                     break;
                 }
-        m_HypothesisDropdown.SetValueWithoutNotify(value);
     }
 
-    private void OnHypothesisDropdownChanged(int value)
+    public void ChangeHypothesis()
     {
-        if (m_InvestigationManager == null)
-            return;
-        if (value == 0)
-            m_InvestigationManager.ClearHypothesis();
-        else if (!m_InvestigationManager.SelectHypothesis(value - 1))
-            RefreshHypothesisSelection();
+        if (m_InvestigationManager != null)
+            m_InvestigationManager.SelectNextHypothesis();
     }
 
-    // Alternative to a dropdown: wire two buttons to SelectHypothesis(0) and (1).
     public void SelectHypothesis(int index)
     {
         if (m_InvestigationManager != null)
@@ -164,6 +198,7 @@ public class InvestigationUI : MonoBehaviour
 
     private void OnHypothesisChanged()
     {
+        ResetConfirmation();
         RefreshHypothesisSelection();
         RefreshPictures(true);
         m_ArrangementDirty = true;
@@ -185,10 +220,7 @@ public class InvestigationUI : MonoBehaviour
         {
             foreach (DraggablePicture view in m_PictureViews.Values)
                 if (view != null)
-                {
-                    view.gameObject.SetActive(false);
-                    Destroy(view.gameObject);
-                }
+                    DespawnPicture(view);
             m_PictureViews.Clear();
         }
 
@@ -200,7 +232,7 @@ public class InvestigationUI : MonoBehaviour
         var existingPictures = m_Board.GetComponentsInChildren<DraggablePicture>(true);
         foreach (DraggablePicture view in existingPictures)
         {
-            if (m_PictureViews.ContainsValue(view))
+            if (m_PictureViews.ContainsValue(view) || m_PictureTransitions.ContainsKey(view))
                 continue;
             // Scene placeholders are replaced by the selected hypothesis's collected photos.
             view.gameObject.SetActive(false);
@@ -230,13 +262,99 @@ public class InvestigationUI : MonoBehaviour
             view.Initialize(picture, m_Board);
             view.gameObject.SetActive(true);
             m_PictureViews[picture] = view;
-            
-            var rect = (RectTransform)view.transform;
 
-            var spawn_rect = m_PictureSpawnPos[Mathf.Clamp(i, 0, m_PictureSpawnPos.Count - 1)];
-            rect.position = spawn_rect.TransformPoint(Vector2.zero);
-            rect.rotation = spawn_rect.rotation;
+            RectTransform spawn = m_PictureSpawnPos.Count > 0
+                ? m_PictureSpawnPos[Mathf.Min(i, m_PictureSpawnPos.Count - 1)]
+                : null;
+            SpawnPicture(view, spawn);
         }
+    }
+
+    private void SpawnPicture(DraggablePicture view, RectTransform spawn)
+    {
+        Transform picture = view.transform;
+        if (spawn != null)
+            picture.SetPositionAndRotation(spawn.position, spawn.rotation);
+
+        if (m_ChangeHypothesisButton == null || m_PictureSpawnDuration <= 0f)
+            return;
+
+        Vector3 endPosition = picture.localPosition;
+        Vector3 endScale = picture.localScale;
+        picture.position = GetPictureTransitionOrigin();
+        picture.localScale = Vector3.zero;
+        TweenPicture(view, endPosition, endScale, m_PictureSpawnDuration, despawning: false);
+    }
+
+    private void DespawnPicture(DraggablePicture view)
+    {
+        if (m_PictureTransitions.Remove(view, out var previous))
+            previous.Tween.Kill();
+
+        if (m_ChangeHypothesisButton == null || m_PictureDespawnDuration <= 0f)
+        {
+            view.gameObject.SetActive(false);
+            Destroy(view.gameObject);
+            return;
+        }
+
+        Vector3 endPosition = view.transform.parent.InverseTransformPoint(GetPictureTransitionOrigin());
+        TweenPicture(view, endPosition, Vector3.zero, m_PictureDespawnDuration, despawning: true);
+    }
+
+    private Vector3 GetPictureTransitionOrigin()
+    {
+        var button = (RectTransform)m_ChangeHypothesisButton.transform;
+        return button.TransformPoint(button.rect.center);
+    }
+
+    private void TweenPicture(DraggablePicture view, Vector3 endPosition, Vector3 endScale, float duration,
+        bool despawning)
+    {
+        Transform picture = view.transform;
+        Vector3 startPosition = picture.localPosition;
+        Vector3 startScale = picture.localScale;
+        bool wasEnabled = view.enabled;
+        Graphic graphic = view.GetComponent<Graphic>();
+        bool wasRaycastTarget = graphic != null && graphic.raycastTarget;
+
+        // Disabling the drag handler frees its slot and suspends the board bounds check.
+        view.enabled = false;
+        if (graphic != null)
+            graphic.raycastTarget = false;
+
+        void Finish()
+        {
+            if (view == null)
+                return;
+
+            if (despawning)
+            {
+                view.gameObject.SetActive(false);
+                Destroy(view.gameObject);
+                return;
+            }
+
+            picture.localPosition = endPosition;
+            picture.localScale = endScale;
+            if (graphic != null)
+                graphic.raycastTarget = wasRaycastTarget;
+            view.enabled = wasEnabled;
+        }
+
+        SimpleTween tween = SimpleTween.Value(this, view, 0f, 1f, duration, progress =>
+            {
+                picture.localPosition = Vector3.LerpUnclamped(startPosition, endPosition, progress);
+                picture.localScale = Vector3.LerpUnclamped(startScale, endScale, progress);
+            })
+            .SetEase(despawning ? TweenEase.InQuad : TweenEase.OutQuad)
+            .SetUpdate(true)
+            .OnComplete(() =>
+            {
+                m_PictureTransitions.Remove(view);
+                Finish();
+            });
+        m_PictureTransitions.Add(view, (tween, Finish));
     }
 
     private void RefreshClues()
@@ -384,14 +502,227 @@ public class InvestigationUI : MonoBehaviour
                     m_ResultText.text = "Poprawne ułożenie!";
                     break;
             }
-
-            m_CorrectOrder.gameObject.SetActive(result.Status == InvestigationManager.ArrangementStatus.Correct);
-            m_WrongOrder.gameObject.SetActive(result.Status == InvestigationManager.ArrangementStatus.Incorrect);
         }
 
+        if (m_CorrectOrder != null)
+            m_CorrectOrder.gameObject.SetActive(result.IsCorrect);
+        if (m_WrongOrder != null)
+            m_WrongOrder.gameObject.SetActive(result.Status == InvestigationManager.ArrangementStatus.Incorrect);
+
         if (result.IsCorrect)
+        {
+            ShowConfirmation();
             m_OnCorrectArrangement?.Invoke();
-        else if (result.Status == InvestigationManager.ArrangementStatus.Incorrect)
+        }
+        else
+        {
+            ResetConfirmation();
+        }
+
+        if (result.Status == InvestigationManager.ArrangementStatus.Incorrect)
             m_OnIncorrectArrangement?.Invoke();
+    }
+
+    private void ShowConfirmation()
+    {
+        InvestigationHypothesisData hypothesis = m_InvestigationManager.SelectedHypothesis;
+        if (m_ConfirmationRequested || m_ConfirmationWindow == null || m_FinalPicture == null ||
+            hypothesis == null || hypothesis.FinalPicture == null)
+            return;
+
+        m_ConfirmationRequested = true;
+        StopConfirmationTransition();
+        m_FinalPicture.sprite = hypothesis.FinalPicture;
+
+        if (m_ConfirmationShowDelay > 0f)
+        {
+            HideConfirmation();
+            m_ConfirmationDelay = StartCoroutine(WaitToShowConfirmation());
+        }
+        else
+        {
+            FadeInConfirmation();
+        }
+    }
+
+    private IEnumerator WaitToShowConfirmation()
+    {
+        yield return new WaitForSecondsRealtime(m_ConfirmationShowDelay);
+        m_ConfirmationDelay = null;
+        FadeInConfirmation();
+    }
+
+    private void FadeInConfirmation()
+    {
+        m_ConfirmationWindow.gameObject.SetActive(true);
+        m_ConfirmationWindow.blocksRaycasts = true;
+        if (m_ConfirmationFadeInDuration <= 0f)
+        {
+            FinishShowingConfirmation();
+            return;
+        }
+
+        m_ConfirmationFade = m_ConfirmationWindow.TweenFade(this, 1f, m_ConfirmationFadeInDuration)
+            .SetUpdate(true)
+            .OnComplete(FinishShowingConfirmation);
+    }
+
+    private void FinishShowingConfirmation()
+    {
+        m_ConfirmationFade = null;
+        m_ConfirmationWindow.alpha = 1f;
+        m_ConfirmationWindow.interactable = true;
+    }
+
+    private void ResetConfirmation()
+    {
+        m_CutsceneRequested = false;
+        CloseConfirmation();
+    }
+
+    public void CloseConfirmation()
+    {
+        CancelConfirmationHold();
+        if (!m_ConfirmationRequested)
+            return;
+
+        m_ConfirmationRequested = false;
+        StopConfirmationTransition();
+        m_ConfirmationWindow.interactable = false;
+        m_ConfirmationWindow.blocksRaycasts = false;
+        if (!isActiveAndEnabled || !m_ConfirmationWindow.gameObject.activeSelf ||
+            m_ConfirmationWindow.alpha <= 0f || m_ConfirmationFadeOutDuration <= 0f)
+        {
+            HideConfirmation();
+            return;
+        }
+
+        m_ConfirmationFade = m_ConfirmationWindow.TweenFade(this, 0f, m_ConfirmationFadeOutDuration)
+            .SetUpdate(true)
+            .OnComplete(HideConfirmation);
+    }
+
+    private void StopConfirmationTransition()
+    {
+        if (m_ConfirmationDelay != null)
+        {
+            StopCoroutine(m_ConfirmationDelay);
+            m_ConfirmationDelay = null;
+        }
+
+        m_ConfirmationFade?.Kill();
+        m_ConfirmationFade = null;
+    }
+
+    private void HideConfirmation()
+    {
+        m_ConfirmationFade = null;
+        if (m_ConfirmationWindow == null)
+            return;
+
+        m_ConfirmationWindow.alpha = 0f;
+        m_ConfirmationWindow.interactable = false;
+        m_ConfirmationWindow.blocksRaycasts = false;
+        m_ConfirmationWindow.gameObject.SetActive(false);
+    }
+
+    private bool CanConfirmHypothesis => m_ConfirmationWindow != null && m_ConfirmationWindow.isActiveAndEnabled &&
+        m_ConfirmationWindow.interactable;
+
+    public void BeginConfirmationHold(BaseEventData eventData)
+    {
+        if (eventData is not PointerEventData pointer || pointer.button != PointerEventData.InputButton.Left ||
+            !isActiveAndEnabled || !CanConfirmHypothesis || m_ConfirmationHold != null || m_CutsceneRequested)
+            return;
+
+        m_ConfirmationPointerId = pointer.pointerId;
+        m_ConfirmationHold = StartCoroutine(WaitForConfirmationHold());
+    }
+
+    public void ReleaseConfirmationHold(BaseEventData eventData)
+    {
+        if (eventData is PointerEventData pointer && pointer.button == PointerEventData.InputButton.Left)
+            ExitConfirmationHold(pointer);
+    }
+
+    public void ExitConfirmationHold(BaseEventData eventData)
+    {
+        if (eventData is PointerEventData pointer && pointer.pointerId == m_ConfirmationPointerId)
+            CancelConfirmationHold();
+    }
+
+    private void CancelConfirmationHold()
+    {
+        if (m_ConfirmationHold != null)
+        {
+            StopCoroutine(m_ConfirmationHold);
+            m_ConfirmationHold = null;
+        }
+
+        RestoreFinalPictureRotation();
+        if (m_ConfirmationProgress != null)
+            m_ConfirmationProgress.SetActive(false);
+    }
+
+    private IEnumerator WaitForConfirmationHold()
+    {
+        float duration = Mathf.Max(0.1f, m_ConfirmationHoldSeconds);
+        float startedAt = Time.unscaledTime;
+        if (m_ShakeEnabled && m_FinalPicture != null)
+        {
+            m_ShakingPicture = m_FinalPicture.rectTransform;
+            m_PictureRestRotation = m_ShakingPicture.localRotation;
+        }
+
+        SetConfirmationProgress(0f);
+        if (m_ConfirmationProgress != null)
+            m_ConfirmationProgress.SetActive(true);
+
+        for (float elapsed = 0f; elapsed < duration; elapsed = Time.unscaledTime - startedAt)
+        {
+            float progress = elapsed / duration;
+            SetConfirmationProgress(progress);
+            if (m_ShakingPicture != null)
+            {
+                float phase = elapsed * m_ShakeFrequency * (2f * Mathf.PI);
+                float amplitude = Mathf.Lerp(m_ShakeStartAngle, m_ShakeEndAngle, progress);
+                float angle = Mathf.Sin(phase) * amplitude;
+                m_ShakingPicture.localRotation = m_PictureRestRotation * Quaternion.Euler(0f, 0f, angle);
+            }
+
+            yield return null;
+        }
+
+        SetConfirmationProgress(1f);
+        RestoreFinalPictureRotation();
+        m_ConfirmationHold = null;
+        PlayHypothesisCutscene();
+    }
+
+    private void RestoreFinalPictureRotation()
+    {
+        if (m_ShakingPicture != null)
+            m_ShakingPicture.localRotation = m_PictureRestRotation;
+        m_ShakingPicture = null;
+    }
+
+    private void SetConfirmationProgress(float progress)
+    {
+        if (m_ConfirmationProgressFill != null)
+            m_ConfirmationProgressFill.localScale = new Vector3(progress, 1f, 1f);
+    }
+
+    public void PlayHypothesisCutscene()
+    {
+        if (m_CutsceneRequested || !CanConfirmHypothesis ||
+            m_InvestigationManager == null || !m_InvestigationManager.LastArrangementResult.IsCorrect)
+            return;
+
+        InvestigationHypothesisData hypothesis = m_InvestigationManager.SelectedHypothesis;
+        if (hypothesis == null)
+            return;
+
+        m_CutsceneRequested = true;
+        m_OnCutsceneRequested.Invoke(hypothesis);
     }
 }
