@@ -24,16 +24,12 @@ public class InvestigationUI : MonoBehaviour
     private RectTransform m_PicturesRoot;
     [SerializeField]
     private List<RectTransform> m_PictureSpawnPos = new List<RectTransform>();
-    [SerializeField] private Vector2 m_PictureSpacing = new Vector2(130f, 130f);
-    [SerializeField, Min(1)] private int m_PictureColumns = 6;
-    [SerializeField] private Vector2 m_PictureStartOffset = new Vector2(80f, 80f);
 
     [Header("Visual feedback (optional: animations, sounds, panels)")]
-    [SerializeField] private UnityEvent m_OnCorrectArrangement = new UnityEvent();
-    [SerializeField] private UnityEvent m_OnIncorrectArrangement = new UnityEvent();
-
     [SerializeField] private Image m_CorrectOrder;
     [SerializeField] private Image m_WrongOrder;
+    [SerializeField] private UnityEvent m_OnCorrectArrangement = new UnityEvent();
+    [SerializeField] private UnityEvent m_OnIncorrectArrangement = new UnityEvent();
 
     private PictureSlot[] m_Slots = new PictureSlot[0];
     private readonly List<InvestigationManager.SlotState> m_SlotStates = new List<InvestigationManager.SlotState>();

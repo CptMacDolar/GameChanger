@@ -13,4 +13,6 @@ MonoBehaviour:
   m_Name: Picture_Pomagal_4
   m_EditorClassIdentifier: Assembly-CSharp::InvestigationPictureData
   PictureName: Pomagal 4
+  PictureTooltip: "Roch skonfundowany doda\u0142 podpis bo tak us\u0142ysza\u0142
+    z k\u0142\xF3tni na korytarzu"
   Image: {fileID: 21300000, guid: 6911d8dafbb0938499a299f98eb04bef, type: 3}

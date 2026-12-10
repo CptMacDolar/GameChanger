@@ -1,16 +1,34 @@
+using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
 [DisallowMultipleComponent]
 [RequireComponent(typeof(RectTransform))]
-public class DraggablePicture : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+public class DraggablePicture : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler,
+    IPointerEnterHandler, IPointerExitHandler
 {
-    [SerializeField, Tooltip("Legacy string ID. Placement rules use the Picture Data asset reference instead.")]
-    private string m_PictureId;
     [SerializeField] private InvestigationPictureData m_PictureData;
 
     [SerializeField, Tooltip("Movement bounds. If empty, uses this picture's parent.")]
     private RectTransform m_Board;
+
+    [SerializeField] private CanvasGroup m_Tooltip;
+    [SerializeField] private TextMeshProUGUI m_TooltipText;
+
+    private const float TooltipDelay = 0.5f;
+    private const float TooltipFadeDuration = 0.15f;
+    private const float TooltipGap = 12f;
+    private const float CanvasPadding = 12f;
+
+    private RectTransform m_TooltipRect;
+    private RectTransform m_TooltipCanvasRect;
+    private float m_TooltipMaxWidth;
+    private float m_TooltipPreferredWidth;
+    private float m_TooltipPreferredHeight;
+    private Coroutine m_TooltipDelayRoutine;
+    private SimpleTween m_TooltipFade;
+    private int m_HoverPointerId;
 
     private RectTransform m_RectTransform;
     private PictureSlot m_CurrentSlot;
@@ -24,6 +42,7 @@ public class DraggablePicture : MonoBehaviour, IBeginDragHandler, IDragHandler, 
 
     public void Initialize(InvestigationPictureData picture, RectTransform board)
     {
+        HideTooltip();
         ReleaseSlot();
         m_PictureData = picture;
         m_Board = board;
@@ -46,6 +65,13 @@ public class DraggablePicture : MonoBehaviour, IBeginDragHandler, IDragHandler, 
     private void Awake()
     {
         m_RectTransform = GetComponent<RectTransform>();
+        if (m_Tooltip != null)
+        {
+            m_TooltipRect = (RectTransform)m_Tooltip.transform;
+            m_TooltipMaxWidth = m_TooltipRect.sizeDelta.x;
+            m_Tooltip.gameObject.SetActive(false);
+        }
+
         if (m_Board == null)
             m_Board = transform.parent as RectTransform;
         ApplyPictureImage();
@@ -54,6 +80,104 @@ public class DraggablePicture : MonoBehaviour, IBeginDragHandler, IDragHandler, 
     private void Start()
     {
         ClampToBoard();
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        if (m_IsDragging || m_TooltipRect == null || m_TooltipText == null || m_PictureData == null)
+            return;
+
+        string text = string.IsNullOrWhiteSpace(m_PictureData.PictureTooltip)
+            ? m_PictureData.PictureName
+            : m_PictureData.PictureTooltip;
+        if (string.IsNullOrWhiteSpace(text))
+            return;
+
+        HideTooltip();
+        m_HoverPointerId = eventData.pointerId;
+        m_TooltipDelayRoutine = StartCoroutine(ShowTooltipAfterDelay(text));
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        if (eventData.pointerId == m_HoverPointerId)
+            HideTooltip();
+    }
+
+    private IEnumerator ShowTooltipAfterDelay(string text)
+    {
+        yield return new WaitForSecondsRealtime(TooltipDelay);
+        m_TooltipDelayRoutine = null;
+
+        Canvas canvas = GetComponentInParent<Canvas>();
+        if (canvas == null)
+            yield break;
+
+        m_TooltipCanvasRect = (RectTransform)canvas.rootCanvas.transform;
+        // Draw above the board and use canvas coordinates independently of the picture's rotation and scale.
+        m_TooltipRect.SetParent(m_TooltipCanvasRect, false);
+        m_TooltipRect.SetAsLastSibling();
+        m_Tooltip.alpha = 0f;
+        m_TooltipText.text = text;
+        m_Tooltip.gameObject.SetActive(true);
+        PositionTooltip(true);
+        m_TooltipFade = m_Tooltip.TweenFade(this, 1f, TooltipFadeDuration).SetUpdate(true);
+    }
+
+    private void HideTooltip()
+    {
+        if (m_TooltipDelayRoutine != null)
+        {
+            StopCoroutine(m_TooltipDelayRoutine);
+            m_TooltipDelayRoutine = null;
+        }
+
+        m_TooltipFade?.Kill();
+        m_TooltipFade = null;
+        if (m_TooltipRect == null || m_TooltipCanvasRect == null)
+            return;
+
+        m_Tooltip.gameObject.SetActive(false);
+        m_TooltipRect.SetParent(m_RectTransform, false);
+        m_TooltipCanvasRect = null;
+    }
+
+    private void PositionTooltip(bool measureText = false)
+    {
+        Rect bounds = m_TooltipCanvasRect.rect;
+        float padding = Mathf.Min(CanvasPadding, Mathf.Min(bounds.width, bounds.height) * 0.25f);
+        RectTransform textRect = m_TooltipText.rectTransform;
+        Vector2 textPadding = textRect.offsetMin - textRect.offsetMax;
+        if (measureText)
+            m_TooltipPreferredWidth = Mathf.Ceil(m_TooltipText.preferredWidth + textPadding.x);
+
+        float width = Mathf.Min(Mathf.Min(m_TooltipPreferredWidth, m_TooltipMaxWidth), bounds.width - 2f * padding);
+        float maxHeight = bounds.height - 2f * padding;
+
+        Vector2 size = m_TooltipRect.sizeDelta;
+        if (measureText || !Mathf.Approximately(size.x, width))
+        {
+            float textWidth = Mathf.Max(1f, width - textPadding.x);
+            float preferredHeight = m_TooltipText.GetPreferredValues(m_TooltipText.text, textWidth, float.PositiveInfinity).y;
+            m_TooltipPreferredHeight = Mathf.Max(1f, Mathf.Ceil(preferredHeight + textPadding.y));
+        }
+
+        size = new Vector2(width, Mathf.Min(m_TooltipPreferredHeight, maxHeight));
+        if (m_TooltipRect.sizeDelta != size)
+            m_TooltipRect.sizeDelta = size;
+
+        GetBoundsIn(m_TooltipCanvasRect, out Vector2 pictureMin, out Vector2 pictureMax);
+        float spaceBelow = pictureMin.y - TooltipGap - (bounds.yMin + padding);
+        float spaceAbove = bounds.yMax - padding - pictureMax.y - TooltipGap;
+        float y = spaceBelow >= size.y || spaceBelow >= spaceAbove
+            ? pictureMin.y - TooltipGap - size.y * 0.5f
+            : pictureMax.y + TooltipGap + size.y * 0.5f;
+        Vector2 halfSize = size * 0.5f;
+        float x = (pictureMin.x + pictureMax.x) * 0.5f;
+        m_TooltipRect.localPosition = new Vector3(
+            Mathf.Clamp(x, bounds.xMin + padding + halfSize.x, bounds.xMax - padding - halfSize.x),
+            Mathf.Clamp(y, bounds.yMin + padding + halfSize.y, bounds.yMax - padding - halfSize.y),
+            0f);
     }
 
     public void OnBeginDrag(PointerEventData eventData)
@@ -65,6 +189,7 @@ public class DraggablePicture : MonoBehaviour, IBeginDragHandler, IDragHandler, 
                 m_Board, eventData.position, eventData.pressEventCamera, out Vector2 pointer))
             return;
 
+        HideTooltip();
         ReleaseSlot();
         m_IsDragging = true;
         m_PointerId = eventData.pointerId;
@@ -121,6 +246,10 @@ public class DraggablePicture : MonoBehaviour, IBeginDragHandler, IDragHandler, 
             transform.rotation = closestSlot.transform.rotation;
             transform.TweenScale(this, Vector3.one * 1.5f, 0.25f);
         }
+
+        GameObject hovered = eventData.pointerCurrentRaycast.gameObject;
+        if (hovered != null && hovered.transform.IsChildOf(transform))
+            OnPointerEnter(eventData);
     }
 
     private void LateUpdate()
@@ -135,10 +264,13 @@ public class DraggablePicture : MonoBehaviour, IBeginDragHandler, IDragHandler, 
 
         // Also respects bounds after a Canvas resize or a change to the board size.
         ClampToBoard();
+        if (m_TooltipCanvasRect != null)
+            PositionTooltip();
     }
 
     private void OnDisable()
     {
+        HideTooltip();
         m_IsDragging = false;
         // Closing the entire board keeps the arrangement. Hiding a photo itself
         // (e.g. on hypothesis change) still frees its slot.
@@ -164,14 +296,14 @@ public class DraggablePicture : MonoBehaviour, IBeginDragHandler, IDragHandler, 
         m_RectTransform.position += worldCenter - m_RectTransform.TransformPoint(m_RectTransform.rect.center);
     }
 
-    private void GetBoundsOnBoard(out Vector2 min, out Vector2 max)
+    private void GetBoundsIn(RectTransform relativeTo, out Vector2 min, out Vector2 max)
     {
         m_RectTransform.GetWorldCorners(m_Corners);
         min = new Vector2(float.PositiveInfinity, float.PositiveInfinity);
         max = new Vector2(float.NegativeInfinity, float.NegativeInfinity);
         foreach (Vector3 corner in m_Corners)
         {
-            Vector2 point = m_Board.InverseTransformPoint(corner);
+            Vector2 point = relativeTo.InverseTransformPoint(corner);
             min = Vector2.Min(min, point);
             max = Vector2.Max(max, point);
         }
@@ -179,7 +311,7 @@ public class DraggablePicture : MonoBehaviour, IBeginDragHandler, IDragHandler, 
 
     private bool CanFitAt(Vector3 worldCenter)
     {
-        GetBoundsOnBoard(out Vector2 min, out Vector2 max);
+        GetBoundsIn(m_Board, out Vector2 min, out Vector2 max);
         Vector3 currentCenter = m_RectTransform.TransformPoint(m_RectTransform.rect.center);
         Vector2 offset = m_Board.InverseTransformVector(worldCenter - currentCenter);
         Rect bounds = m_Board.rect;
@@ -193,7 +325,7 @@ public class DraggablePicture : MonoBehaviour, IBeginDragHandler, IDragHandler, 
         if (m_Board == null || m_RectTransform == null)
             return;
 
-        GetBoundsOnBoard(out Vector2 min, out Vector2 max);
+        GetBoundsIn(m_Board, out Vector2 min, out Vector2 max);
         Rect bounds = m_Board.rect;
         Vector3 correction = new Vector3(
             GetCorrection(min.x, max.x, bounds.xMin, bounds.xMax),

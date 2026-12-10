@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: Picture_Pomagal_2
   m_EditorClassIdentifier: Assembly-CSharp::InvestigationPictureData
   PictureName: Pomagal 2
+  PictureTooltip: "Iga zrobi\u0142a zdj\u0119cie Olkowi, wygl\u0105da\u0142o inaczej"
   Image: {fileID: 21300000, guid: caf18d916c8ebba4595eecaf3e897c3c, type: 3}
