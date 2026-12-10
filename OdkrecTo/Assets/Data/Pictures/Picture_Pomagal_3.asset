@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Picture_Pomagal_3
   m_EditorClassIdentifier: Assembly-CSharp::InvestigationPictureData
   PictureName: Pomagal 3
-  Image: {fileID: 21300000, guid: d3ee83a18ebd506408e8e8fdad0c6d46, type: 3}
-  Source: {fileID: 0}
+  PictureTooltip: "Franek chcia\u0142 przekona\u0107 ludzi na swoj\u0105 stron\u0119"
+  Image: {fileID: 21300000, guid: cceaeb07c3da4a0408e66c07359e7af4, type: 3}

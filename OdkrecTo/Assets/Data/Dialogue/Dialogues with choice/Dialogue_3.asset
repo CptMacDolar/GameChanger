@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03fbcbc3ec2679c44bd72c5bfa1eb445, type: 3}
+  m_Name: Dialogue_3
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueWithChoiceData
+  speakerText: "O, to zdj\u0119cie jak Olek psuje plakat Kamili. Jak przycina\u0142em
+    je do gazetki to widzia\u0142em w jego oczach, \u017Ce chcia\u0142 to zrobi\u0107!
+    Serio, jak dosta\u0142em orygina\u0142 od Igi to to, \u017Ce jest s\u0142abszym
+    kandydatem od razu si\u0119 potwierdzi\u0142o."
+  ChoiceA:
+    ChoiceText: "W tej sytuacji nie liczy si\u0119 w\u0142asna opinia.\r\n"
+    Response: "Chcia\u0142em tylko da\u0107 wyb\xF3r tym, kt\xF3rzy nie s\u0105 jeszcze
+      zdecydowani. Przyci\u0105\u0142em zdj\u0119cie bo ludzie, kt\xF3rzy si\u0119
+      wahaj\u0105 mogliby wybra\u0107 Kamil\u0119. Chyba lepiej jak b\u0119dzie wi\u0119cej
+      g\u0142os\xF3w, co nie?(+ Franek chcia\u0142 przekona\u0107 ludzi na swoj\u0105
+      stron\u0119)"
+    GrantedClue: {fileID: 0}
+    GrantedPicture: {fileID: 0}
+  ChoiceB:
+    ChoiceText: "Tylko ty widzia\u0142e\u015B orygina\u0142 wi\u0119c ci zaufam.\r\n"
+    Response: "Trzyma\u0142 no\u017Cyczki nad jej plakatem, wygl\u0105da\u0142 jakby
+      przygotowywa\u0142 si\u0119 do ci\u0119cia - w\u0142a\u015Bnie to by\u0142o
+      kluczowe w tym zdj\u0119ciu, a te czasami potrzebuj\u0105 obr\xF3bek. Nie wiem
+      jak taki kto\u015B chce wygra\u0107 wybory. (- Franek wyci\u0105\u0142 fragment
+      zdj\u0119cia, kt\xF3ry si\u0119 liczy\u0142 do pokazania tego co si\u0119 liczy)"
+    GrantedClue: {fileID: 0}
+    GrantedPicture: {fileID: 0}

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1908911826610446406}
   - component: {fileID: 3745038909191980003}
   - component: {fileID: 7436114090228191001}
+  - component: {fileID: 60208521291453033}
   m_Layer: 5
   m_Name: PictureSlot
   m_TagString: Untagged
@@ -86,5 +87,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8ebf8dad35bf42ba95642db69382bde1, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PictureSlot
+  m_SlotId: 
+--- !u!114 &60208521291453033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4551096649686135041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d79d94bc48af90947b4950c4c80efe0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DebugImageDisable
+  m_Image: {fileID: 3745038909191980003}

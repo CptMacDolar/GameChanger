@@ -24,11 +24,10 @@ public class InvestigationUI : MonoBehaviour
     private RectTransform m_PicturesRoot;
     [SerializeField]
     private List<RectTransform> m_PictureSpawnPos = new List<RectTransform>();
-    [SerializeField] private Vector2 m_PictureSpacing = new Vector2(130f, 130f);
-    [SerializeField, Min(1)] private int m_PictureColumns = 6;
-    [SerializeField] private Vector2 m_PictureStartOffset = new Vector2(80f, 80f);
 
     [Header("Visual feedback (optional: animations, sounds, panels)")]
+    [SerializeField] private Image m_CorrectOrder;
+    [SerializeField] private Image m_WrongOrder;
     [SerializeField] private UnityEvent m_OnCorrectArrangement = new UnityEvent();
     [SerializeField] private UnityEvent m_OnIncorrectArrangement = new UnityEvent();
 
@@ -52,15 +51,6 @@ public class InvestigationUI : MonoBehaviour
     {
         if (m_Started)
             Bind();
-
-        foreach (var spaw_pos in m_PictureSpawnPos)
-        {
-            var debug_view = spaw_pos.GetComponentInChildren<Image>();
-            if(debug_view)
-            {
-                debug_view.gameObject.SetActive(false);
-            }
-        }
     }
 
     private void OnDisable()
@@ -394,6 +384,9 @@ public class InvestigationUI : MonoBehaviour
                     m_ResultText.text = "Poprawne ułożenie!";
                     break;
             }
+
+            m_CorrectOrder.gameObject.SetActive(result.Status == InvestigationManager.ArrangementStatus.Correct);
+            m_WrongOrder.gameObject.SetActive(result.Status == InvestigationManager.ArrangementStatus.Incorrect);
         }
 
         if (result.IsCorrect)
