@@ -82,6 +82,10 @@ public class PlayerController : MonoBehaviour
     {
         if (!CanMove())
         {
+            ToggleMovementAnimation(!Mathf.Approximately(0f, 0f));
+            m_Velocity = Vector2.zero;
+            m_InputDirection.x = 0f;
+            m_InputDirection.y = 0f;
             return;
         }
         

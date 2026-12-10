@@ -23,7 +23,7 @@ public class UIManager : MonoBehaviour
     [SerializeField, Min(0f)] private float m_PopupShowDuration = 0.32f;
     [SerializeField, Min(0f)] private float m_PopupHideDuration = 0.20f;
 
-    [Header("Investigation Panel")]
+    [Header("Panel Transitions")]
     [SerializeField, Min(0f)] private float m_PanelOpenDuration = 0.42f;
     [SerializeField, Min(0f)] private float m_PanelCloseDuration = 0.30f;
 
@@ -44,12 +44,30 @@ public class UIManager : MonoBehaviour
     private CanvasGroup m_PopupGroup;
     private Vector3 m_PopupRestScale;
     private SimpleTween m_PopupTween;
-    private RectTransform m_Panel;
-    private CanvasGroup m_PanelGroup;
-    private Vector2 m_PanelRestPosition;
-    private Vector3 m_PanelRestScale;
-    private SimpleTween m_PanelTween;
-    private bool m_PanelClosing;
+    private PanelTransition m_InvestigationPanel;
+    private PanelTransition m_MapPanel;
+    private PanelTransition m_PausePanel;
+
+    private sealed class PanelTransition
+    {
+        public readonly RectTransform Rect;
+        public readonly CanvasGroup Group;
+        public readonly Vector2 RestPosition;
+        public readonly Vector3 RestScale;
+        public SimpleTween Tween;
+        public bool Closing;
+
+        public bool IsActive => Rect.gameObject.activeSelf;
+        public bool WantsToBeVisible => IsActive && !Closing;
+
+        public PanelTransition(RectTransform rect)
+        {
+            Rect = rect;
+            Group = rect.TryGetComponent(out CanvasGroup group) ? group : rect.gameObject.AddComponent<CanvasGroup>();
+            RestPosition = rect.anchoredPosition;
+            RestScale = rect.localScale;
+        }
+    }
 
     private void Awake()
     {
@@ -63,14 +81,11 @@ public class UIManager : MonoBehaviour
         }
 
         if (m_InvestigationUI != null)
-        {
-            m_Panel = (RectTransform)m_InvestigationUI.transform;
-            if (!m_Panel.TryGetComponent(out m_PanelGroup))
-                m_PanelGroup = m_Panel.gameObject.AddComponent<CanvasGroup>();
-
-            m_PanelRestPosition = m_Panel.anchoredPosition;
-            m_PanelRestScale = m_Panel.localScale;
-        }
+            m_InvestigationPanel = new PanelTransition((RectTransform)m_InvestigationUI.transform);
+        if (m_MapUI != null)
+            m_MapPanel = new PanelTransition((RectTransform)m_MapUI.transform);
+        if (m_PauseMenu != null)
+            m_PausePanel = new PanelTransition((RectTransform)m_PauseMenu.transform);
     }
 
     private void OnEnable()
@@ -100,11 +115,9 @@ public class UIManager : MonoBehaviour
             m_InvestigationPopup.gameObject.SetActive(false);
         }
 
-        if (m_PanelTween != null)
-        {
-            m_PanelTween.Kill();
-            FinishPanelTransition(!m_PanelClosing);
-        }
+        CompletePanelTransition(m_InvestigationPanel);
+        CompletePanelTransition(m_MapPanel);
+        CompletePanelTransition(m_PausePanel);
     }
 
     private void OnClueAdded() => NotifyCollected(PopupContents.Clue);
@@ -174,85 +187,112 @@ public class UIManager : MonoBehaviour
                 m_PopupTween = null;
                 m_PopupContents = PopupContents.None;
                 m_InvestigationPopup.gameObject.SetActive(false);
-                SetInvestigationPanelVisible(true);
+                SetPanelVisible(m_InvestigationPanel, true);
             });
     }
 
     public void ToggleInvestigationPanel()
     {
-        if (m_Panel != null)
-            SetInvestigationPanelVisible(!m_Panel.gameObject.activeSelf || m_PanelClosing);
+        if (m_InvestigationPanel != null)
+            SetPanelVisible(m_InvestigationPanel, !m_InvestigationPanel.WantsToBeVisible);
     }
 
-    private void SetInvestigationPanelVisible(bool visible)
+    private void SetPanelVisible(PanelTransition panel, bool visible)
     {
-        if (m_Panel == null || !isActiveAndEnabled || visible == (m_Panel.gameObject.activeSelf && !m_PanelClosing))
+        if (panel == null || !isActiveAndEnabled || visible == panel.WantsToBeVisible)
             return;
 
-        m_PanelTween?.Kill();
-        m_PanelClosing = !visible;
+        panel.Tween?.Kill();
+        panel.Closing = !visible;
+        RectTransform rect = panel.Rect;
+        bool openingFromHidden = !panel.IsActive;
+        panel.Group.interactable = false;
+        panel.Group.blocksRaycasts = false;
+
         Canvas.ForceUpdateCanvases();
-        Vector2 hiddenPosition = GetHiddenPanelPosition();
-        Vector3 hiddenScale = m_PanelRestScale * PanelHiddenScale;
-        if (!m_Panel.gameObject.activeSelf)
+        Vector3 hiddenScale = panel.RestScale * PanelHiddenScale;
+        Vector2 hiddenPosition = GetHiddenPanelPosition(rect, rect.rect.yMax, hiddenScale.y);
+        if (openingFromHidden)
         {
-            m_Panel.anchoredPosition = hiddenPosition;
-            m_Panel.localScale = hiddenScale;
-            m_Panel.gameObject.SetActive(true);
+            rect.anchoredPosition = hiddenPosition;
+            rect.localScale = hiddenScale;
+            rect.gameObject.SetActive(true);
         }
 
-        m_PanelGroup.interactable = false;
-        m_PanelGroup.blocksRaycasts = false;
-        Vector2 startPosition = m_Panel.anchoredPosition;
-        Vector3 startScale = m_Panel.localScale;
-        Vector2 endPosition = visible ? m_PanelRestPosition : hiddenPosition;
-        Vector3 endScale = visible ? m_PanelRestScale : hiddenScale;
+        if (panel != m_InvestigationPanel)
+        {
+            // The pause menu background can extend above the panel's own rectangle.
+            float top = RectTransformUtility.CalculateRelativeRectTransformBounds(rect, rect).max.y;
+            hiddenPosition = GetHiddenPanelPosition(rect, top, hiddenScale.y);
+            if (openingFromHidden)
+                rect.anchoredPosition = hiddenPosition;
+        }
+
+        Vector2 startPosition = rect.anchoredPosition;
+        Vector3 startScale = rect.localScale;
+        Vector2 endPosition = visible ? panel.RestPosition : hiddenPosition;
+        Vector3 endScale = visible ? panel.RestScale : hiddenScale;
         float duration = visible ? m_PanelOpenDuration : m_PanelCloseDuration;
 
-        m_PanelTween = SimpleTween.Value(this, m_Panel, 0f, 1f, duration, progress =>
+        panel.Tween = SimpleTween.Value(this, rect, 0f, 1f, duration, progress =>
             {
-                m_Panel.anchoredPosition = Vector2.LerpUnclamped(startPosition, endPosition, progress);
-                m_Panel.localScale = Vector3.LerpUnclamped(startScale, endScale, progress);
+                rect.anchoredPosition = Vector2.LerpUnclamped(startPosition, endPosition, progress);
+                rect.localScale = Vector3.LerpUnclamped(startScale, endScale, progress);
             })
             .SetEase(visible ? TweenEase.OutQuad : TweenEase.InQuad)
             .SetUpdate(true)
-            .OnComplete(() => FinishPanelTransition(visible));
+            .OnComplete(() => FinishPanelTransition(panel, visible));
     }
 
-    private Vector2 GetHiddenPanelPosition()
+    private static Vector2 GetHiddenPanelPosition(RectTransform rect, float top, float hiddenScaleY)
     {
-        var parent = (RectTransform)m_Panel.parent;
-        Vector2 anchorOrigin = (Vector2)m_Panel.localPosition - m_Panel.anchoredPosition;
-        float topAtHiddenScale = m_Panel.rect.yMax * m_PanelRestScale.y * PanelHiddenScale;
-        return new Vector2(parent.rect.center.x, parent.rect.yMin - topAtHiddenScale - PanelBottomPadding)
+        var parent = (RectTransform)rect.parent;
+        Vector2 anchorOrigin = (Vector2)rect.localPosition - rect.anchoredPosition;
+        return new Vector2(parent.rect.center.x, parent.rect.yMin - top * hiddenScaleY - PanelBottomPadding)
             - anchorOrigin;
     }
 
-    private void FinishPanelTransition(bool visible)
+    private static void CompletePanelTransition(PanelTransition panel)
     {
-        m_PanelTween = null;
-        m_PanelClosing = false;
-        if (!visible)
-            m_Panel.gameObject.SetActive(false);
+        if (panel?.Tween == null)
+            return;
 
-        m_Panel.anchoredPosition = m_PanelRestPosition;
-        m_Panel.localScale = m_PanelRestScale;
-        m_PanelGroup.interactable = true;
-        m_PanelGroup.blocksRaycasts = true;
+        panel.Tween.Kill();
+        FinishPanelTransition(panel, !panel.Closing);
+    }
+
+    private static void FinishPanelTransition(PanelTransition panel, bool visible)
+    {
+        panel.Tween = null;
+        panel.Closing = false;
+        if (!visible)
+            panel.Rect.gameObject.SetActive(false);
+
+        panel.Rect.anchoredPosition = panel.RestPosition;
+        panel.Rect.localScale = panel.RestScale;
+        panel.Group.interactable = true;
+        panel.Group.blocksRaycasts = true;
     }
 
     public void SwitchMapPanel(bool is_enabled)
     {
-        m_MapUI.gameObject.SetActive(is_enabled);
+        SetPanelVisible(m_MapPanel, is_enabled);
     }
 
     public void TogglePauseMenu()
     {
-        m_PauseMenu.gameObject.SetActive(!m_PauseMenu.gameObject.activeSelf);
+        if (m_PausePanel != null)
+            SetPanelVisible(m_PausePanel, !m_PausePanel.WantsToBeVisible);
+    }
+
+    public void ClosePauseMenu()
+    {
+        SetPanelVisible(m_PausePanel, false);
     }
 
     public bool AnyPanelOpen()
     {
-        return m_MapUI.gameObject.activeSelf || m_PauseMenu.gameObject.activeSelf || m_InvestigationUI.gameObject.activeSelf;
+        return m_MapPanel?.IsActive == true || m_PausePanel?.IsActive == true ||
+            m_InvestigationPanel?.IsActive == true;
     }
 }
