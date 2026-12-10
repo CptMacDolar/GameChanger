@@ -331,7 +331,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Wzn\xF3w"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d2cc4145ce114d64fbc88098a7c9144b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b6cd86051c239d246a884382dc682228, type: 2}
   m_sharedMaterial: {fileID: 545221586764666801, guid: d2cc4145ce114d64fbc88098a7c9144b, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -398,7 +398,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &235520257
@@ -849,7 +849,7 @@ PrefabInstance:
       insertIndex: 2
       addedObject: {fileID: 1057511956}
     - targetCorrespondingSourceObject: {fileID: 1754168497883999670, guid: 532c91c0fac95824c99f6d2e9c440e2d, type: 3}
-      insertIndex: 4
+      insertIndex: -1
       addedObject: {fileID: 629270616}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 532c91c0fac95824c99f6d2e9c440e2d, type: 3}
@@ -1361,7 +1361,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -6391335636217018872, guid: fdc5b692a7160e24ba9bb212d4646faf, type: 3}
+  m_Sprite: {fileID: 2530564911472380330, guid: 544f8f112c004c04d8ea32b44bfdc2fe, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1438,7 +1438,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Menu g\u0142\xF3wne"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: d2cc4145ce114d64fbc88098a7c9144b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b6cd86051c239d246a884382dc682228, type: 2}
   m_sharedMaterial: {fileID: 545221586764666801, guid: d2cc4145ce114d64fbc88098a7c9144b, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -1505,7 +1505,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &672488502
@@ -1851,7 +1851,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -6391335636217018872, guid: fdc5b692a7160e24ba9bb212d4646faf, type: 3}
+  m_Sprite: {fileID: 2530564911472380330, guid: 544f8f112c004c04d8ea32b44bfdc2fe, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
