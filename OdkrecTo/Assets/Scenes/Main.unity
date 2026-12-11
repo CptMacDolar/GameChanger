@@ -332,7 +332,7 @@ MonoBehaviour:
   m_text: "Wzn\xF3w"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b6cd86051c239d246a884382dc682228, type: 2}
-  m_sharedMaterial: {fileID: 545221586764666801, guid: d2cc4145ce114d64fbc88098a7c9144b, type: 2}
+  m_sharedMaterial: {fileID: 2929261557034644105, guid: b6cd86051c239d246a884382dc682228, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -696,7 +696,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1186615974055431100, guid: 532c91c0fac95824c99f6d2e9c440e2d, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -270
+      value: -146.66669
       objectReference: {fileID: 0}
     - target: {fileID: 2163526435850171194, guid: 532c91c0fac95824c99f6d2e9c440e2d, type: 3}
       propertyPath: m_Pivot.x
@@ -853,7 +853,7 @@ PrefabInstance:
       insertIndex: 2
       addedObject: {fileID: 1057511956}
     - targetCorrespondingSourceObject: {fileID: 1754168497883999670, guid: 532c91c0fac95824c99f6d2e9c440e2d, type: 3}
-      insertIndex: -1
+      insertIndex: 3
       addedObject: {fileID: 629270616}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 532c91c0fac95824c99f6d2e9c440e2d, type: 3}
@@ -1286,7 +1286,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 150, y: -230}
+  m_AnchoredPosition: {x: 150, y: -100.00001}
   m_SizeDelta: {x: 126, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &629270617
@@ -1443,7 +1443,7 @@ MonoBehaviour:
   m_text: "Menu g\u0142\xF3wne"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b6cd86051c239d246a884382dc682228, type: 2}
-  m_sharedMaterial: {fileID: 545221586764666801, guid: d2cc4145ce114d64fbc88098a7c9144b, type: 2}
+  m_sharedMaterial: {fileID: 2929261557034644105, guid: b6cd86051c239d246a884382dc682228, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1776,7 +1776,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 150, y: -150}
+  m_AnchoredPosition: {x: 150, y: -53.333336}
   m_SizeDelta: {x: 126, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1057511957

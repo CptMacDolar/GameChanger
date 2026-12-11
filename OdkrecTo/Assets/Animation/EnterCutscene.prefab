@@ -390,6 +390,7 @@ MonoBehaviour:
   cutsceneData: {fileID: 11400000, guid: aba946be315841f5adee0ad5dcfca724, type: 2}
   characterText: {fileID: 3989468717596573796}
   dialogueText: {fileID: 8110883294294750712}
+  closeFadeDuration: 0.75
 --- !u!1 &4794249633109834725
 GameObject:
   m_ObjectHideFlags: 0
@@ -601,7 +602,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.92}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
