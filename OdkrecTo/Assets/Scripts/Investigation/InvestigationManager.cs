@@ -60,18 +60,6 @@ public class InvestigationManager : MonoBehaviour
     [SerializeField, Tooltip("Collect every ClueData and InvestigationPictureData asset in the project when entering Play Mode.")]
     private bool m_DebugGrantAllInformationOnStart;
 
-    private void Start()
-    {
-        if (m_DebugGrantAllInformationOnStart)
-            DebugGrantAllInformation();
-
-        foreach (var clue in AddCluesOnStart)
-        {
-            if(clue == null) continue;
-            AddClue(clue);
-        }
-    }
-
     [ContextMenu("Debug/Grant All Clues And Pictures")]
     public void DebugGrantAllInformation()
     {
@@ -113,6 +101,19 @@ public class InvestigationManager : MonoBehaviour
     public UnityEvent OnInvestigationSolved = new UnityEvent();
     public event Action<ArrangementResult> OnArrangementChecked;
     public ArrangementResult LastArrangementResult { get; private set; }
+    
+    private void Start()
+    { 
+#if UNITY_EDITOR
+        if (m_DebugGrantAllInformationOnStart)
+            DebugGrantAllInformation();
+#endif
+        foreach (var clue in AddCluesOnStart)
+        {
+            if(clue == null) continue;
+            AddClue(clue);
+        }
+    }
 
     public void AddClue(ClueData clueData)
     {

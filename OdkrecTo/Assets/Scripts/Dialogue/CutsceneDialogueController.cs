@@ -27,6 +27,7 @@ public class CutsceneDialogueController : MonoBehaviour
             SetTextAlpha(0f);
             ClearText();
         }
+        Cursor.visible = false;
     }
 
     private void OnDisable()
@@ -35,6 +36,7 @@ public class CutsceneDialogueController : MonoBehaviour
         fade = null;
         closeFade?.Kill();
         closeFade = null;
+        Cursor.visible = true;
     }
 
     public void CloseCutscene()
